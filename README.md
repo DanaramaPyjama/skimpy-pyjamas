@@ -58,16 +58,17 @@ Changes show straight away.
 - **Player:** Up from the progress bar reaches the buttons. Down shows the cast, or for a PyjamaTube video, more from the same channel.
 - **Versions:** the player's versions button lists the other versions of what you're watching. Press OK to switch.
 
-The badges on the Versions page and in the player's versions list look for hidden markers that a custom AIOStreams formatter adds to each stream. Without it you get the names and descriptions, but no badges.
+The badges on the Versions page and in the player's versions list look for hidden markers that a custom AIOStreams formatter adds to each stream. Without it you'll see few badges or none. [Stream Badges](https://github.com/DanaramaPyjama/stream-badges) turns them from plain text into pictures.
 
 ## Goes well with
 
-Both are optional. The skin shows their buttons when they're on, and hides them when they aren't.
+All of these are optional. The skin shows what they add when they're on, and leaves it out when they aren't.
 
 | Add-on | What it adds here |
 | --- | --- |
 | [MDBList Integration](https://github.com/DanaramaPyjama/mdblist-integration) | Scores, comments, ratings and lists, from Details, the player and the hold-OK menu. OK on someone in the player's cast row opens their page |
 | [PyjamaTube](https://github.com/DanaramaPyjama/pyjamatube) | YouTube channels: a button in the glass bar, a row on Home, and a page in the skin's own style |
+| [Stream Badges](https://github.com/DanaramaPyjama/stream-badges) | Picture badges for each version, such as 4K, HDR and Atmos, in place of plain text ones |
 
 ---
 
@@ -142,8 +143,9 @@ Skins can't repeat an animation, so the add-on supplies the beat. The time shoul
 | Player: the MDBList button and cast row | `Player.xml` | `mdblist.title`, `mdblist.person`, `skimpyextras.people` |
 | Home: the PyjamaTube button | `Home.xml` | `pyjamatube.ready` |
 | PyjamaTube's page, redrawn by the skin | `PyjamaTube.xml` | the whole file |
+| Versions: the badges | `streams.includes.xml` | `Badge`, `StreamBadges` |
 
-Each add-on's README has the code to copy: [MDBList Integration](https://github.com/DanaramaPyjama/mdblist-integration#for-skin-makers) and [PyjamaTube](https://github.com/DanaramaPyjama/pyjamatube#for-skin-makers).
+Each add-on's README has the code to copy: [MDBList Integration](https://github.com/DanaramaPyjama/mdblist-integration#for-skin-makers), [PyjamaTube](https://github.com/DanaramaPyjama/pyjamatube#for-skin-makers) and [Stream Badges](https://github.com/DanaramaPyjama/stream-badges#for-skin-makers).
 
 ## Finding your way round
 
