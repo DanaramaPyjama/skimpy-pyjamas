@@ -4,6 +4,12 @@ A skin for Realfin, the Jellyfin client for Android TV. Big artwork, a glass bar
 
 By DanaramaPyjama. Realfin is still in alpha, so an update to it can break things here.
 
+![Home with rows set to Filmstrip: the selected episode is lit up like a frame in a projector](images/filmstrip.jpg)
+*Home rows set to Filmstrip*
+
+![Home with rows set to Wall: cards curve round, and the selected one glows](images/wall.jpg)
+*Home rows set to Wall, with a cyan glow*
+
 This repo holds two things:
 
 | Folder | What it is |
