@@ -7,8 +7,8 @@ By DanaramaPyjama.
 ![Home with rows set to Filmstrip: the selected episode is lit up like a frame in a projector](images/filmstrip.jpg)
 *Home rows set to Filmstrip*
 
-![Home with rows set to Wall: cards curve round, and the selected one glows](images/wall.jpg)
-*Home rows set to Wall, with a cyan glow*
+![Home with rows set to Leaning in: the cards on each side tilt towards the selected one, which has a soft white glow](images/leaning-in.jpg)
+*Home rows set to Leaning in*
 
 This repo holds two things:
 
