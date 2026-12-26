@@ -135,12 +135,14 @@
           <onright>noop</onright>
           <itemlayout width="704" height="476">
             <!-- Shadow on the cards at each side. Only sideways: a normal shadow also spreads up, and gets cut off in a line across the picture. -->
+            <!-- The selected card's, then everyone else's. Those are shorter, as the outer edge of a leaning card looks taller than the card behind it. -->
             <control type="gradient">
               <left>-170</left>
               <top>40</top>
               <width>170</width>
               <height>396</height>
               <direction>right</direction>
+              <visible>ListItem.HasFocus</visible>
               <from>none</from>
               <to>cardshade</to>
             </control>
@@ -150,10 +152,33 @@
               <width>170</width>
               <height>396</height>
               <direction>right</direction>
+              <visible>ListItem.HasFocus</visible>
               <from>cardshade</from>
               <to>none</to>
             </control>
+            <control type="gradient">
+              <left>-170</left>
+              <top>66</top>
+              <width>170</width>
+              <height>344</height>
+              <direction>right</direction>
+              <visible>!ListItem.HasFocus</visible>
+              <from>none</from>
+              <to>cardshade</to>
+            </control>
+            <control type="gradient">
+              <left>704</left>
+              <top>66</top>
+              <width>170</width>
+              <height>344</height>
+              <direction>right</direction>
+              <visible>!ListItem.HasFocus</visible>
+              <from>cardshade</from>
+              <to>none</to>
+            </control>
+            <include content="PosterGlow704"><param name="art" value="$VAR[HomeWide]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="704"/>
               <param name="height" value="396"/>
               <param name="art" value="$VAR[HomeWide]"/>
@@ -217,12 +242,14 @@
           <onright>noop</onright>
           <itemlayout width="264" height="476">
             <!-- Shadow on the cards at each side. Only sideways: a normal shadow also spreads up, and gets cut off in a line across the picture. -->
+            <!-- The selected card's, then everyone else's. Those are shorter, as the outer edge of a leaning card looks taller than the card behind it. -->
             <control type="gradient">
               <left>-70</left>
               <top>40</top>
               <width>70</width>
               <height>396</height>
               <direction>right</direction>
+              <visible>ListItem.HasFocus</visible>
               <from>none</from>
               <to>cardshade</to>
             </control>
@@ -232,10 +259,33 @@
               <width>70</width>
               <height>396</height>
               <direction>right</direction>
+              <visible>ListItem.HasFocus</visible>
               <from>cardshade</from>
               <to>none</to>
             </control>
+            <control type="gradient">
+              <left>-70</left>
+              <top>57</top>
+              <width>70</width>
+              <height>362</height>
+              <direction>right</direction>
+              <visible>!ListItem.HasFocus</visible>
+              <from>none</from>
+              <to>cardshade</to>
+            </control>
+            <control type="gradient">
+              <left>264</left>
+              <top>57</top>
+              <width>70</width>
+              <height>362</height>
+              <direction>right</direction>
+              <visible>!ListItem.HasFocus</visible>
+              <from>cardshade</from>
+              <to>none</to>
+            </control>
+            <include content="PosterGlow264"><param name="art" value="$VAR[HomeTall]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="264"/>
               <param name="height" value="396"/>
               <param name="art" value="$VAR[HomeTall]"/>
@@ -274,12 +324,14 @@
           <onright>noop</onright>
           <itemlayout width="704" height="476">
             <!-- Shadow on the cards at each side. Only sideways: a normal shadow also spreads up, and gets cut off in a line across the picture. -->
+            <!-- The selected card's, then everyone else's. Those are shorter, as the outer edge of a leaning card looks taller than the card behind it. -->
             <control type="gradient">
               <left>-170</left>
               <top>40</top>
               <width>170</width>
               <height>396</height>
               <direction>right</direction>
+              <visible>ListItem.HasFocus</visible>
               <from>none</from>
               <to>cardshade</to>
             </control>
@@ -289,10 +341,33 @@
               <width>170</width>
               <height>396</height>
               <direction>right</direction>
+              <visible>ListItem.HasFocus</visible>
               <from>cardshade</from>
               <to>none</to>
             </control>
+            <control type="gradient">
+              <left>-170</left>
+              <top>66</top>
+              <width>170</width>
+              <height>344</height>
+              <direction>right</direction>
+              <visible>!ListItem.HasFocus</visible>
+              <from>none</from>
+              <to>cardshade</to>
+            </control>
+            <control type="gradient">
+              <left>704</left>
+              <top>66</top>
+              <width>170</width>
+              <height>344</height>
+              <direction>right</direction>
+              <visible>!ListItem.HasFocus</visible>
+              <from>cardshade</from>
+              <to>none</to>
+            </control>
+            <include content="PosterGlow704"><param name="art" value="$VAR[HomeWide]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="704"/>
               <param name="height" value="396"/>
               <param name="art" value="$VAR[HomeWide]"/>
@@ -357,12 +432,14 @@
           <onright>noop</onright>
           <itemlayout width="264" height="476">
             <!-- Shadow on the cards at each side. Only sideways: a normal shadow also spreads up, and gets cut off in a line across the picture. -->
+            <!-- The selected card's, then everyone else's. Those are shorter, as the outer edge of a leaning card looks taller than the card behind it. -->
             <control type="gradient">
               <left>-70</left>
               <top>40</top>
               <width>70</width>
               <height>396</height>
               <direction>right</direction>
+              <visible>ListItem.HasFocus</visible>
               <from>none</from>
               <to>cardshade</to>
             </control>
@@ -372,10 +449,33 @@
               <width>70</width>
               <height>396</height>
               <direction>right</direction>
+              <visible>ListItem.HasFocus</visible>
               <from>cardshade</from>
               <to>none</to>
             </control>
+            <control type="gradient">
+              <left>-70</left>
+              <top>57</top>
+              <width>70</width>
+              <height>362</height>
+              <direction>right</direction>
+              <visible>!ListItem.HasFocus</visible>
+              <from>none</from>
+              <to>cardshade</to>
+            </control>
+            <control type="gradient">
+              <left>264</left>
+              <top>57</top>
+              <width>70</width>
+              <height>362</height>
+              <direction>right</direction>
+              <visible>!ListItem.HasFocus</visible>
+              <from>cardshade</from>
+              <to>none</to>
+            </control>
+            <include content="PosterGlow264"><param name="art" value="$VAR[HomeTall]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="264"/>
               <param name="height" value="396"/>
               <param name="art" value="$VAR[HomeTall]"/>
@@ -433,7 +533,9 @@
                 <from>cardshade</from>
                 <to>none</to>
               </control>
+              <include content="PosterGlow600"><param name="art" value="$VAR[HomeWide]"/><param name="x" value="0"/><param name="y" value="69"/></include>
               <include content="HomeCard">
+                <param name="whiteinstead" value="ListItem.IsSeeAll"/>
                 <param name="width" value="600"/>
                 <param name="height" value="338"/>
                 <param name="y" value="69"/>
@@ -519,7 +621,9 @@
                 <from>cardshade</from>
                 <to>none</to>
               </control>
+              <include content="PosterGlow240"><param name="art" value="$VAR[HomeTall]"/><param name="x" value="0"/><param name="y" value="58"/></include>
               <include content="HomeCard">
+                <param name="whiteinstead" value="ListItem.IsSeeAll"/>
                 <param name="width" value="240"/>
                 <param name="height" value="360"/>
                 <param name="y" value="58"/>
@@ -705,7 +809,9 @@
           <onleft>noop</onleft>
           <onright>noop</onright>
           <itemlayout width="570" height="401">
+            <include content="PosterGlow570"><param name="art" value="$VAR[HomeWide]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="570"/>
               <param name="height" value="321"/>
               <param name="art" value="$VAR[HomeWide]"/>
@@ -766,7 +872,9 @@
           <onleft>noop</onleft>
           <onright>noop</onright>
           <itemlayout width="214" height="401">
+            <include content="PosterGlow214"><param name="art" value="$VAR[HomeTall]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="214"/>
               <param name="height" value="321"/>
               <param name="art" value="$VAR[HomeTall]"/>
@@ -802,7 +910,9 @@
           <onleft>noop</onleft>
           <onright>noop</onright>
           <itemlayout width="570" height="401">
+            <include content="PosterGlow570"><param name="art" value="$VAR[HomeWide]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="570"/>
               <param name="height" value="321"/>
               <param name="art" value="$VAR[HomeWide]"/>
@@ -862,7 +972,9 @@
           <onleft>noop</onleft>
           <onright>noop</onright>
           <itemlayout width="214" height="401">
+            <include content="PosterGlow214"><param name="art" value="$VAR[HomeTall]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="214"/>
               <param name="height" value="321"/>
               <param name="art" value="$VAR[HomeTall]"/>
@@ -899,7 +1011,9 @@
           <onleft>noop</onleft>
           <onright>noop</onright>
           <itemlayout width="730" height="491">
+            <include content="PosterGlow730"><param name="art" value="$VAR[HomeWide]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="730"/>
               <param name="height" value="411"/>
               <param name="art" value="$VAR[HomeWide]"/>
@@ -961,7 +1075,9 @@
           <onleft>noop</onleft>
           <onright>noop</onright>
           <itemlayout width="274" height="491">
+            <include content="PosterGlow274"><param name="art" value="$VAR[HomeTall]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="274"/>
               <param name="height" value="411"/>
               <param name="art" value="$VAR[HomeTall]"/>
@@ -999,7 +1115,9 @@
           <onleft>noop</onleft>
           <onright>noop</onright>
           <itemlayout width="730" height="491">
+            <include content="PosterGlow730"><param name="art" value="$VAR[HomeWide]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="730"/>
               <param name="height" value="411"/>
               <param name="art" value="$VAR[HomeWide]"/>
@@ -1063,7 +1181,9 @@
           <onleft>noop</onleft>
           <onright>noop</onright>
           <itemlayout width="274" height="491">
+            <include content="PosterGlow274"><param name="art" value="$VAR[HomeTall]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="274"/>
               <param name="height" value="411"/>
               <param name="art" value="$VAR[HomeTall]"/>

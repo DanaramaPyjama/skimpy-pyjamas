@@ -44,11 +44,13 @@ In Settings > Add-ons > Skimpy Pyjamas Extras:
 | Home rows | Flat, Leaning in, Wall, Filmstrip | The shape of every row on Home |
 | Card shape | Each row's own, Portrait, Landscape | Every row on Home. A row called YouTube stays landscape |
 | Card size | Large, Small | Flat rows only |
-| Glow colour | White, Blue, Purple, Gold, Cyan, Pink, Mint | The glow round the selected card. Filmstrip has its own light |
+| Glow colour | White, Blue, Purple, Gold, Cyan, Pink, Mint, From the poster | The glow round the selected card. Filmstrip has its own light |
 | Glow pulse | Slow, Normal, Fast, Still | How quickly the glow breathes |
 | Text shadows | On, Off | Titles and summaries over artwork |
 
 Changes show straight away.
+
+**From the poster** gives each card on Home a glow in its own colours. Other screens use white. It's the most work for your device, so choose a plain colour if Home doesn't scroll smoothly.
 
 ## Using it
 
@@ -86,7 +88,7 @@ Its ID is `skimpyextras`. Everything it gives a skin:
 | `Addon.Info(skimpyextras.rows)` | `flat`, `lean`, `wall` or `strip` |
 | `Addon.Info(skimpyextras.shape)` | `portrait`, `landscape`, or empty for each row's own |
 | `Addon.Info(skimpyextras.small)` | Not empty for small cards |
-| `Addon.Info(skimpyextras.glow)` | `blue`, `purple`, `gold`, `cyan`, `pink`, `mint`, or empty for white |
+| `Addon.Info(skimpyextras.glow)` | `blue`, `purple`, `gold`, `cyan`, `pink`, `mint`, `poster`, or empty for white |
 | `Addon.Info(skimpyextras.plaintext)` | Not empty when text shadows are off |
 
 All of the choices are empty or normal when the add-on is off, so test for the special case and let everything else be the default.
@@ -149,6 +151,7 @@ Each add-on's README has the code to copy: [MDBList Integration](https://github.
 | To change | Look in |
 | --- | --- |
 | Colours and text sizes | `colors.xml`, `fonts.xml` |
-| The card, its glow and the film | `home.includes.xml`: `HomeCard`, `Film` |
+| The card, its glow and the film | `home.includes.xml`: `HomeCard`, `PosterGlow…`, `Film` |
+| The picture on the All collections tile | `collections.jpg`: wide, with the main thing in the middle |
 | The shapes of Home's rows | `Home.xml`: one `rowlayout` for each style and shape |
 | The player's buttons and panels | `player.includes.xml` |
