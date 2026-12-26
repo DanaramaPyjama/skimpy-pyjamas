@@ -2,7 +2,7 @@
 
 A skin for Realfin, the Jellyfin client for Android TV. Big artwork, a glass bar at the top, and Home rows you can change the shape of.
 
-By DanaramaPyjama. Realfin is still in alpha, so an update to it can break things here.
+By DanaramaPyjama.
 
 ![Home with rows set to Filmstrip: the selected episode is lit up like a frame in a projector](images/filmstrip.jpg)
 *Home rows set to Filmstrip*
