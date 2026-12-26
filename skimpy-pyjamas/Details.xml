@@ -77,7 +77,7 @@
             <textcolor>text</textcolor>
             <outline>true</outline>
             <label>$INFO[Page.Title]</label>
-            <visible>[String.IsEmpty(Page.Art(clearlogo))] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+            <visible>[String.IsEmpty(Page.Art(clearlogo))] + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
           </control>
           <control type="textbox">
             <width>640</width>
@@ -88,33 +88,33 @@
             <linespacing>0</linespacing>
             <textcolor>text</textcolor>
             <label>$INFO[Page.Title]</label>
-            <visible>[String.IsEmpty(Page.Art(clearlogo))] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+            <visible>[String.IsEmpty(Page.Art(clearlogo))] + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
           </control>
           <control type="textbox">
             <maxlines>5</maxlines>
             <textcolor>text</textcolor>
             <outline>true</outline>
             <label>$INFO[Page.Plot]</label>
-            <visible>[!String.IsEmpty(Page.Plot)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+            <visible>[!String.IsEmpty(Page.Plot)] + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
           </control>
           <control type="textbox">
             <maxlines>5</maxlines>
             <textcolor>text</textcolor>
             <label>$INFO[Page.Plot]</label>
-            <visible>[!String.IsEmpty(Page.Plot)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+            <visible>[!String.IsEmpty(Page.Plot)] + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
           </control>
           <control type="label">
             <font>smallbold</font>
             <textcolor>grey</textcolor>
             <outline>true</outline>
             <label>$INFO[Page.Meta(•)]$INFO[Addon.Info(mdblist.seen), • ]</label>
-            <visible>[!String.IsEmpty(Page.Meta)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+            <visible>[!String.IsEmpty(Page.Meta)] + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
           </control>
           <control type="label">
             <font>smallbold</font>
             <textcolor>grey</textcolor>
             <label>$INFO[Page.Meta(•)]$INFO[Addon.Info(mdblist.seen), • ]</label>
-            <visible>[!String.IsEmpty(Page.Meta)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+            <visible>[!String.IsEmpty(Page.Meta)] + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
           </control>
         </control>
         <control type="grouplist" id="300">
@@ -195,7 +195,7 @@
           <font>heading</font>
           <outline>true</outline>
           <label>$INFO[Page.Season]</label>
-          <visible>[!Integer.IsGreater(Container(500).NumItems,1)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          <visible>[!Integer.IsGreater(Container(500).NumItems,1)] + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
         </control>
         <control type="label">
           <left>Edge</left>
@@ -204,7 +204,7 @@
           <aligny>center</aligny>
           <font>heading</font>
           <label>$INFO[Page.Season]</label>
-          <visible>[!Integer.IsGreater(Container(500).NumItems,1)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          <visible>[!Integer.IsGreater(Container(500).NumItems,1)] + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
         </control>
         <control type="list" id="500">
           <height>48</height>
@@ -237,7 +237,7 @@
               <font>bodybold</font>
               <outline>true</outline>
               <label>$INFO[ListItem.Label]</label>
-              <visible>[!ListItem.HasFocus] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              <visible>[!ListItem.HasFocus] + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
             </control>
             <control type="label">
               <left>20</left>
@@ -247,7 +247,7 @@
               <aligny>center</aligny>
               <font>bodybold</font>
               <label>$INFO[ListItem.Label]</label>
-              <visible>[!ListItem.HasFocus] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              <visible>[!ListItem.HasFocus] + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
             </control>
             <control type="label">
               <left>20</left>
@@ -319,7 +319,7 @@
                 <scroll>true</scroll>
                 <outline>true</outline>
                 <label>$INFO[ListItem.Title]</label>
-                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
               <control type="label">
                 <left>0</left>
@@ -330,7 +330,7 @@
                 <font>card</font>
                 <scroll>true</scroll>
                 <label>$INFO[ListItem.Title]</label>
-                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
               <control type="label">
                 <left>0</left>
@@ -342,7 +342,7 @@
                 <textcolor>grey</textcolor>
                 <outline>true</outline>
                 <label>$INFO[ListItem.Subtitle]</label>
-                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
               <control type="label">
                 <left>0</left>
@@ -353,7 +353,7 @@
                 <font>small</font>
                 <textcolor>grey</textcolor>
                 <label>$INFO[ListItem.Subtitle]</label>
-                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
           </itemlayout>
         </control>
@@ -371,7 +371,7 @@
           <font>heading</font>
           <outline>true</outline>
           <label>$LOCALIZE[Cast &amp; Crew]</label>
-          <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
         </control>
         <control type="label">
           <left>Edge</left>
@@ -380,7 +380,7 @@
           <aligny>center</aligny>
           <font>heading</font>
           <label>$LOCALIZE[Cast &amp; Crew]</label>
-          <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
         </control>
         <control type="list" id="502">
           <left>0</left>
@@ -413,7 +413,7 @@
                 <align>center</align>
                 <outline>true</outline>
                 <label>$INFO[ListItem.Title]</label>
-                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
               <control type="label">
                 <left>0</left>
@@ -424,7 +424,7 @@
                 <font>smallbold</font>
                 <align>center</align>
                 <label>$INFO[ListItem.Title]</label>
-                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
               <control type="label">
                 <left>0</left>
@@ -437,7 +437,7 @@
                 <textcolor>grey</textcolor>
                 <outline>true</outline>
                 <label>$INFO[ListItem.Subtitle]</label>
-                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
               <control type="label">
                 <left>0</left>
@@ -449,7 +449,7 @@
                 <align>center</align>
                 <textcolor>grey</textcolor>
                 <label>$INFO[ListItem.Subtitle]</label>
-                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
           </itemlayout>
         </control>

@@ -15,7 +15,7 @@ This repo holds two things:
 | Folder | What it is |
 | --- | --- |
 | `skimpy-pyjamas` | The skin |
-| `cast` | Skimpy Pyjamas Extras, the add-on that goes with it |
+| `skimpyextras` | Skimpy Pyjamas Extras, the add-on that goes with it |
 
 ## Setting it up
 
@@ -30,7 +30,7 @@ The skin works without Extras, but the glow doesn't pulse, the player has no cas
 ```bash
 adb connect YOUR.TV.IP:5555
 adb push skimpy-pyjamas /sdcard/Android/data/dev.realjf.tv/files/skins/
-adb push cast /sdcard/Android/data/dev.realjf.tv/files/addons/
+adb push skimpyextras /sdcard/Android/data/dev.realjf.tv/files/addons/
 ```
 
 Keep the folder names as they are. The player's icons and the film on Filmstrip are found by folder name.
@@ -75,19 +75,19 @@ How this skin joins up with its add-ons, so you can do the same in yours. Realfi
 
 ## Skimpy Pyjamas Extras
 
-Its ID is `cast`. Everything it gives a skin:
+Its ID is `skimpyextras`. Everything it gives a skin:
 
 | | |
 | --- | --- |
-| `Addon(cast.people)` | The cast of what's playing. `.Title` is the name, `.Label2` the character, `.Art(thumb)` their photo |
-| `Addon.Info(cast.count)` | How many, or empty until there's a cast to show |
-| `Addon.Info(cast.status)` | Why there's no cast: still loading, none listed, or an error |
-| `Addon.Info(cast.beat)` | The pulse. It switches between empty and `on`, `slow` or `fast` |
-| `Addon.Info(cast.rows)` | `flat`, `lean`, `wall` or `strip` |
-| `Addon.Info(cast.shape)` | `portrait`, `landscape`, or empty for each row's own |
-| `Addon.Info(cast.small)` | Not empty for small cards |
-| `Addon.Info(cast.glow)` | `blue`, `purple`, `gold`, `cyan`, `pink`, `mint`, or empty for white |
-| `Addon.Info(cast.plaintext)` | Not empty when text shadows are off |
+| `Addon(skimpyextras.people)` | The cast of what's playing. `.Title` is the name, `.Label2` the character, `.Art(thumb)` their photo |
+| `Addon.Info(skimpyextras.count)` | How many, or empty until there's a cast to show |
+| `Addon.Info(skimpyextras.status)` | Why there's no cast: still loading, none listed, or an error |
+| `Addon.Info(skimpyextras.beat)` | The pulse. It switches between empty and `on`, `slow` or `fast` |
+| `Addon.Info(skimpyextras.rows)` | `flat`, `lean`, `wall` or `strip` |
+| `Addon.Info(skimpyextras.shape)` | `portrait`, `landscape`, or empty for each row's own |
+| `Addon.Info(skimpyextras.small)` | Not empty for small cards |
+| `Addon.Info(skimpyextras.glow)` | `blue`, `purple`, `gold`, `cyan`, `pink`, `mint`, or empty for white |
+| `Addon.Info(skimpyextras.plaintext)` | Not empty when text shadows are off |
 
 All of the choices are empty or normal when the add-on is off, so test for the special case and let everything else be the default.
 
@@ -97,9 +97,9 @@ The cast row, in the `player` window. An add-on's web video has no cast, so chec
 
 ```xml
 <control type="list" id="665">
-  <visible>Player.IsLibraryItem + !String.IsEmpty(Addon.Info(cast.count))</visible>
+  <visible>Player.IsLibraryItem + !String.IsEmpty(Addon.Info(skimpyextras.count))</visible>
   <height>300</height>
-  <content>Addon(cast.people)</content>
+  <content>Addon(skimpyextras.people)</content>
   <!-- Their page, from MDBList Integration. Leave this out if you don't use it. -->
   <onclick>RunScript(mdblist.person,$INFO[ListItem.Title])</onclick>
   <itemlayout width="250" height="300">
@@ -129,7 +129,7 @@ The cast row, in the `player` window. An add-on's web video has no cast, so chec
 Skins can't repeat an animation, so the add-on supplies the beat. The time should match the word: `on` is 1200, `slow` 2000 and `fast` 700.
 
 ```xml
-<animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),on)" effect="fade" start="100" end="30" time="1200"/>
+<animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),on)" effect="fade" start="100" end="30" time="1200"/>
 ```
 
 ## Where the other add-ons plug in
@@ -137,7 +137,7 @@ Skins can't repeat an animation, so the add-on supplies the beat. The time shoul
 | Place | File | What to look for |
 | --- | --- | --- |
 | Details: the MDBList button and "You last watched this" | `Details.xml` | `mdblist.title`, `mdblist.seen` |
-| Player: the MDBList button and cast row | `Player.xml` | `mdblist.title`, `mdblist.person`, `cast.people` |
+| Player: the MDBList button and cast row | `Player.xml` | `mdblist.title`, `mdblist.person`, `skimpyextras.people` |
 | Hold-OK menu | `ContextMenu.xml` | `mdblist.menu` |
 | Home: the PyjamaTube button | `Home.xml` | `pyjamatube.ready` |
 | PyjamaTube's page, redrawn by the skin | `PyjamaTube.xml` | the whole file |

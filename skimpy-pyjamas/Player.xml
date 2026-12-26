@@ -172,11 +172,11 @@
         <trackcolor>track</trackcolor>
         <onup condition="Page.HasSkip">SetFocus(608)</onup>
         <onup condition="!Page.HasSkip">SetFocus(690)</onup>
-        <!-- Down: the cast row, from the "cast" add-on. An add-on's videos have no cast. -->
+        <!-- Down: the cast row, from the "skimpyextras" add-on. An add-on's videos have no cast. -->
         <ondown condition="!Player.IsLibraryItem">noop</ondown>
         <ondown condition="Player.IsLibraryItem">SetProperty(overlay,cast)</ondown>
-        <ondown condition="Player.IsLibraryItem + !String.IsEmpty(Addon.Info(cast.count))">SetFocus(665)</ondown>
-        <ondown condition="Player.IsLibraryItem + String.IsEmpty(Addon.Info(cast.count))">SetFocus(666)</ondown>
+        <ondown condition="Player.IsLibraryItem + !String.IsEmpty(Addon.Info(skimpyextras.count))">SetFocus(665)</ondown>
+        <ondown condition="Player.IsLibraryItem + String.IsEmpty(Addon.Info(skimpyextras.count))">SetFocus(666)</ondown>
       </control>
       <!-- When the bar is selected: a glowing dot where you are, which moves along with it. -->
       <control type="image">
@@ -282,7 +282,7 @@
         <textcolor>grey</textcolor>
         <focusedcolor>text</focusedcolor>
         <label>$VAR[CastNote]</label>
-        <visible>String.IsEmpty(Addon.Info(cast.count))</visible>
+        <visible>String.IsEmpty(Addon.Info(skimpyextras.count))</visible>
         <onup>ClearProperty(overlay)</onup>
         <onup>SetFocus(1)</onup>
         <ondown>noop</ondown>
@@ -295,7 +295,7 @@
         <top>716</top>
         <width>1920</width>
         <height>300</height>
-        <content>Addon(cast.people)</content>
+        <content>Addon(skimpyextras.people)</content>
         <itemgap>10</itemgap>
         <padding start="35" end="35"/>
         <scrolltime>300</scrolltime>

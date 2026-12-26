@@ -61,7 +61,7 @@
         <textcolor>text</textcolor>
         <outline>true</outline>
         <label>$INFO[Container.ListItem.Title]</label>
-        <visible>[String.IsEmpty(Container.ListItem.Art(clearlogo))] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        <visible>[String.IsEmpty(Container.ListItem.Art(clearlogo))] + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
       </control>
       <control type="textbox">
         <width>640</width>
@@ -72,33 +72,33 @@
         <linespacing>0</linespacing>
         <textcolor>text</textcolor>
         <label>$INFO[Container.ListItem.Title]</label>
-        <visible>[String.IsEmpty(Container.ListItem.Art(clearlogo))] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        <visible>[String.IsEmpty(Container.ListItem.Art(clearlogo))] + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
       </control>
       <control type="textbox">
         <maxlines>5</maxlines>
         <textcolor>text</textcolor>
         <outline>true</outline>
         <label>$INFO[Container.ListItem.Plot]</label>
-        <visible>[!String.IsEmpty(Container.ListItem.Plot)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        <visible>[!String.IsEmpty(Container.ListItem.Plot)] + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
       </control>
       <control type="textbox">
         <maxlines>5</maxlines>
         <textcolor>text</textcolor>
         <label>$INFO[Container.ListItem.Plot]</label>
-        <visible>[!String.IsEmpty(Container.ListItem.Plot)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        <visible>[!String.IsEmpty(Container.ListItem.Plot)] + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
       </control>
       <control type="label">
         <font>smallbold</font>
         <textcolor>grey</textcolor>
         <outline>true</outline>
         <label>$INFO[Container.ListItem.Meta(•)]</label>
-        <visible>[!String.IsEmpty(Container.ListItem.Meta)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        <visible>[!String.IsEmpty(Container.ListItem.Meta)] + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
       </control>
       <control type="label">
         <font>smallbold</font>
         <textcolor>grey</textcolor>
         <label>$INFO[Container.ListItem.Meta(•)]</label>
-        <visible>[!String.IsEmpty(Container.ListItem.Meta)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        <visible>[!String.IsEmpty(Container.ListItem.Meta)] + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
       </control>
     </control>
 
@@ -115,7 +115,7 @@
       <onback>SetFocus(902)</onback>
 
       <!-- LEANING IN: used when "Home rows" is set to it in Skimpy Pyjamas Extras. -->
-      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),lean) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]] + String.Contains(Row.Title,Upcoming)">
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(skimpyextras.rows),lean) + [String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]] + String.Contains(Row.Title,Upcoming)">
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <!-- Leaning in, overlapping, with the selected tile in the middle. -->
         <control type="coverflow" id="50">
@@ -168,7 +168,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <outline>true</outline><label>$VAR[TileLine]</label>
-                  <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="label">
                   <left>20</left>
@@ -179,7 +179,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <label>$VAR[TileLine]</label>
-                  <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="progress">
                   <left>20</left>
@@ -197,7 +197,7 @@
         </control>
       </rowlayout>
 
-      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),lean) + String.Contains(Row.Title,Upcoming)">
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(skimpyextras.rows),lean) + String.Contains(Row.Title,Upcoming)">
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <!-- Leaning in, overlapping, with the selected tile in the middle. -->
         <control type="coverflow" id="50">
@@ -254,7 +254,7 @@
         </control>
       </rowlayout>
 
-      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),lean) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]]">
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(skimpyextras.rows),lean) + [String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]]">
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <!-- Leaning in, overlapping, with the selected tile in the middle. -->
         <control type="coverflow" id="50">
@@ -308,7 +308,7 @@
                   <scroll>true</scroll>
                   <outline>true</outline><label>$VAR[TileLine]</label>
                   <!-- YouTube pictures have enough writing on them, and the title is at the top. -->
-                  <visible>[!String.IsEqual(Row.Title,YouTube)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="label">
                   <left>20</left>
@@ -320,7 +320,7 @@
                   <scroll>true</scroll>
                   <label>$VAR[TileLine]</label>
                   <!-- YouTube pictures have enough writing on them, and the title is at the top. -->
-                  <visible>[!String.IsEqual(Row.Title,YouTube)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="progress">
                   <left>20</left>
@@ -337,7 +337,7 @@
         </control>
       </rowlayout>
 
-      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),lean)">
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(skimpyextras.rows),lean)">
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <!-- Leaning in, overlapping, with the selected tile in the middle. -->
         <control type="coverflow" id="50">
@@ -395,7 +395,7 @@
 
       <!-- WALL: the shape from Realfin's Showcase add-on, used when "Home rows" is set to it in Skimpy Pyjamas Extras.
            One wide and one upright version. The dates only show on Upcoming. -->
-      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),wall) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]]">
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(skimpyextras.rows),wall) + [String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]]">
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <control type="coverflow" id="50">
           <left>0</left>
@@ -447,7 +447,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <outline>true</outline><label>$VAR[TileLine]</label>
-                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="label">
                   <left>20</left>
@@ -458,7 +458,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <label>$VAR[TileLine]</label>
-                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="progress">
                   <left>20</left>
@@ -481,7 +481,7 @@
         </control>
       </rowlayout>
 
-      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),wall)">
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(skimpyextras.rows),wall)">
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <control type="coverflow" id="50">
           <left>0</left>
@@ -549,7 +549,7 @@
            "FilmRow" is a length of empty film behind the row, so it reaches both sides of the screen however few titles there are.
            It's a wraplist, so the film goes round and round, with the last title before the first. The selected frame stays put and the film moves through it.
            A coverflow makes the frames further out smaller, which leaves gaps. The light on the selected frame is in "Film" and "FilmLight". -->
-      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),strip) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]]">
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(skimpyextras.rows),strip) + [String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]]">
         <include content="RowHeading"><param name="y" value="15"/></include>
         <include content="FilmRow"/>
         <control type="wraplist" id="50">
@@ -594,7 +594,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <outline>true</outline><label>$VAR[TileLine]</label>
-                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="label">
                   <left>20</left>
@@ -605,7 +605,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <label>$VAR[TileLine]</label>
-                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="progress">
                   <left>20</left>
@@ -629,7 +629,7 @@
         </control>
       </rowlayout>
 
-      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),strip)">
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(skimpyextras.rows),strip)">
         <include content="RowHeading"><param name="y" value="15"/></include>
         <include content="FilmRow"/>
         <control type="wraplist" id="50">
@@ -688,7 +688,7 @@
       </rowlayout>
 
       <!-- SMALL: the flat rows again, used when "Card size" is Small in Skimpy Pyjamas Extras. Wide 570 x 321, posters 214 x 321. -->
-      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(cast.small)) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]] + String.Contains(Row.Title,Upcoming)">
+      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(skimpyextras.small)) + [String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]] + String.Contains(Row.Title,Upcoming)">
         <include content="RowHeading"><param name="y" value="90"/></include>
         <control type="list" id="50">
           <left>0</left>
@@ -720,7 +720,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <outline>true</outline><label>$VAR[TileLine]</label>
-                  <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="label">
                   <left>20</left>
@@ -731,7 +731,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <label>$VAR[TileLine]</label>
-                  <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="progress">
                   <left>20</left>
@@ -749,7 +749,7 @@
         </control>
       </rowlayout>
 
-      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(cast.small)) + String.Contains(Row.Title,Upcoming)">
+      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(skimpyextras.small)) + String.Contains(Row.Title,Upcoming)">
         <include content="RowHeading"><param name="y" value="90"/></include>
         <control type="list" id="50">
           <left>0</left>
@@ -785,7 +785,7 @@
         </control>
       </rowlayout>
 
-      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(cast.small)) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]]">
+      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(skimpyextras.small)) + [String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]]">
         <include content="RowHeading"><param name="y" value="90"/></include>
         <control type="list" id="50">
           <left>0</left>
@@ -817,7 +817,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <outline>true</outline><label>$VAR[TileLine]</label>
-                  <visible>[!String.IsEqual(Row.Title,YouTube)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="label">
                   <left>20</left>
@@ -828,7 +828,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <label>$VAR[TileLine]</label>
-                  <visible>[!String.IsEqual(Row.Title,YouTube)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="progress">
                   <left>20</left>
@@ -845,7 +845,7 @@
         </control>
       </rowlayout>
 
-      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(cast.small))">
+      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(skimpyextras.small))">
         <include content="RowHeading"><param name="y" value="90"/></include>
         <control type="list" id="50">
           <left>0</left>
@@ -881,7 +881,7 @@
       </rowlayout>
       <!-- FLAT: the normal rows. -->
       <!-- Upcoming: the same cards, with the date in the top left corner. -->
-      <rowlayout height="511" condition="[String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]] + String.Contains(Row.Title,Upcoming)">
+      <rowlayout height="511" condition="[String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]] + String.Contains(Row.Title,Upcoming)">
         <include content="RowHeading"/>
         <control type="list" id="50">
           <left>0</left>
@@ -914,7 +914,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <outline>true</outline><label>$VAR[TileLine]</label>
-                  <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="label">
                   <left>20</left>
@@ -925,7 +925,7 @@
                   <font>card</font>
                   <scroll>true</scroll>
                   <label>$VAR[TileLine]</label>
-                  <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="progress">
                   <left>20</left>
@@ -981,7 +981,7 @@
       </rowlayout>
 
       <!-- Wide cards: 2.5 across. 730 x 411, gap 24, running off the right edge. -->
-      <rowlayout height="511" condition="[String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]]">
+      <rowlayout height="511" condition="[String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]]">
         <include content="RowHeading"/>
         <control type="list" id="50">
           <left>0</left>
@@ -1015,7 +1015,7 @@
                   <scroll>true</scroll>
                   <outline>true</outline><label>$VAR[TileLine]</label>
                   <!-- YouTube pictures have enough writing on them, and the title is at the top. -->
-                  <visible>[!String.IsEqual(Row.Title,YouTube)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="label">
                   <left>20</left>
@@ -1027,7 +1027,7 @@
                   <scroll>true</scroll>
                   <label>$VAR[TileLine]</label>
                   <!-- YouTube pictures have enough writing on them, and the title is at the top. -->
-                  <visible>[!String.IsEqual(Row.Title,YouTube)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
                 </control>
                 <control type="progress">
                   <left>20</left>

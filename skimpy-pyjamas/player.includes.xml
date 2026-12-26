@@ -1,6 +1,6 @@
 <includes>
   <variable name="CastNote">
-    <value condition="!String.IsEmpty(Addon.Info(cast.status))">$INFO[Addon.Info(cast.status)]</value>
+    <value condition="!String.IsEmpty(Addon.Info(skimpyextras.status))">$INFO[Addon.Info(skimpyextras.status)]</value>
     <value>Turn on Skimpy Pyjamas Extras in Settings, Add-ons.</value>
   </variable>
 

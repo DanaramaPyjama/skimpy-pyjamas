@@ -125,7 +125,7 @@
                 <font>card</font>
                 <scroll>true</scroll>
                 <outline>true</outline><label>$INFO[ListItem.Title]</label>
-                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
               <control type="label">
                 <left>20</left>
@@ -136,7 +136,7 @@
                 <font>card</font>
                 <scroll>true</scroll>
                 <label>$INFO[ListItem.Title]</label>
-                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
             </include>
           </itemlayout>
@@ -187,7 +187,7 @@
                 <font>card</font>
                 <scroll>true</scroll>
                 <outline>true</outline><label>$INFO[ListItem.Title]</label>
-                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
               <control type="label">
                 <left>20</left>
@@ -198,7 +198,7 @@
                 <font>card</font>
                 <scroll>true</scroll>
                 <label>$INFO[ListItem.Title]</label>
-                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
               <control type="label">
                 <left>20</left>
@@ -209,7 +209,7 @@
                 <font>small</font>
                 <textcolor>grey</textcolor>
                 <outline>true</outline><label>$VAR[CardLine]</label>
-                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
               <control type="label">
                 <left>20</left>
@@ -220,7 +220,7 @@
                 <font>small</font>
                 <textcolor>grey</textcolor>
                 <label>$VAR[CardLine]</label>
-                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
               </control>
           </include>
         </itemlayout>

@@ -30,7 +30,7 @@
       <textcolor>text</textcolor>
       <label>$INFO[Container(41).ListItem.Title]</label>
       <outline>true</outline>
-      <visible>Container(41).HasFocus + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      <visible>Container(41).HasFocus + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
     </control>
     <control type="textbox">
       <left>48</left>
@@ -43,7 +43,7 @@
       <linespacing>0</linespacing>
       <textcolor>text</textcolor>
       <label>$INFO[Container(41).ListItem.Title]</label>
-      <visible>Container(41).HasFocus + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      <visible>Container(41).HasFocus + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
     </control>
     <control type="label">
       <left>48</left>
@@ -55,7 +55,7 @@
       <textcolor>grey</textcolor>
       <label>$INFO[Container(41).ListItem.Plot]</label>
       <outline>true</outline>
-      <visible>Container(41).HasFocus + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      <visible>Container(41).HasFocus + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
     </control>
     <control type="label">
       <left>48</left>
@@ -66,7 +66,7 @@
       <font>small</font>
       <textcolor>grey</textcolor>
       <label>$INFO[Container(41).ListItem.Plot]</label>
-      <visible>Container(41).HasFocus + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      <visible>Container(41).HasFocus + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
     </control>
     <control type="label">
       <left>48</left>
@@ -78,7 +78,7 @@
       <textcolor>text</textcolor>
       <label>PyjamaTube</label>
       <outline>true</outline>
-      <visible>!Container(41).HasFocus + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      <visible>!Container(41).HasFocus + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
     </control>
     <control type="label">
       <left>48</left>
@@ -89,7 +89,7 @@
       <font>headline</font>
       <textcolor>text</textcolor>
       <label>PyjamaTube</label>
-      <visible>!Container(41).HasFocus + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      <visible>!Container(41).HasFocus + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
     </control>
 
     <!-- "Checking for new videos", and any problems. -->
@@ -211,7 +211,7 @@
           <focusedcolor>text</focusedcolor>
           <label>$INFO[ListItem.Label2]</label>
           <outline>true</outline>
-          <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
         </control>
         <control type="label">
           <left>52</left>
@@ -223,7 +223,7 @@
           <textcolor>grey</textcolor>
           <focusedcolor>text</focusedcolor>
           <label>$INFO[ListItem.Label2]</label>
-          <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
         </control>
       </itemlayout>
     </control>

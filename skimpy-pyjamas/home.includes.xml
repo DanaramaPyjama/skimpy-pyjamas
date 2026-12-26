@@ -153,9 +153,9 @@
           <control type="group">
             <width>$PARAM[width]</width>
             <height>436</height>
-            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),on)" effect="fade" start="100" end="70" time="1200" tween="quadratic" easing="inout"/>
-            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),slow)" effect="fade" start="100" end="70" time="2000" tween="quadratic" easing="inout"/>
-            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),fast)" effect="fade" start="100" end="70" time="700" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),on)" effect="fade" start="100" end="70" time="1200" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),slow)" effect="fade" start="100" end="70" time="2000" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),fast)" effect="fade" start="100" end="70" time="700" tween="quadratic" easing="inout"/>
             <control type="image">
               <top>0</top>
               <width>$PARAM[width]</width>
@@ -318,19 +318,19 @@
           <height>$PARAM[height]</height>
           <visible>$PARAM[glowwhen]</visible>
           <animation type="Focus" effect="fade" start="0" end="100" time="240"/>
-          <!-- The pulse: the "cast" add-on turns "beat" on and off. "end" is how faint it gets.
+          <!-- The pulse: the "skimpyextras" add-on turns "beat" on and off. "end" is how faint it gets.
                The word it uses picks the speed. Set to Still, or with the add-on off, the glow doesn't move. -->
           <control type="group">
             <width>$PARAM[width]</width>
             <height>$PARAM[height]</height>
-            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),on)" effect="fade" start="100" end="30" time="1200" tween="quadratic" easing="inout"/>
-            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),slow)" effect="fade" start="100" end="30" time="2000" tween="quadratic" easing="inout"/>
-            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),fast)" effect="fade" start="100" end="30" time="700" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),on)" effect="fade" start="100" end="30" time="1200" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),slow)" effect="fade" start="100" end="30" time="2000" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),fast)" effect="fade" start="100" end="30" time="700" tween="quadratic" easing="inout"/>
             <!-- White, or the colour chosen in the add-on. Only one of these is drawn. -->
             <control type="group">
               <width>$PARAM[width]</width>
               <height>$PARAM[height]</height>
-              <visible>String.IsEmpty(Addon.Info(cast.glow))</visible>
+              <visible>String.IsEmpty(Addon.Info(skimpyextras.glow))</visible>
               <control type="image">
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
@@ -347,7 +347,7 @@
             <control type="group">
               <width>$PARAM[width]</width>
               <height>$PARAM[height]</height>
-              <visible>String.IsEqual(Addon.Info(cast.glow),blue)</visible>
+              <visible>String.IsEqual(Addon.Info(skimpyextras.glow),blue)</visible>
               <control type="image">
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
@@ -364,7 +364,7 @@
             <control type="group">
               <width>$PARAM[width]</width>
               <height>$PARAM[height]</height>
-              <visible>String.IsEqual(Addon.Info(cast.glow),purple)</visible>
+              <visible>String.IsEqual(Addon.Info(skimpyextras.glow),purple)</visible>
               <control type="image">
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
@@ -381,7 +381,7 @@
             <control type="group">
               <width>$PARAM[width]</width>
               <height>$PARAM[height]</height>
-              <visible>String.IsEqual(Addon.Info(cast.glow),gold)</visible>
+              <visible>String.IsEqual(Addon.Info(skimpyextras.glow),gold)</visible>
               <control type="image">
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
@@ -398,7 +398,7 @@
             <control type="group">
               <width>$PARAM[width]</width>
               <height>$PARAM[height]</height>
-              <visible>String.IsEqual(Addon.Info(cast.glow),cyan)</visible>
+              <visible>String.IsEqual(Addon.Info(skimpyextras.glow),cyan)</visible>
               <control type="image">
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
@@ -415,7 +415,7 @@
             <control type="group">
               <width>$PARAM[width]</width>
               <height>$PARAM[height]</height>
-              <visible>String.IsEqual(Addon.Info(cast.glow),pink)</visible>
+              <visible>String.IsEqual(Addon.Info(skimpyextras.glow),pink)</visible>
               <control type="image">
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
@@ -432,7 +432,7 @@
             <control type="group">
               <width>$PARAM[width]</width>
               <height>$PARAM[height]</height>
-              <visible>String.IsEqual(Addon.Info(cast.glow),mint)</visible>
+              <visible>String.IsEqual(Addon.Info(skimpyextras.glow),mint)</visible>
               <control type="image">
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
@@ -535,7 +535,7 @@
         <focusedcolor>text</focusedcolor>
         <outline>true</outline>
         <label>$INFO[Row.Title]</label>
-        <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
       </control>
       <control type="label">
         <left>$PARAM[x]</left>
@@ -548,7 +548,7 @@
         <textcolor>grey</textcolor>
         <focusedcolor>text</focusedcolor>
         <label>$INFO[Row.Title]</label>
-        <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
       </control>
     </definition>
   </include>
