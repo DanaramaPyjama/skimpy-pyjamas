@@ -266,7 +266,7 @@
         <height>76</height>
         <control type="label">
           <left>18</left>
-          <width>390</width>
+          <width>452</width>
           <height>40</height>
           <aligny>center</aligny>
           <font>bodybold</font>
@@ -275,38 +275,12 @@
         <control type="label">
           <left>18</left>
           <top>46</top>
-          <width>390</width>
+          <width>452</width>
           <height>30</height>
           <aligny>center</aligny>
           <font>small</font>
           <textcolor>grey</textcolor>
           <label>$INFO[Page.Subtitle]</label>
-        </control>
-        <!-- MDBList: comments and ratings. Press up from the first option. -->
-        <control type="group">
-          <left>424</left>
-          <width>56</width>
-          <height>56</height>
-          <visible>!String.IsEmpty(Page.Id) + !String.IsEmpty(Addon.Info(mdblist.ready))</visible>
-          <control type="button" id="20">
-            <width>56</width>
-            <height>56</height>
-            <radius>28</radius>
-            <color>none</color>
-            <focuscolor>focus</focuscolor>
-            <onclick>RunScript(mdblist.menu,$INFO[Page.Id])</onclick>
-            <onclick>Back</onclick>
-            <onup>noop</onup>
-            <ondown>SetFocus(10)</ondown>
-            <onleft>noop</onleft>
-            <onright>noop</onright>
-          </control>
-          <include content="PlayerPicture">
-            <param name="id" value="20"/>
-            <param name="picture" value="mdblist"/>
-            <param name="size" value="28"/>
-            <param name="inset" value="14"/>
-          </include>
         </control>
       </control>
       <control type="list" id="10">
@@ -316,7 +290,6 @@
         <maxheight>780</maxheight>
         <orientation>vertical</orientation>
         <content>menu.items</content>
-        <onup condition="!String.IsEmpty(Page.Id) + !String.IsEmpty(Addon.Info(mdblist.ready))">SetFocus(20)</onup>
         <padding start="8" end="0"/>
         <itemgap>4</itemgap>
         <scrolltime>180</scrolltime>

@@ -140,7 +140,6 @@ Skins can't repeat an animation, so the add-on supplies the beat. The time shoul
 | --- | --- | --- |
 | Details: the MDBList button and "You last watched this" | `Details.xml` | `mdblist.title`, `mdblist.seen` |
 | Player: the MDBList button and cast row | `Player.xml` | `mdblist.title`, `mdblist.person`, `skimpyextras.people` |
-| Hold-OK menu | `ContextMenu.xml` | `mdblist.menu` |
 | Home: the PyjamaTube button | `Home.xml` | `pyjamatube.ready` |
 | PyjamaTube's page, redrawn by the skin | `PyjamaTube.xml` | the whole file |
 

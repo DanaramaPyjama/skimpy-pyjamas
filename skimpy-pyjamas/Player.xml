@@ -63,13 +63,26 @@
         <ondown>SetFocus(1)</ondown>
         <onleft>noop</onleft>
         <onright>SetFocus(600)</onright>
-        <include content="PlayerIcon">
-          <param name="id" value="603"/>
-          <param name="icon" value="episodes"/>
+        <control type="group">
+          <width>56</width>
+          <height>56</height>
           <visible>Player.HasChapters</visible>
-          <onclick>SetProperty(overlay,chapters)</onclick>
-          <onclick>SetFocus(660)</onclick>
-        </include>
+          <control type="button" id="603">
+            <width>56</width>
+            <height>56</height>
+            <radius>28</radius>
+            <color>none</color>
+            <focuscolor>focus</focuscolor>
+            <onclick>SetProperty(overlay,chapters)</onclick>
+            <onclick>SetFocus(660)</onclick>
+          </control>
+          <include content="PlayerPicture">
+            <param name="id" value="603"/>
+            <param name="picture" value="chapters"/>
+            <param name="size" value="40"/>
+            <param name="inset" value="8"/>
+          </include>
+        </control>
         <control type="group">
           <width>56</width>
           <height>56</height>
@@ -89,8 +102,8 @@
           <include content="PlayerPicture">
             <param name="id" value="609"/>
             <param name="picture" value="versions"/>
-            <param name="size" value="32"/>
-            <param name="inset" value="12"/>
+            <param name="size" value="40"/>
+            <param name="inset" value="8"/>
           </include>
         </control>
         <include content="PlayerIcon">
@@ -116,8 +129,8 @@
           <include content="PlayerPicture">
             <param name="id" value="606"/>
             <param name="picture" value="mdblist"/>
-            <param name="size" value="28"/>
-            <param name="inset" value="14"/>
+            <param name="size" value="40"/>
+            <param name="inset" value="8"/>
           </include>
         </control>
       </control>
@@ -147,18 +160,44 @@
           <visible>Page.HasSkip</visible>
           <onclick>Player.Skip</onclick>
         </control>
-        <include content="PlayerIcon">
-          <param name="id" value="604"/>
-          <param name="icon" value="subtitles"/>
-          <onclick>SetProperty(overlay,subtitles)</onclick>
-          <onclick>SetFocus(620)</onclick>
-        </include>
-        <include content="PlayerIcon">
-          <param name="id" value="605"/>
-          <param name="icon" value="audio"/>
-          <onclick>SetProperty(overlay,audio)</onclick>
-          <onclick>SetFocus(610)</onclick>
-        </include>
+        <control type="group">
+          <width>56</width>
+          <height>56</height>
+          <control type="button" id="604">
+            <width>56</width>
+            <height>56</height>
+            <radius>28</radius>
+            <color>none</color>
+            <focuscolor>focus</focuscolor>
+            <onclick>SetProperty(overlay,subtitles)</onclick>
+            <onclick>SetFocus(620)</onclick>
+          </control>
+          <include content="PlayerPicture">
+            <param name="id" value="604"/>
+            <param name="picture" value="subtitles"/>
+            <param name="size" value="40"/>
+            <param name="inset" value="8"/>
+          </include>
+        </control>
+        <control type="group">
+          <width>56</width>
+          <height>56</height>
+          <control type="button" id="605">
+            <width>56</width>
+            <height>56</height>
+            <radius>28</radius>
+            <color>none</color>
+            <focuscolor>focus</focuscolor>
+            <onclick>SetProperty(overlay,audio)</onclick>
+            <onclick>SetFocus(610)</onclick>
+          </control>
+          <include content="PlayerPicture">
+            <param name="id" value="605"/>
+            <param name="picture" value="audio"/>
+            <param name="size" value="40"/>
+            <param name="inset" value="8"/>
+          </include>
+        </control>
       </control>
 
       <control type="seekbar" id="1">
