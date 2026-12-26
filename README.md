@@ -156,3 +156,9 @@ Each add-on's README has the code to copy: [MDBList Integration](https://github.
 | The picture on the All collections tile | `collections.jpg`: wide, with the main thing in the middle |
 | The shapes of Home's rows | `Home.xml`: one `rowlayout` for each style and shape |
 | The player's buttons and panels | `player.includes.xml` |
+
+---
+
+## Credits
+
+Thanks to Doc, the developer of Realfin. The Leaning in and Wall styles for Home rows, and the way you move through them, are his.
