@@ -101,7 +101,7 @@
           </control>
           <include content="PlayerPicture">
             <param name="id" value="609"/>
-            <param name="picture" value="versions"/>
+            <param name="picture" value="more"/>
             <param name="size" value="40"/>
             <param name="inset" value="8"/>
           </include>
@@ -113,6 +113,26 @@
           <onclick>SetProperty(overlay,stats)</onclick>
           <onclick>SetFocus(680)</onclick>
         </include>
+        <control type="group">
+          <width>56</width>
+          <height>56</height>
+          <!-- PyjamaTube: more from this channel. -->
+          <visible>!Player.IsLibraryItem + !String.IsEmpty(Addon.Info(pyjamatube.playing))</visible>
+          <control type="button" id="611">
+            <width>56</width>
+            <height>56</height>
+            <radius>28</radius>
+            <color>none</color>
+            <focuscolor>focus</focuscolor>
+            <onclick>RunScript(pyjamatube.more)</onclick>
+          </control>
+          <include content="PlayerPicture">
+            <param name="id" value="611"/>
+            <param name="picture" value="more"/>
+            <param name="size" value="40"/>
+            <param name="inset" value="8"/>
+          </include>
+        </control>
         <control type="group">
           <width>56</width>
           <height>56</height>
@@ -211,8 +231,9 @@
         <trackcolor>track</trackcolor>
         <onup condition="Page.HasSkip">SetFocus(608)</onup>
         <onup condition="!Page.HasSkip">SetFocus(690)</onup>
-        <!-- Down: the cast row, from the "skimpyextras" add-on. An add-on's videos have no cast. -->
-        <ondown condition="!Player.IsLibraryItem">noop</ondown>
+        <!-- Down: the cast row, from the "skimpyextras" add-on. For PyjamaTube, more from the same channel. Other add-ons' videos have neither. -->
+        <ondown condition="!Player.IsLibraryItem + !String.IsEmpty(Addon.Info(pyjamatube.playing))">RunScript(pyjamatube.more)</ondown>
+        <ondown condition="!Player.IsLibraryItem + String.IsEmpty(Addon.Info(pyjamatube.playing))">noop</ondown>
         <ondown condition="Player.IsLibraryItem">SetProperty(overlay,cast)</ondown>
         <ondown condition="Player.IsLibraryItem + !String.IsEmpty(Addon.Info(skimpyextras.count))">SetFocus(665)</ondown>
         <ondown condition="Player.IsLibraryItem + String.IsEmpty(Addon.Info(skimpyextras.count))">SetFocus(666)</ondown>

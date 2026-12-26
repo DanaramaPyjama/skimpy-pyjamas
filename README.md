@@ -55,7 +55,7 @@ Changes show straight away.
 ## Using it
 
 - **Home:** Up from the top row reaches the glass bar.
-- **Player:** Up from the progress bar reaches the buttons. Down shows the cast.
+- **Player:** Up from the progress bar reaches the buttons. Down shows the cast, or for a PyjamaTube video, more from the same channel.
 - **Versions:** the player's versions button lists the other versions of what you're watching. Press OK to switch.
 
 The badges on the Versions page and in the player's versions list look for hidden markers that a custom AIOStreams formatter adds to each stream. Without it you get the names and descriptions, but no badges.
