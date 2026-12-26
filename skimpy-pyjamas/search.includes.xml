@@ -1,0 +1,17 @@
+<includes>
+  <variable name="SearchHeading">
+    <value condition="Page.IsListening">$LOCALIZE[Listening…]</value>
+    <value condition="!String.IsEmpty(Page.Query)">$INFO[Page.Query]</value>
+    <value>$LOCALIZE[Movies, Shows and People]</value>
+  </variable>
+  <variable name="SearchArt">
+    <value condition="!String.IsEmpty(Container.ListItem.Art(fanart))">$INFO[Container.ListItem.Art(fanart)]</value>
+    <value condition="!String.IsEmpty(Container(51).ListItem.Art(fanart))">$INFO[Container(51).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(55).ListItem.Art(fanart)]</value>
+  </variable>
+  <!-- Wide picture for a result. -->
+  <variable name="ResultArt">
+    <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+    <value>$INFO[ListItem.Art(poster)]</value>
+  </variable>
+</includes>

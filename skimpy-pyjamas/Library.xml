@@ -1,0 +1,264 @@
+<window name="library">
+  <defaultcontrol>206</defaultcontrol>
+  <onload>ClearProperty(menu)</onload>
+
+  <background>
+    <control type="image"><color>background</color></control>
+    <control type="image">
+      <texture>$VAR[CollectionHero]</texture>
+      <aspectratio>scale</aspectratio>
+      <fadetime wait="250">600</fadetime>
+    </control>
+    <control type="gradient">
+      <width>1150</width>
+      <height>1080</height>
+      <direction>right</direction>
+      <from>shadehalf</from>
+      <to>clear</to>
+    </control>
+    <control type="gradient">
+      <top>420</top>
+      <height>600</height>
+      <direction>down</direction>
+      <from>clear</from>
+      <to>background</to>
+    </control>
+    <control type="image">
+      <top>1020</top>
+      <height>60</height>
+      <color>background</color>
+    </control>
+    <!-- Blurred while you are in the grid, so the tiles stand out. -->
+    <control type="group">
+      <visible>Control.HasFocus(50)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="450"/>
+      <animation type="Hidden" effect="fade" start="100" end="0" time="450"/>
+      <control type="image"><color>background</color></control>
+      <include content="SoftBackdrop"><param name="art" value="$VAR[CollectionHero]"/></include>
+    </control>
+  </background>
+
+  <controls>
+    <!-- Name, filters and sub-collections. Slides away when you move down into the grid. -->
+    <control type="group">
+      <animation type="Conditional" condition="Control.HasFocus(50)">
+        <effect type="slide" start="0,0" end="0,-300" time="400" tween="cubic" easing="out"/>
+        <effect type="fade" start="100" end="0" time="220"/>
+      </animation>
+      <control type="textbox">
+        <left>Edge</left>
+        <top>409</top>
+        <width>1200</width>
+        <height>150</height>
+        <aligny>bottom</aligny>
+        <maxlines>2</maxlines>
+        <font>title</font>
+        <linespacing>0</linespacing>
+        <textcolor>text</textcolor>
+        <label>$INFO[Page.Title]</label>
+      </control>
+      <control type="grouplist" id="200">
+        <left>Edge</left>
+        <top>585</top>
+        <width>1700</width>
+        <height>68</height>
+        <orientation>horizontal</orientation>
+        <itemgap>24</itemgap>
+        <onup>noop</onup>
+        <ondown condition="Integer.IsGreater(Container(60).NumItems,0)">SetFocus(60)</ondown>
+        <ondown condition="!Integer.IsGreater(Container(60).NumItems,0)">SetFocus(50)</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onback>Back</onback>
+        <control type="button" id="206">
+          <width>auto</width>
+          <height>68</height>
+          <radius>34</radius>
+          <textoffsetx>64</textoffsetx>
+          <font>bodybold</font>
+          <color>fill</color>
+          <focuscolor>focus</focuscolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <label>$LOCALIZE[Shuffle]</label>
+          <onclick>Shuffle</onclick>
+        </control>
+        <include content="FilterButton">
+          <param name="id" value="203"/>
+          <param name="menu" value="genres"/>
+          <param name="label" value="$INFO[Page.Genre]"/>
+          <visible>Integer.IsGreater(Container(212).NumItems,1)</visible>
+        </include>
+        <include content="FilterButton">
+          <param name="id" value="204"/>
+          <param name="menu" value="shows"/>
+          <param name="label" value="$INFO[Page.Show]"/>
+        </include>
+      </control>
+        <control type="list" id="60">
+          <left>24</left>
+          <top>667</top>
+          <width>1872</width>
+          <height>413</height>
+          <content>library.folders</content>
+          <itemgap>24</itemgap>
+          <padding start="24" end="24"/>
+          <scrolltime>400</scrolltime>
+          <visible>Integer.IsGreater(Container(60).NumItems,0)</visible>
+          <onup>SetFocus(200)</onup>
+          <ondown>SetFocus(50)</ondown>
+          <onback>SetFocus(200)</onback>
+          <onclick>Skin.SetString(folderhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Select</onclick>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="592" height="413">
+            <include content="HomeCard">
+              <param name="width" value="592"/>
+              <param name="height" value="333"/>
+              <param name="art" value="$VAR[FolderArt]"/>
+              <control type="label">
+                <left>20</left>
+                <top>285</top>
+                <width>552</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>card</font>
+                <scroll>true</scroll>
+                <outline>true</outline><label>$INFO[ListItem.Title]</label>
+                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>20</left>
+                <top>285</top>
+                <width>552</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>card</font>
+                <scroll>true</scroll>
+                <label>$INFO[ListItem.Title]</label>
+                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+            </include>
+          </itemlayout>
+        </control>
+    </control>
+
+    <!-- All titles, 3 across. Waits below (or off screen if there are sub-collections) until you move down. -->
+    <control type="group">
+      <animation type="Conditional" condition="!Control.HasFocus(50) + !Integer.IsGreater(Container(60).NumItems,0)" effect="slide" start="0,0" end="0,561" time="400" tween="cubic" easing="out"/>
+      <animation type="Conditional" condition="!Control.HasFocus(50) + Integer.IsGreater(Container(60).NumItems,0)" effect="slide" start="0,0" end="0,1000" time="400" tween="cubic" easing="out"/>
+      <control type="label">
+        <left>Edge</left>
+        <top>62</top>
+        <width>1200</width>
+        <height>44</height>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <label>$INFO[Page.Show]</label>
+        <visible>Control.HasFocus(50)</visible>
+      </control>
+      <control type="panel" id="50">
+        <left>24</left>
+        <top>106</top>
+        <width>1872</width>
+        <height>974</height>
+        <content>library.items</content>
+        <itemgap>0</itemgap>
+        <padding start="16" end="60"/>
+        <scrolltime>300</scrolltime>
+        <onup condition="Integer.IsGreater(Container(60).NumItems,0)">SetFocus(60)</onup>
+        <onup condition="!Integer.IsGreater(Container(60).NumItems,0)">SetFocus(200)</onup>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onback>SetFocus(200)</onback>
+        <itemlayout width="616" height="357">
+          <include content="HomeCard">
+            <param name="width" value="592"/>
+            <param name="height" value="333"/>
+            <param name="art" value="$VAR[WideArt]"/>
+            <param name="x" value="24"/>
+            <param name="y" value="24"/>
+              <control type="label">
+                <left>20</left>
+                <top>251</top>
+                <width>552</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>card</font>
+                <scroll>true</scroll>
+                <outline>true</outline><label>$INFO[ListItem.Title]</label>
+                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>20</left>
+                <top>251</top>
+                <width>552</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>card</font>
+                <scroll>true</scroll>
+                <label>$INFO[ListItem.Title]</label>
+                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>20</left>
+                <top>288</top>
+                <width>552</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>grey</textcolor>
+                <outline>true</outline><label>$VAR[CardLine]</label>
+                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>20</left>
+                <top>288</top>
+                <width>552</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>grey</textcolor>
+                <label>$VAR[CardLine]</label>
+                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+          </include>
+        </itemlayout>
+      </control>
+    </control>
+
+    <control type="textbox">
+      <centerleft>50%</centerleft>
+      <top>800</top>
+      <width>900</width>
+      <align>center</align>
+      <label>$LOCALIZE[Nothing matches. Try another genre, or show all titles.]</label>
+      <visible>Page.IsEmpty</visible>
+    </control>
+    <control type="spinner">
+      <centerleft>50%</centerleft>
+      <centertop>860</centertop>
+      <width>72</width>
+      <height>72</height>
+      <visible>Page.IsLoading</visible>
+    </control>
+
+    <control type="image">
+      <color>shadehalf</color>
+      <visible>!String.IsEmpty(Window.Property(menu))</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="150"/>
+    </control>
+    <include content="FilterMenu">
+      <param name="id" value="212"/>
+      <param name="menu" value="genres"/>
+      <param name="list" value="library.genres"/>
+      <param name="back" value="203"/>
+    </include>
+    <include content="FilterMenu">
+      <param name="id" value="213"/>
+      <param name="menu" value="shows"/>
+      <param name="list" value="library.shows"/>
+      <param name="back" value="204"/>
+    </include>
+  </controls>
+</window>

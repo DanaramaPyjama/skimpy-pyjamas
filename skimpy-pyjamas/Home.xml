@@ -1,0 +1,1187 @@
+<window name="home">
+  <defaultcontrol>100</defaultcontrol>
+
+  <!-- Background: Cinema's, kept as a stand-in until the gradients are done. -->
+  <background>
+    <control type="image"><color>background</color></control>
+    <control type="image">
+      <texture>$INFO[Container.ListItem.Art(fanart)]</texture>
+      <aspectratio>scale</aspectratio>
+      <fadetime wait="250">600</fadetime>
+    </control>
+    <control type="gradient">
+      <width>1150</width>
+      <height>1080</height>
+      <direction>right</direction>
+      <from>shadehalf</from>
+      <to>clear</to>
+    </control>
+    <include content="FadeToBlack"/>
+  </background>
+
+  <controls>
+    <!-- Holds the focus until the rows have loaded. -->
+    <control type="button" id="99">
+      <width>1920</width>
+      <height>1080</height>
+      <visible>Integer.IsLessOrEqual(Row.CurrentItem,0)</visible>
+      <onup>SetFocus(902)</onup>
+      <ondown>noop</ondown>
+      <onleft>noop</onleft>
+      <onright>noop</onright>
+      <onback>SetFocus(902)</onback>
+    </control>
+
+    <!-- Top left: logo, then the summary straight under it, then the details line.
+         The logo sits at the bottom of its box, so the summary always touches it whatever its shape. -->
+    <control type="grouplist">
+      <left>Edge</left>
+      <top>42</top>
+      <width>860</width>
+      <height>513</height>
+      <orientation>vertical</orientation>
+      <itemgap>18</itemgap>
+      <control type="image">
+        <width>520</width>
+        <height>170</height>
+        <texture>$INFO[Container.ListItem.Art(clearlogo)]</texture>
+        <aspectratio>keep</aspectratio>
+        <align>left</align>
+        <aligny>bottom</aligny>
+        <fadetime wait="100">250</fadetime>
+        <visible>!String.IsEmpty(Container.ListItem.Art(clearlogo))</visible>
+      </control>
+      <control type="textbox">
+        <width>640</width>
+        <height>170</height>
+        <aligny>bottom</aligny>
+        <maxlines>2</maxlines>
+        <font>title</font>
+        <linespacing>0</linespacing>
+        <textcolor>text</textcolor>
+        <outline>true</outline>
+        <label>$INFO[Container.ListItem.Title]</label>
+        <visible>[String.IsEmpty(Container.ListItem.Art(clearlogo))] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      </control>
+      <control type="textbox">
+        <width>640</width>
+        <height>170</height>
+        <aligny>bottom</aligny>
+        <maxlines>2</maxlines>
+        <font>title</font>
+        <linespacing>0</linespacing>
+        <textcolor>text</textcolor>
+        <label>$INFO[Container.ListItem.Title]</label>
+        <visible>[String.IsEmpty(Container.ListItem.Art(clearlogo))] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      </control>
+      <control type="textbox">
+        <maxlines>5</maxlines>
+        <textcolor>text</textcolor>
+        <outline>true</outline>
+        <label>$INFO[Container.ListItem.Plot]</label>
+        <visible>[!String.IsEmpty(Container.ListItem.Plot)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      </control>
+      <control type="textbox">
+        <maxlines>5</maxlines>
+        <textcolor>text</textcolor>
+        <label>$INFO[Container.ListItem.Plot]</label>
+        <visible>[!String.IsEmpty(Container.ListItem.Plot)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      </control>
+      <control type="label">
+        <font>smallbold</font>
+        <textcolor>grey</textcolor>
+        <outline>true</outline>
+        <label>$INFO[Container.ListItem.Meta(•)]</label>
+        <visible>[!String.IsEmpty(Container.ListItem.Meta)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      </control>
+      <control type="label">
+        <font>smallbold</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[Container.ListItem.Meta(•)]</label>
+        <visible>[!String.IsEmpty(Container.ListItem.Meta)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      </control>
+    </control>
+
+    <!-- One row at a time. Each row is 511 high, the same as the space it scrolls in. -->
+    <control type="rows" id="100">
+      <top>559</top>
+      <height>521</height>
+      <content>home.rows</content>
+      <focusposition>10</focusposition>
+      <padding start="10" end="0"/>
+      <scrolltime>400</scrolltime>
+      <onup>SetFocus(902)</onup>
+      <ondown>noop</ondown>
+      <onback>SetFocus(902)</onback>
+
+      <!-- LEANING IN: used when "Home rows" is set to it in Skimpy Pyjamas Extras. -->
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),lean) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]] + String.Contains(Row.Title,Upcoming)">
+        <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
+        <!-- Leaning in, overlapping, with the selected tile in the middle. -->
+        <control type="coverflow" id="50">
+          <left>0</left>
+          <top>35</top>
+          <width>1920</width>
+          <height>476</height>
+          <content>row.items</content>
+          <!-- Remember the hero picture, so a collection opens with the same one behind it. -->
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <sides style="flow" tilt="40" spread="530" zoom="100" dim="0" count="3"/>
+          <itemgap>300</itemgap>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="704" height="476">
+            <!-- Shadow on the cards at each side. Only sideways: a normal shadow also spreads up, and gets cut off in a line across the picture. -->
+            <control type="gradient">
+              <left>-170</left>
+              <top>40</top>
+              <width>170</width>
+              <height>396</height>
+              <direction>right</direction>
+              <from>none</from>
+              <to>cardshade</to>
+            </control>
+            <control type="gradient">
+              <left>704</left>
+              <top>40</top>
+              <width>170</width>
+              <height>396</height>
+              <direction>right</direction>
+              <from>cardshade</from>
+              <to>none</to>
+            </control>
+            <include content="HomeCard">
+              <param name="width" value="704"/>
+              <param name="height" value="396"/>
+              <param name="art" value="$VAR[HomeWide]"/>
+              <control type="group">
+                <visible>!ListItem.IsSeeAll</visible>
+                <control type="label">
+                  <left>20</left>
+                  <top>348</top>
+                  <width>664</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <outline>true</outline><label>$VAR[TileLine]</label>
+                  <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="label">
+                  <left>20</left>
+                  <top>348</top>
+                  <width>664</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <label>$VAR[TileLine]</label>
+                  <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="progress">
+                  <left>20</left>
+                  <right>20</right>
+                  <top>387</top>
+                  <height>4</height>
+                  <radius>2</radius>
+                  <color>bar</color>
+                  <trackcolor>track</trackcolor>
+                </control>
+              </control>
+              <include content="DatePill"/>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),lean) + String.Contains(Row.Title,Upcoming)">
+        <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
+        <!-- Leaning in, overlapping, with the selected tile in the middle. -->
+        <control type="coverflow" id="50">
+          <left>0</left>
+          <top>35</top>
+          <width>1920</width>
+          <height>476</height>
+          <content>row.items</content>
+          <!-- Remember the hero picture, so a collection opens with the same one behind it. -->
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <sides style="flow" tilt="40" spread="198" zoom="100" dim="0" count="5"/>
+          <itemgap>130</itemgap>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="264" height="476">
+            <!-- Shadow on the cards at each side. Only sideways: a normal shadow also spreads up, and gets cut off in a line across the picture. -->
+            <control type="gradient">
+              <left>-70</left>
+              <top>40</top>
+              <width>70</width>
+              <height>396</height>
+              <direction>right</direction>
+              <from>none</from>
+              <to>cardshade</to>
+            </control>
+            <control type="gradient">
+              <left>264</left>
+              <top>40</top>
+              <width>70</width>
+              <height>396</height>
+              <direction>right</direction>
+              <from>cardshade</from>
+              <to>none</to>
+            </control>
+            <include content="HomeCard">
+              <param name="width" value="264"/>
+              <param name="height" value="396"/>
+              <param name="art" value="$VAR[HomeTall]"/>
+              <control type="progress">
+                <left>14</left>
+                <right>14</right>
+                <top>374</top>
+                <height>6</height>
+                <radius>3</radius>
+                <color>bar</color>
+                <trackcolor>track</trackcolor>
+              </control>
+              <include content="DatePill"/>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),lean) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]]">
+        <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
+        <!-- Leaning in, overlapping, with the selected tile in the middle. -->
+        <control type="coverflow" id="50">
+          <left>0</left>
+          <top>35</top>
+          <width>1920</width>
+          <height>476</height>
+          <content>row.items</content>
+          <!-- Remember the hero picture, so a collection opens with the same one behind it. -->
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <sides style="flow" tilt="40" spread="530" zoom="100" dim="0" count="3"/>
+          <itemgap>300</itemgap>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="704" height="476">
+            <!-- Shadow on the cards at each side. Only sideways: a normal shadow also spreads up, and gets cut off in a line across the picture. -->
+            <control type="gradient">
+              <left>-170</left>
+              <top>40</top>
+              <width>170</width>
+              <height>396</height>
+              <direction>right</direction>
+              <from>none</from>
+              <to>cardshade</to>
+            </control>
+            <control type="gradient">
+              <left>704</left>
+              <top>40</top>
+              <width>170</width>
+              <height>396</height>
+              <direction>right</direction>
+              <from>cardshade</from>
+              <to>none</to>
+            </control>
+            <include content="HomeCard">
+              <param name="width" value="704"/>
+              <param name="height" value="396"/>
+              <param name="art" value="$VAR[HomeWide]"/>
+              <control type="group">
+                <visible>!ListItem.IsSeeAll</visible>
+                <control type="label">
+                  <left>20</left>
+                  <top>348</top>
+                  <width>664</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <outline>true</outline><label>$VAR[TileLine]</label>
+                  <!-- YouTube pictures have enough writing on them, and the title is at the top. -->
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="label">
+                  <left>20</left>
+                  <top>348</top>
+                  <width>664</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <label>$VAR[TileLine]</label>
+                  <!-- YouTube pictures have enough writing on them, and the title is at the top. -->
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="progress">
+                  <left>20</left>
+                  <right>20</right>
+                  <top>387</top>
+                  <height>4</height>
+                  <radius>2</radius>
+                  <color>bar</color>
+                  <trackcolor>track</trackcolor>
+                </control>
+              </control>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),lean)">
+        <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
+        <!-- Leaning in, overlapping, with the selected tile in the middle. -->
+        <control type="coverflow" id="50">
+          <left>0</left>
+          <top>35</top>
+          <width>1920</width>
+          <height>476</height>
+          <content>row.items</content>
+          <!-- Remember the hero picture, so a collection opens with the same one behind it. -->
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <sides style="flow" tilt="40" spread="198" zoom="100" dim="0" count="5"/>
+          <itemgap>130</itemgap>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="264" height="476">
+            <!-- Shadow on the cards at each side. Only sideways: a normal shadow also spreads up, and gets cut off in a line across the picture. -->
+            <control type="gradient">
+              <left>-70</left>
+              <top>40</top>
+              <width>70</width>
+              <height>396</height>
+              <direction>right</direction>
+              <from>none</from>
+              <to>cardshade</to>
+            </control>
+            <control type="gradient">
+              <left>264</left>
+              <top>40</top>
+              <width>70</width>
+              <height>396</height>
+              <direction>right</direction>
+              <from>cardshade</from>
+              <to>none</to>
+            </control>
+            <include content="HomeCard">
+              <param name="width" value="264"/>
+              <param name="height" value="396"/>
+              <param name="art" value="$VAR[HomeTall]"/>
+              <control type="progress">
+                <left>14</left>
+                <right>14</right>
+                <top>374</top>
+                <height>6</height>
+                <radius>3</radius>
+                <color>bar</color>
+                <trackcolor>track</trackcolor>
+              </control>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <!-- WALL: the shape from Realfin's Showcase add-on, used when "Home rows" is set to it in Skimpy Pyjamas Extras.
+           One wide and one upright version. The dates only show on Upcoming. -->
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),wall) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]]">
+        <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
+        <control type="coverflow" id="50">
+          <left>0</left>
+          <top>35</top>
+          <width>1920</width>
+          <height>476</height>
+          <content>row.items</content>
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <sides style="wall"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="600" height="476">
+            <control type="group">
+              <width>600</width>
+              <height>476</height>
+              <!-- Shadow on the cards at each side. Slightly taller than the card, because the cards further out are closer and look taller. Any more shows over the hero. -->
+              <control type="gradient">
+                <left>-145</left>
+                <top>59</top>
+                <width>157</width>
+                <height>358</height>
+                <direction>right</direction>
+                <from>none</from>
+                <to>cardshade</to>
+              </control>
+              <control type="gradient">
+                <left>588</left>
+                <top>59</top>
+                <width>157</width>
+                <height>358</height>
+                <direction>right</direction>
+                <from>cardshade</from>
+                <to>none</to>
+              </control>
+              <include content="HomeCard">
+                <param name="width" value="600"/>
+                <param name="height" value="338"/>
+                <param name="y" value="69"/>
+                <param name="art" value="$VAR[HomeWide]"/>
+                <control type="label">
+                  <left>20</left>
+                  <top>290</top>
+                  <width>560</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <outline>true</outline><label>$VAR[TileLine]</label>
+                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="label">
+                  <left>20</left>
+                  <top>290</top>
+                  <width>560</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <label>$VAR[TileLine]</label>
+                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="progress">
+                  <left>20</left>
+                  <right>20</right>
+                  <top>329</top>
+                  <height>4</height>
+                  <radius>2</radius>
+                  <color>bar</color>
+                  <trackcolor>track</trackcolor>
+                </control>
+                <control type="group">
+                  <width>600</width>
+                  <height>338</height>
+                  <visible>String.Contains(Row.Title,Upcoming)</visible>
+                  <include content="DatePill"/>
+                </control>
+              </include>
+            </control>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),wall)">
+        <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
+        <control type="coverflow" id="50">
+          <left>0</left>
+          <top>35</top>
+          <width>1920</width>
+          <height>476</height>
+          <content>row.items</content>
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <sides style="wall" tilt="15" count="4"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="240" height="476">
+            <control type="group">
+              <width>240</width>
+              <height>476</height>
+              <!-- Shadow on the cards at each side. Slightly taller than the card, because the cards further out are closer and look taller. Any more shows over the hero. -->
+              <control type="gradient">
+                <left>-64</left>
+                <top>48</top>
+                <width>76</width>
+                <height>380</height>
+                <direction>right</direction>
+                <from>none</from>
+                <to>cardshade</to>
+              </control>
+              <control type="gradient">
+                <left>228</left>
+                <top>48</top>
+                <width>76</width>
+                <height>380</height>
+                <direction>right</direction>
+                <from>cardshade</from>
+                <to>none</to>
+              </control>
+              <include content="HomeCard">
+                <param name="width" value="240"/>
+                <param name="height" value="360"/>
+                <param name="y" value="58"/>
+                <param name="art" value="$VAR[HomeTall]"/>
+                <control type="progress">
+                  <left>14</left>
+                  <right>14</right>
+                  <top>338</top>
+                  <height>6</height>
+                  <radius>3</radius>
+                  <color>bar</color>
+                  <trackcolor>track</trackcolor>
+                </control>
+                <control type="group">
+                  <width>240</width>
+                  <height>360</height>
+                  <visible>String.Contains(Row.Title,Upcoming)</visible>
+                  <include content="DatePill"/>
+                </control>
+              </include>
+            </control>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <!-- FILMSTRIP: frames on a strip of film, joined edge to edge, with holes along the top and bottom.
+           "FilmRow" is a length of empty film behind the row, so it reaches both sides of the screen however few titles there are.
+           It's a wraplist, so the film goes round and round, with the last title before the first. The selected frame stays put and the film moves through it.
+           A coverflow makes the frames further out smaller, which leaves gaps. The light on the selected frame is in "Film" and "FilmLight". -->
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),strip) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]]">
+        <include content="RowHeading"><param name="y" value="15"/></include>
+        <include content="FilmRow"/>
+        <control type="wraplist" id="50">
+          <left>0</left>
+          <top>35</top>
+          <width>1920</width>
+          <height>476</height>
+          <content>row.items</content>
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <focusposition>0</focusposition>
+          <itemgap>0</itemgap>
+          <padding start="48" end="0"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="624" height="476">
+            <control type="group">
+              <width>624</width>
+              <height>476</height>
+              <include content="Film">
+                <param name="width" value="624"/>
+                <param name="wider" value="626"/>
+                <param name="picture" value="wide"/>
+              </include>
+              <include content="HomeCard">
+                <param name="width" value="612"/>
+                <param name="x" value="6"/>
+                <param name="height" value="344"/>
+                <param name="y" value="76"/>
+                <param name="radius" value="4"/>
+                <param name="glowwhen" value="ListItem.HasFocus + !ListItem.HasFocus"/>
+                <param name="art" value="$VAR[HomeWide]"/>
+                <include content="FilmLamp"><param name="width" value="612"/><param name="side" value="257"/><param name="right" value="355"/></include>
+                <control type="label">
+                  <left>20</left>
+                  <top>296</top>
+                  <width>572</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <outline>true</outline><label>$VAR[TileLine]</label>
+                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="label">
+                  <left>20</left>
+                  <top>296</top>
+                  <width>572</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <label>$VAR[TileLine]</label>
+                  <visible>!ListItem.IsSeeAll + !String.IsEqual(Row.Title,YouTube) + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="progress">
+                  <left>20</left>
+                  <right>20</right>
+                  <top>335</top>
+                  <height>4</height>
+                  <radius>2</radius>
+                  <color>bar</color>
+                  <trackcolor>track</trackcolor>
+                </control>
+                <control type="group">
+                  <width>612</width>
+                  <height>344</height>
+                  <visible>String.Contains(Row.Title,Upcoming)</visible>
+                  <include content="DatePill"/>
+                </control>
+                <include content="FilmLight"><param name="width" value="612"/></include>
+              </include>
+            </control>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <rowlayout height="511" condition="String.IsEqual(Addon.Info(cast.rows),strip)">
+        <include content="RowHeading"><param name="y" value="15"/></include>
+        <include content="FilmRow"/>
+        <control type="wraplist" id="50">
+          <left>0</left>
+          <top>35</top>
+          <width>1920</width>
+          <height>476</height>
+          <content>row.items</content>
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <focusposition>0</focusposition>
+          <itemgap>0</itemgap>
+          <padding start="48" end="0"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="240" height="476">
+            <control type="group">
+              <width>240</width>
+              <height>476</height>
+              <include content="Film">
+                <param name="width" value="240"/>
+                <param name="wider" value="242"/>
+                <param name="picture" value="tall"/>
+              </include>
+              <include content="HomeCard">
+                <param name="width" value="228"/>
+                <param name="x" value="6"/>
+                <param name="height" value="344"/>
+                <param name="y" value="76"/>
+                <param name="radius" value="4"/>
+                <param name="glowwhen" value="ListItem.HasFocus + !ListItem.HasFocus"/>
+                <param name="art" value="$VAR[HomeTall]"/>
+                <include content="FilmLamp"><param name="width" value="228"/><param name="side" value="95"/><param name="right" value="133"/></include>
+                <control type="progress">
+                  <left>14</left>
+                  <right>14</right>
+                  <top>322</top>
+                  <height>6</height>
+                  <radius>3</radius>
+                  <color>bar</color>
+                  <trackcolor>track</trackcolor>
+                </control>
+                <control type="group">
+                  <width>228</width>
+                  <height>344</height>
+                  <visible>String.Contains(Row.Title,Upcoming)</visible>
+                  <include content="DatePill"/>
+                </control>
+                <include content="FilmLight"><param name="width" value="228"/></include>
+              </include>
+            </control>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <!-- SMALL: the flat rows again, used when "Card size" is Small in Skimpy Pyjamas Extras. Wide 570 x 321, posters 214 x 321. -->
+      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(cast.small)) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]] + String.Contains(Row.Title,Upcoming)">
+        <include content="RowHeading"><param name="y" value="90"/></include>
+        <control type="list" id="50">
+          <left>0</left>
+          <top>110</top>
+          <width>1920</width>
+          <height>401</height>
+          <content>row.items</content>
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <itemgap>24</itemgap>
+          <padding start="48" end="0"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="570" height="401">
+            <include content="HomeCard">
+              <param name="width" value="570"/>
+              <param name="height" value="321"/>
+              <param name="art" value="$VAR[HomeWide]"/>
+              <control type="group">
+                <visible>!ListItem.IsSeeAll</visible>
+                <control type="label">
+                  <left>20</left>
+                  <top>273</top>
+                  <width>530</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <outline>true</outline><label>$VAR[TileLine]</label>
+                  <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="label">
+                  <left>20</left>
+                  <top>273</top>
+                  <width>530</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <label>$VAR[TileLine]</label>
+                  <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="progress">
+                  <left>20</left>
+                  <right>20</right>
+                  <top>312</top>
+                  <height>4</height>
+                  <radius>2</radius>
+                  <color>bar</color>
+                  <trackcolor>track</trackcolor>
+                </control>
+              </control>
+              <include content="DatePill"/>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(cast.small)) + String.Contains(Row.Title,Upcoming)">
+        <include content="RowHeading"><param name="y" value="90"/></include>
+        <control type="list" id="50">
+          <left>0</left>
+          <top>110</top>
+          <width>1920</width>
+          <height>401</height>
+          <content>row.items</content>
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <itemgap>24</itemgap>
+          <padding start="48" end="0"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="214" height="401">
+            <include content="HomeCard">
+              <param name="width" value="214"/>
+              <param name="height" value="321"/>
+              <param name="art" value="$VAR[HomeTall]"/>
+              <control type="progress">
+                <left>14</left>
+                <right>14</right>
+                <top>299</top>
+                <height>6</height>
+                <radius>3</radius>
+                <color>bar</color>
+                <trackcolor>track</trackcolor>
+              </control>
+              <include content="DatePill"/>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(cast.small)) + [String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]]">
+        <include content="RowHeading"><param name="y" value="90"/></include>
+        <control type="list" id="50">
+          <left>0</left>
+          <top>110</top>
+          <width>1920</width>
+          <height>401</height>
+          <content>row.items</content>
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <itemgap>24</itemgap>
+          <padding start="48" end="0"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="570" height="401">
+            <include content="HomeCard">
+              <param name="width" value="570"/>
+              <param name="height" value="321"/>
+              <param name="art" value="$VAR[HomeWide]"/>
+              <control type="group">
+                <visible>!ListItem.IsSeeAll</visible>
+                <control type="label">
+                  <left>20</left>
+                  <top>273</top>
+                  <width>530</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <outline>true</outline><label>$VAR[TileLine]</label>
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="label">
+                  <left>20</left>
+                  <top>273</top>
+                  <width>530</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <label>$VAR[TileLine]</label>
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="progress">
+                  <left>20</left>
+                  <right>20</right>
+                  <top>312</top>
+                  <height>4</height>
+                  <radius>2</radius>
+                  <color>bar</color>
+                  <trackcolor>track</trackcolor>
+                </control>
+              </control>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(cast.small))">
+        <include content="RowHeading"><param name="y" value="90"/></include>
+        <control type="list" id="50">
+          <left>0</left>
+          <top>110</top>
+          <width>1920</width>
+          <height>401</height>
+          <content>row.items</content>
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <itemgap>24</itemgap>
+          <padding start="48" end="0"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="214" height="401">
+            <include content="HomeCard">
+              <param name="width" value="214"/>
+              <param name="height" value="321"/>
+              <param name="art" value="$VAR[HomeTall]"/>
+              <control type="progress">
+                <left>14</left>
+                <right>14</right>
+                <top>299</top>
+                <height>6</height>
+                <radius>3</radius>
+                <color>bar</color>
+                <trackcolor>track</trackcolor>
+              </control>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+      <!-- FLAT: the normal rows. -->
+      <!-- Upcoming: the same cards, with the date in the top left corner. -->
+      <rowlayout height="511" condition="[String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]] + String.Contains(Row.Title,Upcoming)">
+        <include content="RowHeading"/>
+        <control type="list" id="50">
+          <left>0</left>
+          <top>20</top>
+          <width>1920</width>
+          <height>491</height>
+          <content>row.items</content>
+          <!-- Remember the hero picture, so a collection opens with the same one behind it. -->
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <itemgap>24</itemgap>
+          <padding start="48" end="0"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="730" height="491">
+            <include content="HomeCard">
+              <param name="width" value="730"/>
+              <param name="height" value="411"/>
+              <param name="art" value="$VAR[HomeWide]"/>
+              <control type="group">
+                <visible>!ListItem.IsSeeAll</visible>
+                <control type="label">
+                  <left>20</left>
+                  <top>363</top>
+                  <width>690</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <outline>true</outline><label>$VAR[TileLine]</label>
+                  <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="label">
+                  <left>20</left>
+                  <top>363</top>
+                  <width>690</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <label>$VAR[TileLine]</label>
+                  <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="progress">
+                  <left>20</left>
+                  <right>20</right>
+                  <top>402</top>
+                  <height>4</height>
+                  <radius>2</radius>
+                  <color>bar</color>
+                  <trackcolor>track</trackcolor>
+                </control>
+              </control>
+              <include content="DatePill"/>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <rowlayout height="511" condition="String.Contains(Row.Title,Upcoming)">
+        <include content="RowHeading"/>
+        <control type="list" id="50">
+          <left>0</left>
+          <top>20</top>
+          <width>1920</width>
+          <height>491</height>
+          <content>row.items</content>
+          <!-- Remember the hero picture, so a collection opens with the same one behind it. -->
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <itemgap>24</itemgap>
+          <padding start="48" end="0"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="274" height="491">
+            <include content="HomeCard">
+              <param name="width" value="274"/>
+              <param name="height" value="411"/>
+              <param name="art" value="$VAR[HomeTall]"/>
+              <control type="progress">
+                <left>14</left>
+                <right>14</right>
+                <top>389</top>
+                <height>6</height>
+                <radius>3</radius>
+                <color>bar</color>
+                <trackcolor>track</trackcolor>
+              </control>
+              <include content="DatePill"/>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <!-- Wide cards: 2.5 across. 730 x 411, gap 24, running off the right edge. -->
+      <rowlayout height="511" condition="[String.IsEqual(Addon.Info(cast.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(cast.shape))]]">
+        <include content="RowHeading"/>
+        <control type="list" id="50">
+          <left>0</left>
+          <top>20</top>
+          <width>1920</width>
+          <height>491</height>
+          <content>row.items</content>
+          <!-- Remember the hero picture, so a collection opens with the same one behind it. -->
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <itemgap>24</itemgap>
+          <padding start="48" end="0"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="730" height="491">
+            <include content="HomeCard">
+              <param name="width" value="730"/>
+              <param name="height" value="411"/>
+              <param name="art" value="$VAR[HomeWide]"/>
+              <control type="group">
+                <visible>!ListItem.IsSeeAll</visible>
+                <control type="label">
+                  <left>20</left>
+                  <top>363</top>
+                  <width>690</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <outline>true</outline><label>$VAR[TileLine]</label>
+                  <!-- YouTube pictures have enough writing on them, and the title is at the top. -->
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="label">
+                  <left>20</left>
+                  <top>363</top>
+                  <width>690</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <label>$VAR[TileLine]</label>
+                  <!-- YouTube pictures have enough writing on them, and the title is at the top. -->
+                  <visible>[!String.IsEqual(Row.Title,YouTube)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+                </control>
+                <control type="progress">
+                  <left>20</left>
+                  <right>20</right>
+                  <top>402</top>
+                  <height>4</height>
+                  <radius>2</radius>
+                  <color>bar</color>
+                  <trackcolor>track</trackcolor>
+                </control>
+              </control>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+
+      <!-- Posters: same height as the wide cards. 274 x 411, gap 24. -->
+      <rowlayout height="511">
+        <include content="RowHeading"/>
+        <control type="list" id="50">
+          <left>0</left>
+          <top>20</top>
+          <width>1920</width>
+          <height>491</height>
+          <content>row.items</content>
+          <!-- Remember the hero picture, so a collection opens with the same one behind it. -->
+          <onclick>Skin.SetString(collectionhero,$INFO[ListItem.Art(fanart)])</onclick>
+          <onclick>Skin.SetString(folderhero,none)</onclick>
+          <onclick>Select</onclick>
+          <itemgap>24</itemgap>
+          <padding start="48" end="0"/>
+          <scrolltime>300</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="274" height="491">
+            <include content="HomeCard">
+              <param name="width" value="274"/>
+              <param name="height" value="411"/>
+              <param name="art" value="$VAR[HomeTall]"/>
+              <control type="progress">
+                <left>14</left>
+                <right>14</right>
+                <top>389</top>
+                <height>6</height>
+                <radius>3</radius>
+                <color>bar</color>
+                <trackcolor>track</trackcolor>
+              </control>
+            </include>
+          </itemlayout>
+        </control>
+      </rowlayout>
+    </control>
+
+    <!-- Top bar: Realfin's own glass, icons only. -->
+    <control type="group">
+      <left>801</left>
+      <top>42</top>
+      <width>318</width>
+      <height>78</height>
+      <!-- Three icons, or four when the PyjamaTube add-on is on. -->
+      <control type="glass">
+        <left>39</left>
+        <width>240</width>
+        <height>78</height>
+        <radius>24</radius>
+        <color>navglass</color>
+        <visible>String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
+      </control>
+      <control type="image">
+        <left>39</left>
+        <width>240</width>
+        <height>78</height>
+        <radius>24</radius>
+        <border size="1.5">navedge</border>
+        <visible>String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
+      </control>
+      <control type="glass">
+        <width>318</width>
+        <height>78</height>
+        <radius>24</radius>
+        <color>navglass</color>
+        <visible>!String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
+      </control>
+      <control type="image">
+        <width>318</width>
+        <height>78</height>
+        <radius>24</radius>
+        <border size="1.5">navedge</border>
+        <visible>!String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
+      </control>
+      <control type="grouplist" id="900">
+        <left>6</left>
+        <top>6</top>
+        <width>306</width>
+        <height>66</height>
+        <orientation>horizontal</orientation>
+        <itemgap>6</itemgap>
+        <onup>noop</onup>
+        <ondown>SetFocus(100)</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onback>Exit</onback>
+        <control type="group">
+          <width>33</width>
+          <height>66</height>
+          <visible>String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
+        </control>
+        <control type="button" id="901">
+          <width>72</width>
+          <height>66</height>
+          <radius>18</radius>
+          <icon size="32">search</icon>
+          <color>none</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <onclick>ActivateWindow(search)</onclick>
+        </control>
+        <control type="button" id="902">
+          <width>72</width>
+          <height>66</height>
+          <radius>18</radius>
+          <icon size="32">home</icon>
+          <color>fill</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <onclick>SetFocus(100)</onclick>
+        </control>
+        <control type="button" id="904">
+          <width>72</width>
+          <visible>!String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
+          <height>66</height>
+          <radius>18</radius>
+          <icon size="32">play</icon>
+          <color>none</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <onclick>ActivateWindow(addon.pyjamatube)</onclick>
+        </control>
+        <control type="button" id="903">
+          <width>72</width>
+          <height>66</height>
+          <radius>18</radius>
+          <icon size="32">settings</icon>
+          <color>none</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <onclick>ActivateWindow(settings)</onclick>
+        </control>
+      </control>
+    </control>
+  </controls>
+</window>

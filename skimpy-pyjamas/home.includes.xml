@@ -1,0 +1,556 @@
+<includes>
+  <!-- A row's own picture: wide for episodes, round for cast. "poster" is always the upright poster. -->
+  <variable name="RowArt">
+    <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+    <value>$INFO[ListItem.Art(poster)]</value>
+  </variable>
+
+  <!-- The picture on Home's wide and upright cards. Rows can be switched to the other shape in Skimpy Pyjamas Extras,
+       and a row of posters has no wide pictures of its own, so its background picture is used. -->
+  <variable name="HomeWide">
+    <value condition="String.IsEqual(Row.Style,landscape) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(fanart)) + !String.IsEqual(Row.Style,landscape)">$INFO[ListItem.Art(fanart)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+    <value>$INFO[ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="HomeTall">
+    <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+    <value>$INFO[ListItem.Art(thumb)]</value>
+  </variable>
+
+  <!-- The "See all" tile at the end of a row. The circle turns white when it's selected. -->
+  <include name="SeeAll">
+    <param name="width"/>
+    <param name="height"/>
+    <param name="radius"/>
+    <definition>
+      <control type="group">
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <visible>ListItem.IsSeeAll</visible>
+        <control type="image">
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <radius>$PARAM[radius]</radius>
+          <color>seeall</color>
+          <border size="2">edge</border>
+        </control>
+        <control type="group">
+          <centertop>50%</centertop>
+          <width>$PARAM[width]</width>
+          <height>176</height>
+          <control type="image">
+            <centerleft>50%</centerleft>
+            <width>84</width>
+            <height>84</height>
+            <radius>42</radius>
+            <color>fill</color>
+            <visible>!ListItem.HasFocus</visible>
+          </control>
+          <control type="image">
+            <centerleft>50%</centerleft>
+            <width>84</width>
+            <height>84</height>
+            <radius>42</radius>
+            <color>focus</color>
+            <visible>ListItem.HasFocus</visible>
+          </control>
+          <control type="icon">
+            <centerleft>50%</centerleft>
+            <top>24</top>
+            <width>36</width>
+            <height>36</height>
+            <icon size="36">grid</icon>
+            <color>text</color>
+            <visible>!ListItem.HasFocus</visible>
+          </control>
+          <control type="icon">
+            <centerleft>50%</centerleft>
+            <top>24</top>
+            <width>36</width>
+            <height>36</height>
+            <icon size="36">grid</icon>
+            <color>onfocus</color>
+            <visible>ListItem.HasFocus</visible>
+          </control>
+          <control type="label">
+            <left>12</left>
+            <right>12</right>
+            <top>102</top>
+            <height>38</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>card</font>
+            <label>$INFO[ListItem.Title]</label>
+          </control>
+          <control type="label">
+            <left>12</left>
+            <right>12</right>
+            <top>140</top>
+            <height>32</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>small</font>
+            <textcolor>grey</textcolor>
+            <label>$INFO[Row.Title]</label>
+          </control>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- One frame's worth of film, behind its picture. The holes are 48 apart, and every frame is a multiple of 48 wide so they line up across frames.
+       Each picture is asked for twice, by name and by full address, like the player's icons. -->
+  <include name="Film">
+    <param name="width"/>
+    <param name="wider"/>
+    <param name="picture"/>
+    <definition>
+      <control type="group">
+        <top>30</top>
+        <width>$PARAM[width]</width>
+        <height>436</height>
+        <control type="image">
+          <left>-1</left>
+          <width>$PARAM[wider]</width>
+          <height>436</height>
+          <color>film</color>
+        </control>
+        <control type="image">
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>46</height>
+          <texture>film-$PARAM[picture]-top.png</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>46</height>
+          <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/film-$PARAM[picture]-top.png</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+          <top>390</top>
+          <width>$PARAM[width]</width>
+          <height>46</height>
+          <texture>film-$PARAM[picture]-bottom.png</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+          <top>390</top>
+          <width>$PARAM[width]</width>
+          <height>46</height>
+          <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/film-$PARAM[picture]-bottom.png</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <!-- The selected frame has the lamp behind it: its holes light up, and flicker gently with "Glow pulse". -->
+        <control type="group">
+          <width>$PARAM[width]</width>
+          <height>436</height>
+          <visible>ListItem.HasFocus</visible>
+          <animation type="Focus" effect="fade" start="0" end="100" time="240"/>
+          <control type="group">
+            <width>$PARAM[width]</width>
+            <height>436</height>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),on)" effect="fade" start="100" end="70" time="1200" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),slow)" effect="fade" start="100" end="70" time="2000" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),fast)" effect="fade" start="100" end="70" time="700" tween="quadratic" easing="inout"/>
+            <control type="image">
+              <top>0</top>
+              <width>$PARAM[width]</width>
+              <height>46</height>
+              <texture>film-$PARAM[picture]-lit-top.png</texture>
+              <aspectratio>scale</aspectratio>
+            </control>
+            <control type="image">
+              <top>0</top>
+              <width>$PARAM[width]</width>
+              <height>46</height>
+              <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/film-$PARAM[picture]-lit-top.png</texture>
+              <aspectratio>scale</aspectratio>
+            </control>
+            <control type="image">
+              <top>390</top>
+              <width>$PARAM[width]</width>
+              <height>46</height>
+              <texture>film-$PARAM[picture]-lit-bottom.png</texture>
+              <aspectratio>scale</aspectratio>
+            </control>
+            <control type="image">
+              <top>390</top>
+              <width>$PARAM[width]</width>
+              <height>46</height>
+              <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/film-$PARAM[picture]-lit-bottom.png</texture>
+              <aspectratio>scale</aspectratio>
+            </control>
+          </control>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The lamp is brightest in the middle of the selected frame, so its picture darkens towards the edges. Sits under the title. -->
+  <include name="FilmLamp">
+    <param name="width"/>
+    <param name="side"/>
+    <param name="right"/>
+    <definition>
+      <control type="group">
+        <width>$PARAM[width]</width>
+        <height>344</height>
+        <visible>ListItem.HasFocus</visible>
+        <animation type="Visible" effect="fade" start="0" end="100" time="240"/>
+        <control type="gradient">
+          <width>$PARAM[side]</width>
+          <height>344</height>
+          <direction>right</direction>
+          <from>filmedge</from>
+          <to>none</to>
+        </control>
+        <control type="gradient">
+          <left>$PARAM[right]</left>
+          <width>$PARAM[side]</width>
+          <height>344</height>
+          <direction>right</direction>
+          <from>none</from>
+          <to>filmedge</to>
+        </control>
+        <control type="gradient">
+          <width>$PARAM[width]</width>
+          <height>110</height>
+          <direction>down</direction>
+          <from>filmedgesoft</from>
+          <to>none</to>
+        </control>
+        <control type="gradient">
+          <top>234</top>
+          <width>$PARAM[width]</width>
+          <height>110</height>
+          <direction>down</direction>
+          <from>none</from>
+          <to>filmedgesoft</to>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- Goes over a frame's picture when there's no light behind it. -->
+  <include name="FilmLight">
+    <param name="width"/>
+    <definition>
+      <control type="image">
+        <width>$PARAM[width]</width>
+        <height>344</height>
+        <radius>4</radius>
+        <color>filmdim</color>
+        <visible>!ListItem.HasFocus</visible>
+        <animation type="Visible" effect="fade" start="0" end="100" time="240"/>
+        <animation type="Hidden" effect="fade" start="100" end="0" time="160"/>
+      </control>
+    </definition>
+  </include>
+
+  <!-- Empty film, the full width of the screen. The row starts 48 in, so its holes line up with these. -->
+  <include name="FilmRow">
+    <definition>
+      <control type="group">
+        <top>65</top>
+        <width>1920</width>
+        <height>436</height>
+        <control type="image">
+          <width>1920</width>
+          <height>436</height>
+          <color>film</color>
+        </control>
+        <control type="image">
+          <top>0</top>
+          <width>1920</width>
+          <height>46</height>
+          <texture>film-row-top.png</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+          <top>0</top>
+          <width>1920</width>
+          <height>46</height>
+          <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/film-row-top.png</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+          <top>390</top>
+          <width>1920</width>
+          <height>46</height>
+          <texture>film-row-bottom.png</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+          <top>390</top>
+          <width>1920</width>
+          <height>46</height>
+          <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/film-row-bottom.png</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- CARD: change "radius" here to make every corner rounder (18 = Cinema) or squarer (0 = square).
+       The selected card keeps its size and gets a soft white glow. Its strength is "tileglow" and "tileedge" in colors.xml ("glow" and "glowedge" for cast). -->
+  <include name="HomeCard">
+    <param name="width"/>
+    <param name="height"/>
+    <param name="radius" default="10"/>
+    <param name="x" default="0"/>
+    <param name="y" default="40"/>
+    <param name="art"/>
+    <param name="glow" default="tileglow"/>
+    <param name="edge" default="tileedge"/>
+    <param name="glowwhen" default="ListItem.HasFocus"/>
+    <definition>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <control type="group">
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <visible>$PARAM[glowwhen]</visible>
+          <animation type="Focus" effect="fade" start="0" end="100" time="240"/>
+          <!-- The pulse: the "cast" add-on turns "beat" on and off. "end" is how faint it gets.
+               The word it uses picks the speed. Set to Still, or with the add-on off, the glow doesn't move. -->
+          <control type="group">
+            <width>$PARAM[width]</width>
+            <height>$PARAM[height]</height>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),on)" effect="fade" start="100" end="30" time="1200" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),slow)" effect="fade" start="100" end="30" time="2000" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),fast)" effect="fade" start="100" end="30" time="700" tween="quadratic" easing="inout"/>
+            <!-- White, or the colour chosen in the add-on. Only one of these is drawn. -->
+            <control type="group">
+              <width>$PARAM[width]</width>
+              <height>$PARAM[height]</height>
+              <visible>String.IsEmpty(Addon.Info(cast.glow))</visible>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="44" y="0">$PARAM[glow]</shadow>
+              </control>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="5" y="0">$PARAM[edge]</shadow>
+              </control>
+            </control>
+            <control type="group">
+              <width>$PARAM[width]</width>
+              <height>$PARAM[height]</height>
+              <visible>String.IsEqual(Addon.Info(cast.glow),blue)</visible>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="44" y="0">glowblue</shadow>
+              </control>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="5" y="0">edgeblue</shadow>
+              </control>
+            </control>
+            <control type="group">
+              <width>$PARAM[width]</width>
+              <height>$PARAM[height]</height>
+              <visible>String.IsEqual(Addon.Info(cast.glow),purple)</visible>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="44" y="0">glowpurple</shadow>
+              </control>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="5" y="0">edgepurple</shadow>
+              </control>
+            </control>
+            <control type="group">
+              <width>$PARAM[width]</width>
+              <height>$PARAM[height]</height>
+              <visible>String.IsEqual(Addon.Info(cast.glow),gold)</visible>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="44" y="0">glowgold</shadow>
+              </control>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="5" y="0">edgegold</shadow>
+              </control>
+            </control>
+            <control type="group">
+              <width>$PARAM[width]</width>
+              <height>$PARAM[height]</height>
+              <visible>String.IsEqual(Addon.Info(cast.glow),cyan)</visible>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="44" y="0">glowcyan</shadow>
+              </control>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="5" y="0">edgecyan</shadow>
+              </control>
+            </control>
+            <control type="group">
+              <width>$PARAM[width]</width>
+              <height>$PARAM[height]</height>
+              <visible>String.IsEqual(Addon.Info(cast.glow),pink)</visible>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="44" y="0">glowpink</shadow>
+              </control>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="5" y="0">edgepink</shadow>
+              </control>
+            </control>
+            <control type="group">
+              <width>$PARAM[width]</width>
+              <height>$PARAM[height]</height>
+              <visible>String.IsEqual(Addon.Info(cast.glow),mint)</visible>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="44" y="0">glowmint</shadow>
+              </control>
+              <control type="image">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <radius>$PARAM[radius]</radius>
+                <shadow blur="5" y="0">edgemint</shadow>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control type="image">
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <radius>$PARAM[radius]</radius>
+          <color>card</color>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>200</fadetime>
+        </control>
+        <control type="textbox">
+          <left>20</left>
+          <right>20</right>
+          <height>$PARAM[height]</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>card</font>
+          <textcolor>text</textcolor>
+          <maxlines>4</maxlines>
+          <label>$INFO[ListItem.Title]</label>
+          <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + !ListItem.IsSeeAll</visible>
+        </control>
+        <include content="SeeAll">
+          <param name="width" value="$PARAM[width]"/>
+          <param name="height" value="$PARAM[height]"/>
+          <param name="radius" value="$PARAM[radius]"/>
+        </include>
+        <nested/>
+      </control>
+    </definition>
+  </include>
+
+
+  <!-- Text inside a wide card: the episode line. A film or a library has no episode line, so its name is used. -->
+  <variable name="TileLine">
+    <value condition="!String.IsEmpty(ListItem.Subtitle)">$INFO[ListItem.Subtitle]</value>
+    <value>$INFO[ListItem.Title]</value>
+  </variable>
+
+  <!-- When an upcoming episode is on: Realfin's badge, or the date from its details line. -->
+  <variable name="AirDate">
+    <value condition="!String.IsEmpty(ListItem.Badge)">$INFO[ListItem.Badge]</value>
+    <value condition="String.Contains(ListItem.Meta(1),202) + String.Contains(ListItem.Meta(1),-)">$INFO[ListItem.Meta(1)]</value>
+    <value condition="String.Contains(ListItem.Meta(2),202) + String.Contains(ListItem.Meta(2),-)">$INFO[ListItem.Meta(2)]</value>
+    <value condition="String.Contains(ListItem.Meta(3),202) + String.Contains(ListItem.Meta(3),-)">$INFO[ListItem.Meta(3)]</value>
+  </variable>
+
+  <include name="DatePill">
+    <definition>
+      <control type="grouplist">
+        <left>14</left>
+        <top>14</top>
+        <width>auto</width>
+        <height>40</height>
+        <radius>20</radius>
+        <color>datepill</color>
+        <orientation>horizontal</orientation>
+        <padding start="16" end="16"/>
+        <visible>!ListItem.IsSeeAll + [!String.IsEmpty(ListItem.Badge) | [String.Contains(ListItem.Meta(1),202) + String.Contains(ListItem.Meta(1),-)] | [String.Contains(ListItem.Meta(2),202) + String.Contains(ListItem.Meta(2),-)] | [String.Contains(ListItem.Meta(3),202) + String.Contains(ListItem.Meta(3),-)]]</visible>
+        <control type="label">
+          <width>auto</width>
+          <height>40</height>
+          <aligny>center</aligny>
+          <font>smallbold</font>
+          <label>$VAR[AirDate]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <include name="RowHeading">
+    <param name="x" default="48"/>
+    <param name="y" default="0"/>
+    <param name="width" default="1500"/>
+    <param name="align" default="left"/>
+    <definition>
+      <control type="label">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>$PARAM[width]</width>
+        <align>$PARAM[align]</align>
+        <height>44</height>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <textcolor>grey</textcolor>
+        <focusedcolor>text</focusedcolor>
+        <outline>true</outline>
+        <label>$INFO[Row.Title]</label>
+        <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      </control>
+      <control type="label">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>$PARAM[width]</width>
+        <align>$PARAM[align]</align>
+        <height>44</height>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <textcolor>grey</textcolor>
+        <focusedcolor>text</focusedcolor>
+        <label>$INFO[Row.Title]</label>
+        <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+      </control>
+    </definition>
+  </include>
+
+</includes>

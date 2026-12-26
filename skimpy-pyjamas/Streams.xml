@@ -1,0 +1,217 @@
+<window name="streams">
+  <defaultcontrol>50</defaultcontrol>
+
+  <background>
+    <control type="image"><color>background</color></control>
+    <include content="SoftBackdrop"><param name="art" value="$INFO[Page.Art(fanart)]"/><param name="blur" value="12"/></include>
+  </background>
+
+  <controls>
+    <control type="image">
+      <left>Edge</left>
+      <top>60</top>
+      <width>480</width>
+      <height>160</height>
+      <texture>$INFO[Page.Art(clearlogo)]</texture>
+      <aspectratio>keep</aspectratio>
+      <align>left</align>
+      <aligny>bottom</aligny>
+      <visible>!String.IsEmpty(Page.Art(clearlogo))</visible>
+    </control>
+    <control type="textbox">
+      <left>Edge</left>
+      <top>60</top>
+      <width>480</width>
+      <height>160</height>
+      <aligny>bottom</aligny>
+      <maxlines>2</maxlines>
+      <font>title</font>
+      <linespacing>0</linespacing>
+      <textcolor>text</textcolor>
+      <label>$INFO[Page.Title]</label>
+      <visible>String.IsEmpty(Page.Art(clearlogo))</visible>
+    </control>
+    <control type="label">
+      <left>Edge</left>
+      <top>248</top>
+      <width>480</width>
+      <font>small</font>
+      <textcolor>grey</textcolor>
+      <label>$INFO[Page.Subtitle]</label>
+    </control>
+
+    <control type="list" id="60">
+      <left>Edge</left>
+      <top>320</top>
+      <width>480</width>
+      <height>600</height>
+      <orientation>vertical</orientation>
+      <content>streams.sources</content>
+      <itemgap>6</itemgap>
+      <scrolltime>250</scrolltime>
+      <onright>SetFocus(50)</onright>
+      <ondown>SetFocus(70)</ondown>
+      <itemlayout height="70">
+        <control type="image">
+          <radius>10</radius>
+          <color>fill</color>
+          <visible>ListItem.IsChecked + !ListItem.HasFocus</visible>
+        </control>
+        <control type="image">
+          <radius>10</radius>
+          <color>focus</color>
+          <visible>ListItem.HasFocus</visible>
+        </control>
+        <control type="label">
+          <left>24</left>
+          <right>110</right>
+          <height>70</height>
+          <aligny>center</aligny>
+          <focusedcolor>onfocus</focusedcolor>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+        <control type="label">
+          <right>24</right>
+          <width>120</width>
+          <height>70</height>
+          <align>right</align>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>dim</textcolor>
+          <focusedcolor>ongrey</focusedcolor>
+          <label>$INFO[ListItem.Label2]</label>
+          <visible>!ListItem.IsBusy</visible>
+        </control>
+        <control type="spinner">
+          <right>24</right>
+          <centertop>50%</centertop>
+          <width>28</width>
+          <height>28</height>
+          <visible>ListItem.IsBusy</visible>
+        </control>
+      </itemlayout>
+    </control>
+    <control type="button" id="70">
+      <left>Edge</left>
+      <top>950</top>
+      <width>480</width>
+      <height>66</height>
+      <radius>10</radius>
+      <align>left</align>
+      <textoffsetx>24</textoffsetx>
+      <icon size="28" gap="20">refresh</icon>
+      <font>body</font>
+      <color>fill</color>
+      <focuscolor>focus</focuscolor>
+      <textcolor>text</textcolor>
+      <focusedcolor>onfocus</focusedcolor>
+      <label>$LOCALIZE[Refresh]</label>
+      <onclick>Refresh</onclick>
+      <onup>SetFocus(60)</onup>
+      <onright>SetFocus(50)</onright>
+    </control>
+
+    <control type="label">
+      <left>640</left>
+      <top>80</top>
+      <width>1100</width>
+      <font>headline</font>
+      <label>Versions</label>
+    </control>
+    <!-- One card per stream: badges, name, details. -->
+    <control type="list" id="50">
+      <left>592</left>
+      <top>124</top>
+      <width>1328</width>
+      <height>956</height>
+      <orientation>vertical</orientation>
+      <content>streams.items</content>
+      <itemgap>16</itemgap>
+      <padding start="36" end="60"/>
+      <scrolltime>250</scrolltime>
+      <onleft>SetFocus(60)</onleft>
+      <onright>noop</onright>
+      <itemlayout height="156">
+        <control type="group">
+          <left>48</left>
+          <width>1232</width>
+          <height>156</height>
+          <!-- Hollow glow: rings that fade outwards, so nothing shows through the see-through card. -->
+          <control type="group">
+            <width>1232</width>
+            <height>156</height>
+            <visible>ListItem.HasFocus</visible>
+            <control type="image"><left>-2</left><top>-2</top><width>1236</width><height>160</height><radius>12</radius><border size="2">ring1</border></control>
+            <control type="image"><left>-4</left><top>-4</top><width>1240</width><height>164</height><radius>14</radius><border size="2">ring2</border></control>
+            <control type="image"><left>-6</left><top>-6</top><width>1244</width><height>168</height><radius>16</radius><border size="2">ring3</border></control>
+            <control type="image"><left>-8</left><top>-8</top><width>1248</width><height>172</height><radius>18</radius><border size="2">ring4</border></control>
+            <control type="image"><left>-10</left><top>-10</top><width>1252</width><height>176</height><radius>20</radius><border size="2">ring5</border></control>
+            <control type="image"><left>-12</left><top>-12</top><width>1256</width><height>180</height><radius>22</radius><border size="2">ring6</border></control>
+            <control type="image"><left>-14</left><top>-14</top><width>1260</width><height>184</height><radius>24</radius><border size="2">ring7</border></control>
+            <control type="image"><left>-16</left><top>-16</top><width>1264</width><height>188</height><radius>26</radius><border size="2">ring8</border></control>
+            <control type="image"><left>-18</left><top>-18</top><width>1268</width><height>192</height><radius>28</radius><border size="2">ring9</border></control>
+          </control>
+          <control type="image">
+            <width>1232</width>
+            <height>156</height>
+            <radius>10</radius>
+            <color>streamcard</color>
+          </control>
+          <control type="grouplist">
+            <left>24</left>
+            <top>18</top>
+            <width>1184</width>
+            <height>36</height>
+            <orientation>horizontal</orientation>
+            <itemgap>8</itemgap>
+            <include content="StreamBadges"/>
+          </control>
+          <control type="label">
+            <left>24</left>
+            <top>64</top>
+            <width>1184</width>
+            <height>38</height>
+            <aligny>center</aligny>
+            <font>bodybold</font>
+            <scroll>true</scroll>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+          <control type="textbox">
+            <left>24</left>
+            <top>104</top>
+            <width>1184</width>
+            <font>small</font>
+            <textcolor>grey</textcolor>
+            <maxlines>1</maxlines>
+            <label>$INFO[ListItem.Plot]</label>
+          </control>
+        </control>
+      </itemlayout>
+    </control>
+
+    <control type="spinner">
+      <left>1208</left>
+      <top>440</top>
+      <width>64</width>
+      <height>64</height>
+      <visible>Page.IsLoading + !Page.IsLoaded</visible>
+    </control>
+    <control type="textbox">
+      <left>840</left>
+      <top>530</top>
+      <width>800</width>
+      <align>center</align>
+      <font>bodybold</font>
+      <textcolor>text</textcolor>
+      <label>$INFO[Page.Status]</label>
+    </control>
+    <control type="textbox">
+      <left>840</left>
+      <top>580</top>
+      <width>800</width>
+      <align>center</align>
+      <maxlines>4</maxlines>
+      <label>$INFO[Page.Note]</label>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,587 @@
+<window name="player">
+  <defaultcontrol>1</defaultcontrol>
+  <subtitlelift>330</subtitlelift>
+  <onload>ClearProperty(overlay)</onload>
+  <onback>Player.Hide</onback>
+
+  <background>
+    <control type="gradient">
+      <top>480</top>
+      <height>600</height>
+      <direction>down</direction>
+      <from>none</from>
+      <to>playershade</to>
+    </control>
+  </background>
+
+  <!-- The normal player, without Recommended. -->
+  <controls>
+    <control type="group">
+      <visible>String.IsEmpty(Window.Property(overlay))</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+
+      <control type="image">
+        <left>80</left>
+        <top>60</top>
+        <width>520</width>
+        <height>110</height>
+        <texture>$INFO[Page.Art(clearlogo)]</texture>
+        <aspectratio>keep</aspectratio>
+        <align>left</align>
+        <aligny>top</aligny>
+        <visible>!String.IsEmpty(Page.Art(clearlogo))</visible>
+      </control>
+      <control type="label">
+        <left>82</left>
+        <top>768</top>
+        <width>1300</width>
+        <height>36</height>
+        <aligny>center</aligny>
+        <font>card</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[Page.Subtitle]</label>
+      </control>
+      <control type="label">
+        <left>80</left>
+        <top>794</top>
+        <width>1300</width>
+        <height>76</height>
+        <aligny>center</aligny>
+        <font>title</font>
+        <label>$INFO[Page.Title]</label>
+      </control>
+
+      <!-- One row of small icons above the bar: extras on the left, subtitles and audio on the right. -->
+      <control type="grouplist" id="690">
+        <left>67</left>
+        <top>894</top>
+        <width>600</width>
+        <height>56</height>
+        <orientation>horizontal</orientation>
+        <itemgap>8</itemgap>
+        <onup>noop</onup>
+        <ondown>SetFocus(1)</ondown>
+        <onleft>noop</onleft>
+        <onright>SetFocus(600)</onright>
+        <include content="PlayerIcon">
+          <param name="id" value="603"/>
+          <param name="icon" value="episodes"/>
+          <visible>Player.HasChapters</visible>
+          <onclick>SetProperty(overlay,chapters)</onclick>
+          <onclick>SetFocus(660)</onclick>
+        </include>
+        <control type="group">
+          <width>56</width>
+          <height>56</height>
+          <visible>Player.HasVersions</visible>
+          <control type="button" id="609">
+            <width>56</width>
+            <height>56</height>
+            <radius>28</radius>
+            <color>none</color>
+            <focuscolor>focus</focuscolor>
+            <onclick>Player.FindVersions</onclick>
+            <onclick>SetProperty(overlay,versions)</onclick>
+            <!-- 650 is the "loading" line, which is only there until the list has something in it. -->
+            <onclick condition="Integer.IsGreater(Container(651).NumItems,0)">SetFocus(651)</onclick>
+            <onclick condition="!Integer.IsGreater(Container(651).NumItems,0)">SetFocus(650)</onclick>
+          </control>
+          <include content="PlayerPicture">
+            <param name="id" value="609"/>
+            <param name="picture" value="versions"/>
+            <param name="size" value="32"/>
+            <param name="inset" value="12"/>
+          </include>
+        </control>
+        <include content="PlayerIcon">
+          <param name="id" value="607"/>
+          <param name="icon" value="info"/>
+          <visible>Integer.IsGreater(Container(680).NumItems,0)</visible>
+          <onclick>SetProperty(overlay,stats)</onclick>
+          <onclick>SetFocus(680)</onclick>
+        </include>
+        <control type="group">
+          <width>56</width>
+          <height>56</height>
+          <!-- Only for films and series from the library. -->
+          <visible>!String.IsEmpty(Addon.Info(mdblist.ready)) + Player.IsLibraryItem</visible>
+          <control type="button" id="606">
+            <width>56</width>
+            <height>56</height>
+            <radius>28</radius>
+            <color>none</color>
+            <focuscolor>focus</focuscolor>
+            <onclick>RunScript(mdblist.title,$INFO[Page.Id])</onclick>
+          </control>
+          <include content="PlayerPicture">
+            <param name="id" value="606"/>
+            <param name="picture" value="mdblist"/>
+            <param name="size" value="28"/>
+            <param name="inset" value="14"/>
+          </include>
+        </control>
+      </control>
+      <control type="grouplist" id="600">
+        <left>1253</left>
+        <top>894</top>
+        <width>600</width>
+        <height>56</height>
+        <orientation>horizontal</orientation>
+        <align>right</align>
+        <itemgap>8</itemgap>
+        <onup>noop</onup>
+        <ondown>SetFocus(1)</ondown>
+        <onleft>SetFocus(690)</onleft>
+        <onright>noop</onright>
+        <control type="button" id="608">
+          <width>auto</width>
+          <height>56</height>
+          <radius>28</radius>
+          <textoffsetx>28</textoffsetx>
+          <font>bodybold</font>
+          <color>selected</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <label>$INFO[Page.SkipLabel]</label>
+          <visible>Page.HasSkip</visible>
+          <onclick>Player.Skip</onclick>
+        </control>
+        <include content="PlayerIcon">
+          <param name="id" value="604"/>
+          <param name="icon" value="subtitles"/>
+          <onclick>SetProperty(overlay,subtitles)</onclick>
+          <onclick>SetFocus(620)</onclick>
+        </include>
+        <include content="PlayerIcon">
+          <param name="id" value="605"/>
+          <param name="icon" value="audio"/>
+          <onclick>SetProperty(overlay,audio)</onclick>
+          <onclick>SetFocus(610)</onclick>
+        </include>
+      </control>
+
+      <control type="seekbar" id="1">
+        <left>80</left>
+        <top>966</top>
+        <width>1760</width>
+        <height>10</height>
+        <radius>5</radius>
+        <color>dim</color>
+        <focuscolor>bar</focuscolor>
+        <trackcolor>track</trackcolor>
+        <onup condition="Page.HasSkip">SetFocus(608)</onup>
+        <onup condition="!Page.HasSkip">SetFocus(690)</onup>
+        <!-- Down: the cast row, from the "cast" add-on. An add-on's videos have no cast. -->
+        <ondown condition="!Player.IsLibraryItem">noop</ondown>
+        <ondown condition="Player.IsLibraryItem">SetProperty(overlay,cast)</ondown>
+        <ondown condition="Player.IsLibraryItem + !String.IsEmpty(Addon.Info(cast.count))">SetFocus(665)</ondown>
+        <ondown condition="Player.IsLibraryItem + String.IsEmpty(Addon.Info(cast.count))">SetFocus(666)</ondown>
+      </control>
+      <!-- When the bar is selected: a glowing dot where you are, which moves along with it. -->
+      <control type="image">
+        <top>957</top>
+        <width>28</width>
+        <height>28</height>
+        <radius>14</radius>
+        <color>bar</color>
+        <shadow blur="22" y="0">tileglow</shadow>
+        <follow left="80" width="1760">Player.Progress</follow>
+        <visible>Control.HasFocus(1)</visible>
+        <animation type="Visible" effect="fade" start="0" end="100" time="160"/>
+        <animation type="Hidden" effect="fade" start="100" end="0" time="160"/>
+      </control>
+      <control type="grouplist">
+        <left>80</left>
+        <top>987</top>
+        <width>900</width>
+        <height>34</height>
+        <orientation>horizontal</orientation>
+        <itemgap>12</itemgap>
+        <control type="label">
+          <width>auto</width>
+          <height>34</height>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>grey</textcolor>
+          <label>$INFO[Player.Time]</label>
+        </control>
+        <control type="group">
+          <top>4</top>
+          <width>26</width>
+          <height>26</height>
+          <visible>Player.IsPaused</visible>
+          <control type="image">
+            <radius>13</radius>
+            <border size="2">grey</border>
+          </control>
+          <control type="icon">
+            <left>6</left>
+            <top>6</top>
+            <width>14</width>
+            <height>14</height>
+            <icon size="14">pause</icon>
+            <color>grey</color>
+          </control>
+        </control>
+      </control>
+      <control type="label">
+        <right>80</right>
+        <top>987</top>
+        <width>700</width>
+        <height>34</height>
+        <align>right</align>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[Player.TimeRemaining,-]$INFO[Player.FinishTime,   •   Finishes ]</label>
+      </control>
+
+    </control>
+
+    <include content="PlayerPanel">
+      <param name="name" value="subtitles"/>
+      <param name="title" value="$LOCALIZE[Subtitles]"/>
+      <param name="list" value="player.subtitles"/>
+      <param name="id" value="620"/>
+      <param name="back" value="604"/>
+    </include>
+
+    <include content="PlayerPanel">
+      <param name="name" value="audio"/>
+      <param name="title" value="$LOCALIZE[Audio]"/>
+      <param name="list" value="player.audio"/>
+      <param name="id" value="610"/>
+      <param name="back" value="605"/>
+    </include>
+
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(overlay),cast)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+      <onback>ClearProperty(overlay)</onback>
+      <onback>SetFocus(1)</onback>
+      <control type="label">
+        <left>80</left>
+        <top>690</top>
+        <width>600</width>
+        <height>42</height>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <label>Cast</label>
+      </control>
+      <control type="button" id="666">
+        <left>60</left>
+        <top>770</top>
+        <width>1400</width>
+        <height>64</height>
+        <align>left</align>
+        <textoffsetx>20</textoffsetx>
+        <font>body</font>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <textcolor>grey</textcolor>
+        <focusedcolor>text</focusedcolor>
+        <label>$VAR[CastNote]</label>
+        <visible>String.IsEmpty(Addon.Info(cast.count))</visible>
+        <onup>ClearProperty(overlay)</onup>
+        <onup>SetFocus(1)</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onclick>noop</onclick>
+      </control>
+      <control type="list" id="665">
+        <left>0</left>
+        <top>716</top>
+        <width>1920</width>
+        <height>300</height>
+        <content>Addon(cast.people)</content>
+        <itemgap>10</itemgap>
+        <padding start="35" end="35"/>
+        <scrolltime>300</scrolltime>
+        <onup>ClearProperty(overlay)</onup>
+        <onup>SetFocus(1)</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <!-- Their details, from the MDBList add-on. -->
+        <onclick>RunScript(mdblist.person,$INFO[ListItem.Title])</onclick>
+        <itemlayout width="250" height="300">
+          <include content="HomeCard">
+            <param name="width" value="160"/>
+            <param name="height" value="160"/>
+            <param name="art" value="$VAR[RowArt]"/>
+            <param name="radius" value="80"/>
+            <param name="glow" value="glow"/>
+            <param name="edge" value="glowedge"/>
+            <param name="x" value="45"/>
+          </include>
+            <control type="label">
+              <left>0</left>
+              <top>216</top>
+              <width>250</width>
+              <height>34</height>
+              <aligny>center</aligny>
+              <font>smallbold</font>
+              <align>center</align>
+              <label>$INFO[ListItem.Title]</label>
+            </control>
+            <control type="label">
+              <left>0</left>
+              <top>246</top>
+              <width>250</width>
+              <height>30</height>
+              <aligny>center</aligny>
+              <font>small</font>
+              <align>center</align>
+              <textcolor>grey</textcolor>
+              <label>$INFO[ListItem.Label2]</label>
+            </control>
+        </itemlayout>
+      </control>
+    </control>
+
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(overlay),chapters)</visible>
+      <onback>ClearProperty(overlay)</onback>
+      <onback>SetFocus(603)</onback>
+      <control type="label">
+        <left>80</left>
+        <top>680</top>
+        <font>heading</font>
+        <label>$LOCALIZE[Chapters]</label>
+      </control>
+      <control type="list" id="660">
+        <top>706</top>
+        <height>310</height>
+        <content>player.chapters</content>
+        <itemgap>40</itemgap>
+        <padding start="80" end="80"/>
+        <scrolltime>300</scrolltime>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <itemlayout width="320" height="310">
+          <include content="HomeCard">
+            <param name="width" value="320"/>
+            <param name="height" value="180"/>
+            <param name="art" value="$VAR[RowArt]"/>
+          </include>
+          <control type="label">
+            <top>242</top>
+            <width>320</width>
+            <font>card</font>
+            <label>$INFO[ListItem.Title]</label>
+          </control>
+          <control type="label">
+            <top>275</top>
+            <width>320</width>
+            <font>small</font>
+            <textcolor>grey</textcolor>
+            <label>$INFO[ListItem.Subtitle]</label>
+          </control>
+        </itemlayout>
+      </control>
+    </control>
+
+    <!-- Versions: the same cards and badges as the Versions page. -->
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(overlay),versions)</visible>
+      <left>312</left>
+      <top>90</top>
+      <width>1296</width>
+      <height>900</height>
+      <onback>ClearProperty(overlay)</onback>
+      <onback>SetFocus(609)</onback>
+      <include content="PopupBack">
+        <param name="width" value="1296"/>
+        <param name="height" value="900"/>
+      </include>
+      <control type="label">
+        <left>36</left>
+        <top>24</top>
+        <width>600</width>
+        <height>40</height>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <label>Versions</label>
+      </control>
+      <control type="list" id="651">
+        <left>0</left>
+        <top>72</top>
+        <width>1296</width>
+        <height>812</height>
+        <orientation>vertical</orientation>
+        <content>streams.items</content>
+        <itemgap>16</itemgap>
+        <padding start="24" end="24"/>
+        <scrolltime>200</scrolltime>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <itemlayout height="156">
+          <control type="group">
+            <left>32</left>
+            <width>1232</width>
+            <height>156</height>
+            <!-- Hollow glow: rings that fade outwards, so nothing shows through the see-through card. -->
+            <control type="group">
+              <width>1232</width>
+              <height>156</height>
+              <visible>ListItem.HasFocus</visible>
+              <control type="image"><left>-2</left><top>-2</top><width>1236</width><height>160</height><radius>12</radius><border size="2">ring1</border></control>
+              <control type="image"><left>-4</left><top>-4</top><width>1240</width><height>164</height><radius>14</radius><border size="2">ring2</border></control>
+              <control type="image"><left>-6</left><top>-6</top><width>1244</width><height>168</height><radius>16</radius><border size="2">ring3</border></control>
+              <control type="image"><left>-8</left><top>-8</top><width>1248</width><height>172</height><radius>18</radius><border size="2">ring4</border></control>
+              <control type="image"><left>-10</left><top>-10</top><width>1252</width><height>176</height><radius>20</radius><border size="2">ring5</border></control>
+              <control type="image"><left>-12</left><top>-12</top><width>1256</width><height>180</height><radius>22</radius><border size="2">ring6</border></control>
+              <control type="image"><left>-14</left><top>-14</top><width>1260</width><height>184</height><radius>24</radius><border size="2">ring7</border></control>
+              <control type="image"><left>-16</left><top>-16</top><width>1264</width><height>188</height><radius>26</radius><border size="2">ring8</border></control>
+              <control type="image"><left>-18</left><top>-18</top><width>1268</width><height>192</height><radius>28</radius><border size="2">ring9</border></control>
+            </control>
+            <control type="image">
+              <width>1232</width>
+              <height>156</height>
+              <radius>10</radius>
+              <color>streamcard</color>
+            </control>
+            <control type="grouplist">
+              <left>24</left>
+              <top>18</top>
+              <width>1184</width>
+              <height>36</height>
+              <orientation>horizontal</orientation>
+              <itemgap>8</itemgap>
+              <include content="StreamBadges"/>
+            </control>
+            <control type="label">
+              <left>24</left>
+              <top>64</top>
+              <width>1184</width>
+              <height>38</height>
+              <aligny>center</aligny>
+              <font>bodybold</font>
+              <scroll>true</scroll>
+              <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="textbox">
+              <left>24</left>
+              <top>104</top>
+              <width>1184</width>
+              <font>small</font>
+              <textcolor>grey</textcolor>
+              <maxlines>1</maxlines>
+              <label>$INFO[ListItem.Plot]</label>
+            </control>
+          </control>
+        </itemlayout>
+      </control>
+      <control type="button" id="650">
+        <left>98</left>
+        <top>470</top>
+        <width>1100</width>
+        <height>64</height>
+        <font>body</font>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <textcolor>grey</textcolor>
+        <focusedcolor>text</focusedcolor>
+        <label>$INFO[Page.Status]</label>
+        <visible>Integer.IsEqual(Container(651).NumItems,0)</visible>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onclick>noop</onclick>
+      </control>
+      <control type="spinner">
+        <left>616</left>
+        <top>380</top>
+        <width>64</width>
+        <height>64</height>
+        <visible>Page.IsLoading + Integer.IsEqual(Container(651).NumItems,0)</visible>
+      </control>
+    </control>
+
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(overlay),stats)</visible>
+      <left>80</left>
+      <top>240</top>
+      <width>1000</width>
+      <height>780</height>
+      <onback>ClearProperty(overlay)</onback>
+      <onback>SetFocus(607)</onback>
+      <include content="PopupBack">
+        <param name="width" value="1000"/>
+        <param name="height" value="780"/>
+      </include>
+      <control type="label">
+        <left>36</left>
+        <top>24</top>
+        <width>400</width>
+        <height>40</height>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <label>Stats</label>
+      </control>
+      <control type="list" id="680">
+        <left>8</left>
+        <top>72</top>
+        <width>984</width>
+        <height>692</height>
+        <orientation>vertical</orientation>
+        <content>player.stats</content>
+        <padding start="16" end="16"/>
+        <itemgap>14</itemgap>
+        <scrolltime>180</scrolltime>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <itemlayout height="76">
+          <control type="group">
+          <left>20</left>
+          <width>944</width>
+          <height>76</height>
+          <control type="image">
+            <width>944</width>
+            <height>76</height>
+            <radius>10</radius>
+            <color>streamcard</color>
+          </control>
+          <control type="group">
+            <width>944</width>
+            <height>76</height>
+            <visible>ListItem.HasFocus</visible>
+            <control type="image"><left>-2</left><top>-2</top><width>948</width><height>80</height><radius>12</radius><border size="2">ring1</border></control>
+            <control type="image"><left>-4</left><top>-4</top><width>952</width><height>84</height><radius>14</radius><border size="2">ring3</border></control>
+            <control type="image"><left>-6</left><top>-6</top><width>956</width><height>88</height><radius>16</radius><border size="2">ring5</border></control>
+            <control type="image"><left>-8</left><top>-8</top><width>960</width><height>92</height><radius>18</radius><border size="2">ring7</border></control>
+            <control type="image"><left>-10</left><top>-10</top><width>964</width><height>96</height><radius>20</radius><border size="2">ring9</border></control>
+          </control>
+          <control type="label">
+            <left>20</left>
+            <width>280</width>
+            <height>76</height>
+            <aligny>center</aligny>
+            <font>small</font>
+            <textcolor>grey</textcolor>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+          <control type="textbox">
+            <left>320</left>
+            <width>604</width>
+            <height>76</height>
+            <aligny>center</aligny>
+            <font>small</font>
+            <linespacing>0</linespacing>
+            <textcolor>text</textcolor>
+            <maxlines>2</maxlines>
+            <label>$INFO[ListItem.Plot]</label>
+          </control>
+          </control>
+        </itemlayout>
+      </control>
+    </control>
+  </controls>
+</window>

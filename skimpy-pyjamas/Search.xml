@@ -1,0 +1,469 @@
+<window name="search">
+  <defaultcontrol>110</defaultcontrol>
+  <onload condition="String.IsEmpty(Page.Query)">Keyboard</onload>
+
+  <background>
+    <control type="image"><color>background</color></control>
+    <include content="SoftBackdrop"><param name="art" value="$VAR[SearchArt]"/><param name="blur" value="12"/></include>
+  </background>
+
+  <controls>
+    <!-- Hidden: gives the backdrop a picture before anything is selected. -->
+    <control type="list" id="55">
+      <height>10</height>
+      <visible>false</visible>
+      <content>home.row(1)</content>
+      <itemlayout width="10" height="10">
+        <control type="group"/>
+      </itemlayout>
+    </control>
+
+    <!-- Realfin's own Search layout, with our cards. The page scrolls as you move down the rows. -->
+    <control type="grouplist" id="310">
+      <width>1920</width>
+      <height>1080</height>
+      <orientation>vertical</orientation>
+      <focusposition>665</focusposition>
+      <padding start="0" end="80"/>
+      <scrolltime>400</scrolltime>
+      <onup>noop</onup>
+      <ondown>noop</ondown>
+
+      <control type="group">
+        <height>256</height>
+        <!-- Top bar: Realfin's own glass, icons only. -->
+        <control type="group">
+          <left>801</left>
+          <top>30</top>
+          <width>318</width>
+          <height>78</height>
+          <control type="glass">
+            <left>39</left>
+            <width>240</width>
+            <height>78</height>
+            <radius>24</radius>
+            <color>navglass</color>
+          </control>
+          <control type="image">
+            <left>39</left>
+            <width>240</width>
+            <height>78</height>
+            <radius>24</radius>
+            <border size="1.5">navedge</border>
+          </control>
+          <control type="grouplist" id="900">
+            <left>6</left>
+            <top>6</top>
+            <width>306</width>
+            <height>66</height>
+            <orientation>horizontal</orientation>
+            <itemgap>6</itemgap>
+            <onup>noop</onup>
+            <ondown>SetFocus(110)</ondown>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <onback>Back</onback>
+            <control type="group">
+              <width>33</width>
+              <height>66</height>
+            </control>
+            <control type="button" id="901">
+              <width>72</width>
+              <height>66</height>
+              <radius>18</radius>
+              <icon size="32">search</icon>
+              <color>fill</color>
+              <focuscolor>focus</focuscolor>
+              <textcolor>text</textcolor>
+              <focusedcolor>onfocus</focusedcolor>
+              <onclick>SetFocus(110)</onclick>
+            </control>
+            <control type="button" id="902">
+              <width>72</width>
+              <height>66</height>
+              <radius>18</radius>
+              <icon size="32">home</icon>
+              <color>none</color>
+              <focuscolor>focus</focuscolor>
+              <textcolor>text</textcolor>
+              <focusedcolor>onfocus</focusedcolor>
+              <onclick>ActivateWindow(home)</onclick>
+            </control>
+            <control type="button" id="903">
+              <width>72</width>
+              <height>66</height>
+              <radius>18</radius>
+              <icon size="32">settings</icon>
+              <color>none</color>
+              <focuscolor>focus</focuscolor>
+              <textcolor>text</textcolor>
+              <focusedcolor>onfocus</focusedcolor>
+              <onclick>ActivateWindow(settings)</onclick>
+            </control>
+          </control>
+        </control>
+        <control type="group">
+          <left>410</left>
+          <top>126</top>
+          <width>1100</width>
+          <height>88</height>
+          <control type="glass">
+            <width>1100</width>
+            <height>88</height>
+            <radius>44</radius>
+            <color>pill</color>
+          </control>
+          <control type="image">
+            <width>1100</width>
+            <height>88</height>
+            <radius>44</radius>
+            <border size="2">edgefocus</border>
+          </control>
+          <control type="group">
+            <width>1100</width>
+            <height>88</height>
+            <visible>Control.HasFocus(110)</visible>
+            <control type="image"><left>-2</left><top>-2</top><width>1104</width><height>92</height><radius>46</radius><border size="2">ring1</border></control>
+            <control type="image"><left>-4</left><top>-4</top><width>1108</width><height>96</height><radius>48</radius><border size="2">ring3</border></control>
+            <control type="image"><left>-6</left><top>-6</top><width>1112</width><height>100</height><radius>50</radius><border size="2">ring5</border></control>
+            <control type="image"><left>-8</left><top>-8</top><width>1116</width><height>104</height><radius>52</radius><border size="2">ring7</border></control>
+            <control type="image"><left>-10</left><top>-10</top><width>1120</width><height>108</height><radius>54</radius><border size="2">ring9</border></control>
+          </control>
+          <control type="button" id="111">
+            <left>10</left>
+            <top>10</top>
+            <width>68</width>
+            <height>68</height>
+            <radius>34</radius>
+            <icon size="30">mic</icon>
+            <color>none</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <onclick>Voice</onclick>
+            <onup>SetFocus(901)</onup>
+            <ondown condition="Integer.IsGreater(Container(51).NumItems,0)">SetFocus(51)</ondown>
+            <ondown condition="!Integer.IsGreater(Container(51).NumItems,0) + Integer.IsGreater(Container(52).NumItems,0)">SetFocus(52)</ondown>
+            <ondown condition="!Integer.IsGreater(Container(51).NumItems,0) + !Integer.IsGreater(Container(52).NumItems,0)">SetFocus(53)</ondown>
+            <onback>Back</onback>
+            <onleft>noop</onleft>
+            <onright>SetFocus(110)</onright>
+          </control>
+          <control type="button" id="110">
+            <left>90</left>
+            <width>910</width>
+            <height>88</height>
+            <align>left</align>
+            <textoffsetx>8</textoffsetx>
+            <font>headline</font>
+            <color>none</color>
+            <focuscolor>none</focuscolor>
+            <textcolor>grey</textcolor>
+            <focusedcolor>text</focusedcolor>
+            <label>$VAR[SearchHeading]</label>
+            <onclick>Keyboard</onclick>
+            <onup>SetFocus(901)</onup>
+            <ondown condition="Integer.IsGreater(Container(51).NumItems,0)">SetFocus(51)</ondown>
+            <ondown condition="!Integer.IsGreater(Container(51).NumItems,0) + Integer.IsGreater(Container(52).NumItems,0)">SetFocus(52)</ondown>
+            <ondown condition="!Integer.IsGreater(Container(51).NumItems,0) + !Integer.IsGreater(Container(52).NumItems,0)">SetFocus(53)</ondown>
+            <onback>Back</onback>
+            <onleft>SetFocus(111)</onleft>
+            <onright condition="!String.IsEmpty(Page.Query)">SetFocus(112)</onright>
+            <onright condition="String.IsEmpty(Page.Query)">noop</onright>
+          </control>
+          <control type="button" id="112">
+            <left>1022</left>
+            <top>10</top>
+            <width>68</width>
+            <height>68</height>
+            <radius>34</radius>
+            <icon size="30">close</icon>
+            <color>none</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <visible>!String.IsEmpty(Page.Query)</visible>
+            <onclick>SetFocus(110)</onclick>
+            <onclick>ClearText</onclick>
+            <onup>SetFocus(901)</onup>
+            <ondown condition="Integer.IsGreater(Container(51).NumItems,0)">SetFocus(51)</ondown>
+            <ondown condition="!Integer.IsGreater(Container(51).NumItems,0) + Integer.IsGreater(Container(52).NumItems,0)">SetFocus(52)</ondown>
+            <ondown condition="!Integer.IsGreater(Container(51).NumItems,0) + !Integer.IsGreater(Container(52).NumItems,0)">SetFocus(53)</ondown>
+            <onback>Back</onback>
+            <onleft>SetFocus(110)</onleft>
+            <onright>noop</onright>
+          </control>
+        </control>
+      </control>
+
+      <control type="group" id="510">
+        <height>409</height>
+        <visible>!String.IsEmpty(Page.Query) + Integer.IsGreater(Container(51).NumItems,0)</visible>
+        <onback>SetFocus(110)</onback>
+        <control type="label">
+          <left>Edge</left>
+          <width>1200</width>
+          <height>44</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <label>$LOCALIZE[Movies]</label>
+        </control>
+        <control type="list" id="51">
+          <left>24</left>
+          <top>6</top>
+          <width>1872</width>
+          <height>403</height>
+          <content>search.movies</content>
+          <itemgap>24</itemgap>
+          <padding start="24" end="24"/>
+          <scrolltime>300</scrolltime>
+          <onup>SetFocus(110)</onup>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="592" height="403">
+            <include content="HomeCard">
+            <param name="width" value="592"/>
+            <param name="height" value="333"/>
+            <param name="art" value="$VAR[ResultArt]"/>
+              <control type="label">
+                <left>20</left>
+                <top>251</top>
+                <width>552</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>card</font>
+                <scroll>true</scroll>
+                <outline>true</outline><label>$INFO[ListItem.Title]</label>
+                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>20</left>
+                <top>251</top>
+                <width>552</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>card</font>
+                <scroll>true</scroll>
+                <label>$INFO[ListItem.Title]</label>
+                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>20</left>
+                <top>288</top>
+                <width>552</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>grey</textcolor>
+                <outline>true</outline><label>$VAR[CardLine]</label>
+                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>20</left>
+                <top>288</top>
+                <width>552</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>grey</textcolor>
+                <label>$VAR[CardLine]</label>
+                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="group">
+                <left>542</left>
+                <top>16</top>
+                <width>34</width>
+                <height>34</height>
+                <visible>ListItem.IsWatched</visible>
+                <control type="image">
+                  <radius>17</radius>
+                  <color>focus</color>
+                </control>
+                <control type="icon">
+                  <left>8</left>
+                  <top>8</top>
+                  <width>18</width>
+                  <height>18</height>
+                  <icon size="18">check</icon>
+                  <color>onfocus</color>
+                </control>
+              </control>
+          </include>
+          </itemlayout>
+        </control>
+      </control>
+
+      <control type="group" id="520">
+        <height>409</height>
+        <visible>!String.IsEmpty(Page.Query) + Integer.IsGreater(Container(52).NumItems,0)</visible>
+        <onback>SetFocus(110)</onback>
+        <control type="label">
+          <left>Edge</left>
+          <width>1200</width>
+          <height>44</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <label>$LOCALIZE[TV Shows]</label>
+        </control>
+        <control type="list" id="52">
+          <left>24</left>
+          <top>6</top>
+          <width>1872</width>
+          <height>403</height>
+          <content>search.shows</content>
+          <itemgap>24</itemgap>
+          <padding start="24" end="24"/>
+          <scrolltime>300</scrolltime>
+          <onup condition="Integer.IsGreater(Container(51).NumItems,0)">SetFocus(51)</onup>
+          <onup condition="!Integer.IsGreater(Container(51).NumItems,0)">SetFocus(110)</onup>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="592" height="403">
+            <include content="HomeCard">
+            <param name="width" value="592"/>
+            <param name="height" value="333"/>
+            <param name="art" value="$VAR[ResultArt]"/>
+              <control type="label">
+                <left>20</left>
+                <top>251</top>
+                <width>552</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>card</font>
+                <scroll>true</scroll>
+                <outline>true</outline><label>$INFO[ListItem.Title]</label>
+                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>20</left>
+                <top>251</top>
+                <width>552</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>card</font>
+                <scroll>true</scroll>
+                <label>$INFO[ListItem.Title]</label>
+                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>20</left>
+                <top>288</top>
+                <width>552</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>grey</textcolor>
+                <outline>true</outline><label>$VAR[CardLine]</label>
+                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>20</left>
+                <top>288</top>
+                <width>552</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>grey</textcolor>
+                <label>$VAR[CardLine]</label>
+                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="group">
+                <left>542</left>
+                <top>16</top>
+                <width>34</width>
+                <height>34</height>
+                <visible>ListItem.IsWatched</visible>
+                <control type="image">
+                  <radius>17</radius>
+                  <color>focus</color>
+                </control>
+                <control type="icon">
+                  <left>8</left>
+                  <top>8</top>
+                  <width>18</width>
+                  <height>18</height>
+                  <icon size="18">check</icon>
+                  <color>onfocus</color>
+                </control>
+              </control>
+          </include>
+          </itemlayout>
+        </control>
+      </control>
+
+      <control type="group" id="530">
+        <height>340</height>
+        <visible>!String.IsEmpty(Page.Query) + Integer.IsGreater(Container(53).NumItems,0)</visible>
+        <onback>SetFocus(110)</onback>
+        <control type="label">
+          <left>Edge</left>
+          <width>1200</width>
+          <height>44</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <label>$LOCALIZE[Cast &amp; Crew]</label>
+        </control>
+        <control type="list" id="53">
+          <left>0</left>
+          <top>18</top>
+          <width>1920</width>
+          <height>300</height>
+          <content>search.people</content>
+          <itemgap>40</itemgap>
+          <padding start="48" end="48"/>
+          <scrolltime>400</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="160" height="300">
+            <include content="HomeCard">
+              <param name="width" value="160"/>
+              <param name="height" value="160"/>
+              <param name="art" value="$VAR[RowArt]"/>
+              <param name="radius" value="80"/>
+            </include>
+              <control type="label">
+                <left>-20</left>
+                <top>216</top>
+                <width>200</width>
+                <height>34</height>
+                <aligny>center</aligny>
+                <font>card</font>
+                <align>center</align>
+                <scroll>true</scroll>
+                <label>$INFO[ListItem.Title]</label>
+              </control>
+              <control type="label">
+                <left>-20</left>
+                <top>250</top>
+                <width>200</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <align>center</align>
+                <textcolor>grey</textcolor>
+                <label>$INFO[ListItem.Subtitle]</label>
+              </control>
+          </itemlayout>
+        </control>
+      </control>
+    </control>
+
+    <control type="spinner">
+      <centerleft>50%</centerleft>
+      <top>560</top>
+      <width>64</width>
+      <height>64</height>
+      <visible>Page.IsLoading + !Page.IsLoaded</visible>
+    </control>
+    <control type="label">
+      <top>356</top>
+      <width>1920</width>
+      <height>44</height>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>grey</textcolor>
+      <label>$LOCALIZE[Find movies, shows and people in your library.]</label>
+      <visible>Page.IsEmpty | String.IsEmpty(Page.Query)</visible>
+    </control>
+  </controls>
+</window>

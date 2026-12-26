@@ -1,0 +1,148 @@
+# Skimpy Pyjamas
+
+A skin for Realfin, the Jellyfin client for Android TV. Big artwork, a glass bar at the top, and Home rows you can change the shape of.
+
+By DanaramaPyjama. Realfin is still in alpha, so an update to it can break things here.
+
+This repo holds two things:
+
+| Folder | What it is |
+| --- | --- |
+| `skimpy-pyjamas` | The skin |
+| `cast` | Skimpy Pyjamas Extras, the add-on that goes with it |
+
+## Setting it up
+
+1. **Add the skin.** Settings > Add-ons > Get More Skins > Add from a Link, and type `DanaramaPyjama/skimpy-pyjamas`.
+2. **Choose it** in Settings > Appearance > Skin.
+3. **Add Extras.** Settings > Add-ons > Get More Add-ons > Add from a Link, with the same `DanaramaPyjama/skimpy-pyjamas`. Then turn it on in Settings > Add-ons.
+
+The skin works without Extras, but the glow doesn't pulse, the player has no cast row, and you can't change any of the settings below.
+
+### Copying it over by hand
+
+```bash
+adb connect YOUR.TV.IP:5555
+adb push skimpy-pyjamas /sdcard/Android/data/dev.realjf.tv/files/skins/
+adb push cast /sdcard/Android/data/dev.realjf.tv/files/addons/
+```
+
+Keep the folder names as they are. The player's icons and the film on Filmstrip are found by folder name.
+
+## Settings
+
+In Settings > Add-ons > Skimpy Pyjamas Extras:
+
+| Setting | Choices | What it changes |
+| --- | --- | --- |
+| Home rows | Flat, Leaning in, Wall, Filmstrip | The shape of every row on Home |
+| Card shape | Each row's own, Portrait, Landscape | Every row on Home. A row called YouTube stays landscape |
+| Card size | Large, Small | Flat rows only |
+| Glow colour | White, Blue, Purple, Gold, Cyan, Pink, Mint | The glow round the selected card. Filmstrip has its own light |
+| Glow pulse | Slow, Normal, Fast, Still | How quickly the glow breathes |
+| Text shadows | On, Off | Titles and summaries over artwork |
+
+Changes show straight away.
+
+## Using it
+
+- **Home:** Up from the top row reaches the glass bar.
+- **Player:** Up from the progress bar reaches the buttons. Down shows the cast.
+- **Versions:** the player's versions button lists the other versions of what you're watching. Press OK to switch.
+
+The badges on the Versions page and in the player's versions list look for hidden markers that a custom AIOStreams formatter adds to each stream. Without it you get the names and descriptions, but no badges.
+
+## Goes well with
+
+Both are optional. The skin shows their buttons when they're on, and hides them when they aren't.
+
+| Add-on | What it adds here |
+| --- | --- |
+| [MDBList Integration](https://github.com/DanaramaPyjama/mdblist-integration) | Scores, comments, ratings and lists, from Details, the player and the hold-OK menu. OK on someone in the player's cast row opens their page |
+| [PyjamaTube](https://github.com/DanaramaPyjama/pyjamatube) | YouTube channels: a button in the glass bar, a row on Home, and a page in the skin's own style |
+
+---
+
+# For skin makers
+
+How this skin joins up with its add-ons, so you can do the same in yours. Realfin's own guide covers the rest of skin making.
+
+## Skimpy Pyjamas Extras
+
+Its ID is `cast`. Everything it gives a skin:
+
+| | |
+| --- | --- |
+| `Addon(cast.people)` | The cast of what's playing. `.Title` is the name, `.Label2` the character, `.Art(thumb)` their photo |
+| `Addon.Info(cast.count)` | How many, or empty until there's a cast to show |
+| `Addon.Info(cast.status)` | Why there's no cast: still loading, none listed, or an error |
+| `Addon.Info(cast.beat)` | The pulse. It switches between empty and `on`, `slow` or `fast` |
+| `Addon.Info(cast.rows)` | `flat`, `lean`, `wall` or `strip` |
+| `Addon.Info(cast.shape)` | `portrait`, `landscape`, or empty for each row's own |
+| `Addon.Info(cast.small)` | Not empty for small cards |
+| `Addon.Info(cast.glow)` | `blue`, `purple`, `gold`, `cyan`, `pink`, `mint`, or empty for white |
+| `Addon.Info(cast.plaintext)` | Not empty when text shadows are off |
+
+All of the choices are empty or normal when the add-on is off, so test for the special case and let everything else be the default.
+
+### In Realfin's player
+
+The cast row, in the `player` window. An add-on's web video has no cast, so check `Player.IsLibraryItem`:
+
+```xml
+<control type="list" id="665">
+  <visible>Player.IsLibraryItem + !String.IsEmpty(Addon.Info(cast.count))</visible>
+  <height>300</height>
+  <content>Addon(cast.people)</content>
+  <!-- Their page, from MDBList Integration. Leave this out if you don't use it. -->
+  <onclick>RunScript(mdblist.person,$INFO[ListItem.Title])</onclick>
+  <itemlayout width="250" height="300">
+    <control type="image">
+      <width>160</width>
+      <height>160</height>
+      <radius>80</radius>
+      <texture>$INFO[ListItem.Art(thumb)]</texture>
+      <aspectratio>scale</aspectratio>
+    </control>
+    <control type="label">
+      <top>180</top>
+      <width>250</width>
+      <label>$INFO[ListItem.Title]</label>
+    </control>
+    <control type="label">
+      <top>215</top>
+      <width>250</width>
+      <label>$INFO[ListItem.Label2]</label>
+    </control>
+  </itemlayout>
+</control>
+```
+
+### A pulsing glow
+
+Skins can't repeat an animation, so the add-on supplies the beat. The time should match the word: `on` is 1200, `slow` 2000 and `fast` 700.
+
+```xml
+<animation type="Conditional" condition="String.IsEqual(Addon.Info(cast.beat),on)" effect="fade" start="100" end="30" time="1200"/>
+```
+
+## Where the other add-ons plug in
+
+| Place | File | What to look for |
+| --- | --- | --- |
+| Details: the MDBList button and "You last watched this" | `Details.xml` | `mdblist.title`, `mdblist.seen` |
+| Player: the MDBList button and cast row | `Player.xml` | `mdblist.title`, `mdblist.person`, `cast.people` |
+| Hold-OK menu | `ContextMenu.xml` | `mdblist.menu` |
+| Home: the PyjamaTube button | `Home.xml` | `pyjamatube.ready` |
+| PyjamaTube's page, redrawn by the skin | `PyjamaTube.xml` | the whole file |
+
+Each add-on's README has the code to copy: [MDBList Integration](https://github.com/DanaramaPyjama/mdblist-integration#for-skin-makers) and [PyjamaTube](https://github.com/DanaramaPyjama/pyjamatube#for-skin-makers).
+
+## Finding your way round
+
+| To change | Look in |
+| --- | --- |
+| Colours and text sizes | `colors.xml`, `fonts.xml` |
+| The card, its glow and the film | `home.includes.xml`: `HomeCard`, `Film` |
+| The shapes of Home's rows | `Home.xml`: one `rowlayout` for each style and shape |
+| The player's buttons and panels | `player.includes.xml` |

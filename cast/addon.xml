@@ -1,0 +1,41 @@
+<addon id="cast" name="Skimpy Pyjamas Extras" version="1.0" author="DanaramaPyjama" api="1">
+  <summary>For the Skimpy Pyjamas skin: the cast row in the player, the pulsing glow, and settings for how the skin looks.</summary>
+  <page title="Skimpy Pyjamas Extras">
+    <row list="people" title="Cast of what you're watching" style="poster"/>
+  </page>
+  <setting id="rows" type="choice" label="Home rows" default="flat">
+    <option value="flat" label="Flat"/>
+    <option value="lean" label="Leaning in"/>
+    <option value="wall" label="Wall"/>
+    <option value="strip" label="Filmstrip"/>
+  </setting>
+  <setting id="shape" type="choice" label="Card shape" default="auto">
+    <option value="auto" label="Each row's own"/>
+    <option value="portrait" label="Portrait"/>
+    <option value="landscape" label="Landscape"/>
+  </setting>
+  <setting id="size" type="choice" label="Card size (flat rows)" default="large">
+    <option value="large" label="Large"/>
+    <option value="small" label="Small"/>
+  </setting>
+  <setting id="glow" type="choice" label="Glow colour" default="white">
+    <option value="white" label="White"/>
+    <option value="blue" label="Blue"/>
+    <option value="purple" label="Purple"/>
+    <option value="gold" label="Gold"/>
+    <option value="cyan" label="Cyan"/>
+    <option value="pink" label="Pink"/>
+    <option value="mint" label="Mint"/>
+  </setting>
+  <setting id="pulse" type="choice" label="Glow pulse" default="normal">
+    <option value="slow" label="Slow"/>
+    <option value="normal" label="Normal"/>
+    <option value="fast" label="Fast"/>
+    <option value="still" label="Still"/>
+  </setting>
+  <setting id="shadows" type="bool" label="Text shadows" default="true"/>
+  <permissions>
+    <library/>
+    <watching/>
+  </permissions>
+</addon>

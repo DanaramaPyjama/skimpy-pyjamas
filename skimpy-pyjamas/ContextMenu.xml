@@ -1,0 +1,375 @@
+<window name="contextmenu">
+  <defaultcontrol>10</defaultcontrol>
+
+  <background>
+    <control type="image"><color>menushade</color></control>
+  </background>
+
+  <controls>
+    <!-- Realfin's own glass. It needs an exact size, so there is one for each number of options:
+         128 for the title and edges, and 64 an option. -->
+    <control type="group">
+      <control type="group">
+        <visible>Integer.IsEqual(Container(10).NumItems,1)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>192</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>192</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>192</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+      <control type="group">
+        <visible>Integer.IsEqual(Container(10).NumItems,2)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>256</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>256</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>256</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+      <control type="group">
+        <visible>Integer.IsEqual(Container(10).NumItems,3)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>320</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>320</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>320</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+      <control type="group">
+        <visible>Integer.IsEqual(Container(10).NumItems,4)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>384</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>384</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>384</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+      <control type="group">
+        <visible>Integer.IsEqual(Container(10).NumItems,5)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>448</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>448</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>448</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+      <control type="group">
+        <visible>Integer.IsEqual(Container(10).NumItems,6)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>512</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>512</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>512</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+      <control type="group">
+        <visible>Integer.IsEqual(Container(10).NumItems,7)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>576</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>576</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>576</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+      <control type="group">
+        <visible>Integer.IsEqual(Container(10).NumItems,8)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>640</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>640</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>640</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+      <control type="group">
+        <visible>Integer.IsEqual(Container(10).NumItems,9)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>704</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>704</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>704</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+      <control type="group">
+        <visible>Integer.IsEqual(Container(10).NumItems,10)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>768</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>768</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>768</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+      <control type="group">
+        <visible>Integer.IsEqual(Container(10).NumItems,11)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>832</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>832</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>832</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+      <control type="group">
+        <visible>Integer.IsGreater(Container(10).NumItems,11)</visible>
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>520</width>
+        <height>904</height>
+        <control type="glass">
+          <behind>everything</behind>
+          <width>520</width>
+          <height>904</height>
+          <radius>20</radius>
+          <color>menuglass</color>
+        </control>
+        <control type="image">
+          <width>520</width>
+          <height>904</height>
+          <radius>20</radius>
+          <border size="1.5">edge</border>
+        </control>
+      </control>
+    </control>
+    <control type="grouplist">
+      <centerleft>50%</centerleft>
+      <centertop>50%</centertop>
+      <width>520</width>
+      <height>auto</height>
+      <maxheight>1000</maxheight>
+      <radius>20</radius>
+      <orientation>vertical</orientation>
+      <padding start="26" end="16"/>
+      <itemgap>6</itemgap>
+      <control type="group">
+        <left>16</left>
+        <width>488</width>
+        <height>76</height>
+        <control type="label">
+          <left>18</left>
+          <width>390</width>
+          <height>40</height>
+          <aligny>center</aligny>
+          <font>bodybold</font>
+          <label>$INFO[Page.Title]</label>
+        </control>
+        <control type="label">
+          <left>18</left>
+          <top>46</top>
+          <width>390</width>
+          <height>30</height>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>grey</textcolor>
+          <label>$INFO[Page.Subtitle]</label>
+        </control>
+        <!-- MDBList: comments and ratings. Press up from the first option. -->
+        <control type="group">
+          <left>424</left>
+          <width>56</width>
+          <height>56</height>
+          <visible>!String.IsEmpty(Page.Id) + !String.IsEmpty(Addon.Info(mdblist.ready))</visible>
+          <control type="button" id="20">
+            <width>56</width>
+            <height>56</height>
+            <radius>28</radius>
+            <color>none</color>
+            <focuscolor>focus</focuscolor>
+            <onclick>RunScript(mdblist.menu,$INFO[Page.Id])</onclick>
+            <onclick>Back</onclick>
+            <onup>noop</onup>
+            <ondown>SetFocus(10)</ondown>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+          </control>
+          <include content="PlayerPicture">
+            <param name="id" value="20"/>
+            <param name="picture" value="mdblist"/>
+            <param name="size" value="28"/>
+            <param name="inset" value="14"/>
+          </include>
+        </control>
+      </control>
+      <control type="list" id="10">
+        <left>16</left>
+        <width>488</width>
+        <height>auto</height>
+        <maxheight>780</maxheight>
+        <orientation>vertical</orientation>
+        <content>menu.items</content>
+        <onup condition="!String.IsEmpty(Page.Id) + !String.IsEmpty(Addon.Info(mdblist.ready))">SetFocus(20)</onup>
+        <padding start="8" end="0"/>
+        <itemgap>4</itemgap>
+        <scrolltime>180</scrolltime>
+        <itemlayout height="60">
+          <control type="image">
+            <radius>10</radius>
+            <color>focus</color>
+            <visible>ListItem.HasFocus</visible>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <right>18</right>
+            <height>60</height>
+            <aligny>center</aligny>
+            <focusedcolor>onfocus</focusedcolor>
+            <scroll>true</scroll>
+            <label>$INFO[ListItem.Label]</label>
+            <visible>!ListItem.IsDanger + String.IsEmpty(ListItem.Art(thumb))</visible>
+          </control>
+          <!-- An add-on's menu row with a picture, such as a channel's logo. -->
+          <control type="image">
+            <left>16</left>
+            <top>8</top>
+            <width>44</width>
+            <height>44</height>
+            <radius>22</radius>
+            <texture>$INFO[ListItem.Art(thumb)]</texture>
+            <aspectratio>scale</aspectratio>
+            <visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+          </control>
+          <control type="label">
+            <left>78</left>
+            <right>18</right>
+            <height>60</height>
+            <aligny>center</aligny>
+            <focusedcolor>onfocus</focusedcolor>
+            <scroll>true</scroll>
+            <label>$INFO[ListItem.Label]</label>
+            <visible>!ListItem.IsDanger + !String.IsEmpty(ListItem.Art(thumb))</visible>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <right>18</right>
+            <height>60</height>
+            <aligny>center</aligny>
+            <textcolor>danger</textcolor>
+            <focusedcolor>dangerfocus</focusedcolor>
+            <scroll>true</scroll>
+            <label>$INFO[ListItem.Label]</label>
+            <visible>ListItem.IsDanger</visible>
+          </control>
+        </itemlayout>
+      </control>
+    </control>
+  </controls>
+</window>

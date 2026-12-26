@@ -1,0 +1,299 @@
+<!--
+  PyjamaTube's main page, drawn by this skin instead of the add-on, so it follows the glow and text settings in Skimpy Pyjamas Extras.
+  Delete this file to get the add-on's own page back. Search results and channel pages are still the add-on's own.
+-->
+<window name="addon.pyjamatube.main">
+  <defaultcontrol>41</defaultcontrol>
+  <background>
+    <control type="image"><color>black</color></control>
+    <!-- The same red as the add-on's other pages. -->
+    <control type="gradient">
+      <width>1920</width>
+      <height>760</height>
+      <direction>down</direction>
+      <from>tubered</from>
+      <to>black</to>
+    </control>
+  </background>
+
+  <controls>
+    <!-- The selected video's title, then channel, age and length. -->
+    <control type="textbox">
+      <left>48</left>
+      <top>34</top>
+      <width>752</width>
+      <height>84</height>
+      <aligny>bottom</aligny>
+      <maxlines>2</maxlines>
+      <font>heading</font>
+      <linespacing>0</linespacing>
+      <textcolor>text</textcolor>
+      <label>$INFO[Container(41).ListItem.Title]</label>
+      <outline>true</outline>
+      <visible>Container(41).HasFocus + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+    </control>
+    <control type="textbox">
+      <left>48</left>
+      <top>34</top>
+      <width>752</width>
+      <height>84</height>
+      <aligny>bottom</aligny>
+      <maxlines>2</maxlines>
+      <font>heading</font>
+      <linespacing>0</linespacing>
+      <textcolor>text</textcolor>
+      <label>$INFO[Container(41).ListItem.Title]</label>
+      <visible>Container(41).HasFocus + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+    </control>
+    <control type="label">
+      <left>48</left>
+      <top>124</top>
+      <width>1100</width>
+      <height>34</height>
+      <aligny>center</aligny>
+      <font>small</font>
+      <textcolor>grey</textcolor>
+      <label>$INFO[Container(41).ListItem.Plot]</label>
+      <outline>true</outline>
+      <visible>Container(41).HasFocus + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+    </control>
+    <control type="label">
+      <left>48</left>
+      <top>124</top>
+      <width>1100</width>
+      <height>34</height>
+      <aligny>center</aligny>
+      <font>small</font>
+      <textcolor>grey</textcolor>
+      <label>$INFO[Container(41).ListItem.Plot]</label>
+      <visible>Container(41).HasFocus + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+    </control>
+    <control type="label">
+      <left>48</left>
+      <top>51</top>
+      <width>752</width>
+      <height>60</height>
+      <aligny>center</aligny>
+      <font>headline</font>
+      <textcolor>text</textcolor>
+      <label>PyjamaTube</label>
+      <outline>true</outline>
+      <visible>!Container(41).HasFocus + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+    </control>
+    <control type="label">
+      <left>48</left>
+      <top>51</top>
+      <width>752</width>
+      <height>60</height>
+      <aligny>center</aligny>
+      <font>headline</font>
+      <textcolor>text</textcolor>
+      <label>PyjamaTube</label>
+      <visible>!Container(41).HasFocus + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+    </control>
+
+    <!-- "Checking for new videos", and any problems. -->
+    <control type="label">
+      <right>48</right>
+      <top>62</top>
+      <width>720</width>
+      <height>38</height>
+      <align>right</align>
+      <aligny>center</aligny>
+      <font>small</font>
+      <textcolor>grey</textcolor>
+      <label>$INFO[Addon.Info(pyjamatube.status)]</label>
+    </control>
+    <control type="label">
+      <left>80</left>
+      <top>480</top>
+      <width>1760</width>
+      <height>50</height>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>grey</textcolor>
+      <label>Search for a channel, open it and press Follow. Its newest videos will show here.</label>
+      <visible>String.IsEmpty(Addon.Info(pyjamatube.any)) + String.IsEmpty(Addon.Info(pyjamatube.status))</visible>
+    </control>
+
+    <!-- Three across: 592 x 333 with 24 between. Each card starts 48 in, which leaves room for the glow. -->
+    <control type="panel" id="41">
+      <left>0</left>
+      <top>156</top>
+      <width>1920</width>
+      <height>924</height>
+      <content>Addon(pyjamatube.latest)</content>
+      <itemgap>0</itemgap>
+      <padding start="0" end="60"/>
+      <scrolltime>250</scrolltime>
+      <visible>!String.IsEmpty(Addon.Info(pyjamatube.any))</visible>
+      <onup>SetFocus(911)</onup>
+      <ondown>noop</ondown>
+      <onback>SetFocus(911)</onback>
+      <onleft>noop</onleft>
+      <onright>noop</onright>
+      <itemlayout width="616" height="430">
+        <include content="HomeCard">
+          <param name="width" value="592"/>
+          <param name="height" value="333"/>
+          <param name="x" value="48"/>
+          <param name="y" value="48"/>
+          <param name="art" value="$INFO[ListItem.Art(thumb)]"/>
+          <!-- The sharper picture goes on top. Not every video has one. -->
+          <control type="image">
+            <width>592</width>
+            <height>333</height>
+            <radius>10</radius>
+            <texture>$INFO[ListItem.Art(fanart)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+          <!-- Length, and a tick once it's watched. -->
+          <control type="grouplist">
+            <right>12</right>
+            <top>12</top>
+            <width>auto</width>
+            <height>34</height>
+            <radius>17</radius>
+            <color>pill</color>
+            <orientation>horizontal</orientation>
+            <padding start="12" end="12"/>
+            <visible>!String.IsEmpty(ListItem.Meta)</visible>
+            <control type="label">
+              <width>auto</width>
+              <height>34</height>
+              <aligny>center</aligny>
+              <font>small</font>
+              <textcolor>text</textcolor>
+              <label>$INFO[ListItem.Meta]</label>
+            </control>
+          </control>
+          <control type="group">
+            <left>12</left>
+            <top>12</top>
+            <width>34</width>
+            <height>34</height>
+            <visible>String.IsEqual(ListItem.Badge,watched)</visible>
+            <control type="image">
+              <width>34</width>
+              <height>34</height>
+              <radius>17</radius>
+              <color>text</color>
+            </control>
+            <control type="icon">
+              <left>8</left>
+              <top>8</top>
+              <width>18</width>
+              <height>18</height>
+              <icon size="18">check</icon>
+              <color>onfocus</color>
+            </control>
+          </control>
+          <control type="progress">
+            <left>20</left>
+            <right>20</right>
+            <top>321</top>
+            <height>4</height>
+            <radius>2</radius>
+            <color>bar</color>
+            <trackcolor>track</trackcolor>
+            <visible>ListItem.IsResumable</visible>
+          </control>
+        </include>
+        <control type="label">
+          <left>52</left>
+          <top>391</top>
+          <width>584</width>
+          <height>32</height>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>grey</textcolor>
+          <focusedcolor>text</focusedcolor>
+          <label>$INFO[ListItem.Label2]</label>
+          <outline>true</outline>
+          <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        </control>
+        <control type="label">
+          <left>52</left>
+          <top>391</top>
+          <width>584</width>
+          <height>32</height>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>grey</textcolor>
+          <focusedcolor>text</focusedcolor>
+          <label>$INFO[ListItem.Label2]</label>
+          <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        </control>
+      </itemlayout>
+    </control>
+
+    <!-- The same glass bar as Home: search, channels, settings. Each one runs the add-on's own script. -->
+    <control type="group">
+      <left>840</left>
+      <top>42</top>
+      <width>240</width>
+      <height>78</height>
+      <control type="glass">
+        <width>240</width>
+        <height>78</height>
+        <radius>24</radius>
+        <color>navglass</color>
+      </control>
+      <control type="image">
+        <width>240</width>
+        <height>78</height>
+        <radius>24</radius>
+        <border size="1.5">navedge</border>
+      </control>
+      <control type="grouplist" id="910">
+        <left>6</left>
+        <top>6</top>
+        <width>228</width>
+        <height>66</height>
+        <orientation>horizontal</orientation>
+        <align>center</align>
+        <itemgap>6</itemgap>
+        <onup>noop</onup>
+        <ondown condition="!String.IsEmpty(Addon.Info(pyjamatube.any))">SetFocus(41)</ondown>
+        <ondown condition="String.IsEmpty(Addon.Info(pyjamatube.any))">noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <control type="button" id="911">
+          <width>72</width>
+          <height>66</height>
+          <radius>18</radius>
+          <icon size="32">search</icon>
+          <color>none</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <onclick>RunScript(pyjamatube.search)</onclick>
+        </control>
+        <control type="button" id="912">
+          <width>72</width>
+          <height>66</height>
+          <radius>18</radius>
+          <icon size="32">user</icon>
+          <color>none</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <visible>!String.IsEmpty(Addon.Info(pyjamatube.hasfollowed))</visible>
+          <onclick>RunScript(pyjamatube.channels)</onclick>
+        </control>
+        <control type="button" id="913">
+          <width>72</width>
+          <height>66</height>
+          <radius>18</radius>
+          <icon size="32">settings</icon>
+          <color>none</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <onclick>RunScript(pyjamatube.settings)</onclick>
+        </control>
+      </control>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,112 @@
+<includes>
+  <constant name="Edge">48</constant>
+
+  <default type="label">
+    <font>body</font>
+    <textcolor>text</textcolor>
+  </default>
+  <default type="textbox">
+    <font>body</font>
+    <textcolor>grey</textcolor>
+    <linespacing>6</linespacing>
+  </default>
+
+  <variable name="CardLine">
+    <value condition="!String.IsEmpty(ListItem.Subtitle)">$INFO[ListItem.Subtitle]</value>
+    <value>$INFO[ListItem.Meta(1)]</value>
+  </variable>
+
+  <include name="SoftBackdrop">
+    <param name="art"/>
+    <param name="blur" default="60"/>
+    <definition>
+      <control type="image">
+        <texture>$PARAM[art]</texture>
+        <aspectratio>scale</aspectratio>
+        <blur>$PARAM[blur]</blur>
+        <colordiffuse>softart</colordiffuse>
+        <fadetime wait="250">600</fadetime>
+        <nested/>
+      </control>
+    </definition>
+  </include>
+
+  <include name="RoundButton">
+    <param name="id"/>
+    <param name="icon"/>
+    <param name="label"/>
+    <param name="fill" default="fill"/>
+    <param name="shown" default="true"/>
+    <definition>
+      <control type="group">
+        <visible>$PARAM[shown]</visible>
+        <width>72</width>
+        <height>120</height>
+        <control type="button" id="$PARAM[id]">
+          <width>72</width>
+          <height>72</height>
+          <radius>36</radius>
+          <icon size="32">$PARAM[icon]</icon>
+          <color>$PARAM[fill]</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <animation type="Focus" effect="zoom" start="100" end="110" time="200" tween="cubic" easing="out"/>
+          <nested/>
+        </control>
+        <control type="label">
+          <left>-124</left>
+          <top>90</top>
+          <width>320</width>
+          <align>center</align>
+          <font>small</font>
+          <label>$PARAM[label]</label>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <include name="FocusTitle">
+    <param name="top"/>
+    <param name="width"/>
+    <definition>
+      <control type="label">
+        <top>$PARAM[top]</top>
+        <width>$PARAM[width]</width>
+        <align>center</align>
+        <font>card</font>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Title]</label>
+        <visible>ListItem.HasFocus + !ListItem.IsSeeAll</visible>
+        <animation type="Focus" effect="fade" start="0" end="100" time="240"/>
+      </control>
+    </definition>
+  </include>
+
+  <!-- Artwork behind Home and Details fades to black by the time it reaches the cards (they start at 629),
+       so the glow stands out. It sits under the cards, never on them. -->
+  <include name="FadeToBlack">
+    <definition>
+      <control type="gradient">
+        <top>340</top>
+        <height>200</height>
+        <direction>down</direction>
+        <from>none</from>
+        <to>blackhalf</to>
+      </control>
+      <control type="gradient">
+        <top>540</top>
+        <height>110</height>
+        <direction>down</direction>
+        <from>blackhalf</from>
+        <to>black</to>
+      </control>
+      <control type="image">
+        <top>650</top>
+        <height>430</height>
+        <color>black</color>
+      </control>
+    </definition>
+  </include>
+</includes>

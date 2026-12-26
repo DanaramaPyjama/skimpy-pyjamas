@@ -1,0 +1,460 @@
+<window name="details">
+  <defaultcontrol>301</defaultcontrol>
+  <trailers>yes</trailers>
+  <onload>RunScript(mdblist.seen,$INFO[Page.Id])</onload>
+
+  <background>
+    <control type="image"><color>background</color></control>
+    <control type="group">
+      <visible>!ControlGroup(530).HasFocus</visible>
+      <animation type="Hidden" effect="fade" start="100" end="100" time="500"/>
+      <control type="image">
+        <texture>$INFO[Page.Art(fanart)]</texture>
+        <aspectratio>scale</aspectratio>
+        <fadetime>400</fadetime>
+      </control>
+      <include content="DetailsShade"/>
+    </control>
+    <control type="group">
+      <visible>ControlGroup(530).HasFocus</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="450"/>
+      <animation type="Hidden" effect="fade" start="100" end="0" time="450"/>
+      <control type="image"><color>background</color></control>
+      <include content="SoftBackdrop"><param name="art" value="$INFO[Page.Art(fanart)]"/></include>
+    </control>
+  </background>
+
+  <controls>
+    <control type="group">
+      <visible>Page.IsTrailerPlaying + !ControlGroup(530).HasFocus</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="300"/>
+      <include content="DetailsShade"/>
+    </control>
+    <control type="image">
+      <color>shade</color>
+      <visible>Page.IsTrailerPlaying + ControlGroup(530).HasFocus</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="300"/>
+    </control>
+
+    <control type="grouplist" id="310">
+      <width>1920</width>
+      <height>1080</height>
+      <orientation>vertical</orientation>
+      <focusposition>558</focusposition>
+      <padding start="0" end="40"/>
+      <scrolltime>500</scrolltime>
+      <onup>noop</onup>
+      <ondown>noop</ondown>
+
+      <control type="group">
+        <height>558</height>
+        <!-- Top left: logo, then the summary straight under it, then the details line.
+             The logo sits at the bottom of its box, so the summary always touches it whatever its shape. -->
+        <control type="grouplist">
+          <left>Edge</left>
+          <top>42</top>
+          <width>860</width>
+          <height>430</height>
+          <orientation>vertical</orientation>
+          <itemgap>12</itemgap>
+          <control type="image">
+            <width>520</width>
+            <height>170</height>
+            <texture>$INFO[Page.Art(clearlogo)]</texture>
+            <aspectratio>keep</aspectratio>
+            <align>left</align>
+            <aligny>bottom</aligny>
+            <fadetime wait="100">250</fadetime>
+            <visible>!String.IsEmpty(Page.Art(clearlogo))</visible>
+          </control>
+          <control type="textbox">
+            <width>640</width>
+            <height>170</height>
+            <aligny>bottom</aligny>
+            <maxlines>2</maxlines>
+            <font>title</font>
+            <linespacing>0</linespacing>
+            <textcolor>text</textcolor>
+            <outline>true</outline>
+            <label>$INFO[Page.Title]</label>
+            <visible>[String.IsEmpty(Page.Art(clearlogo))] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          </control>
+          <control type="textbox">
+            <width>640</width>
+            <height>170</height>
+            <aligny>bottom</aligny>
+            <maxlines>2</maxlines>
+            <font>title</font>
+            <linespacing>0</linespacing>
+            <textcolor>text</textcolor>
+            <label>$INFO[Page.Title]</label>
+            <visible>[String.IsEmpty(Page.Art(clearlogo))] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          </control>
+          <control type="textbox">
+            <maxlines>5</maxlines>
+            <textcolor>text</textcolor>
+            <outline>true</outline>
+            <label>$INFO[Page.Plot]</label>
+            <visible>[!String.IsEmpty(Page.Plot)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          </control>
+          <control type="textbox">
+            <maxlines>5</maxlines>
+            <textcolor>text</textcolor>
+            <label>$INFO[Page.Plot]</label>
+            <visible>[!String.IsEmpty(Page.Plot)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          </control>
+          <control type="label">
+            <font>smallbold</font>
+            <textcolor>grey</textcolor>
+            <outline>true</outline>
+            <label>$INFO[Page.Meta(•)]$INFO[Addon.Info(mdblist.seen), • ]</label>
+            <visible>[!String.IsEmpty(Page.Meta)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          </control>
+          <control type="label">
+            <font>smallbold</font>
+            <textcolor>grey</textcolor>
+            <label>$INFO[Page.Meta(•)]$INFO[Addon.Info(mdblist.seen), • ]</label>
+            <visible>[!String.IsEmpty(Page.Meta)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+          </control>
+        </control>
+        <control type="grouplist" id="300">
+          <left>Edge</left>
+          <top>480</top>
+          <width>1700</width>
+          <height>64</height>
+          <orientation>horizontal</orientation>
+          <itemgap>16</itemgap>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <ondown condition="Integer.IsGreater(Container(501).NumItems,0)">SetFocus(501)</ondown>
+          <control type="button" id="301">
+            <width>auto</width>
+            <height>64</height>
+            <radius>32</radius>
+            <textoffsetx>36</textoffsetx>
+            <font>bodybold</font>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>$INFO[Page.PlayLabel]</label>
+            <onfocus>RunScript(mdblist.seen,$INFO[Page.Id])</onfocus>
+            <onclick>Play</onclick>
+          </control>
+          <control type="button" id="303">
+            <width>64</width>
+            <height>64</height>
+            <radius>32</radius>
+            <icon size="28">film</icon>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <visible>Page.HasTrailer</visible>
+            <onfocus>RunScript(mdblist.seen,$INFO[Page.Id])</onfocus>
+            <onclick>Trailer</onclick>
+          </control>
+          <control type="button" id="308">
+            <width>64</width>
+            <height>64</height>
+            <radius>32</radius>
+            <icon size="28">info</icon>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <visible>Page.IsLoaded</visible>
+            <onfocus>RunScript(mdblist.seen,$INFO[Page.Id])</onfocus>
+            <onclick>About</onclick>
+          </control>
+          <control type="button" id="309">
+            <width>64</width>
+            <height>64</height>
+            <radius>32</radius>
+            <icon size="28">subtitles</icon>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <visible>Page.IsLoaded + !String.IsEmpty(Addon.Info(mdblist.ready))</visible>
+            <onfocus>RunScript(mdblist.seen,$INFO[Page.Id])</onfocus>
+            <onclick>RunScript(mdblist.title,$INFO[Page.Id])</onclick>
+          </control>
+        </control>
+      </control>
+
+      <control type="group" id="510">
+        <height>520</height>
+        <visible>Page.IsSeries + [Integer.IsGreater(Container(501).NumItems,0) | Integer.IsGreater(Container(500).NumItems,1)]</visible>
+        <onback>SetFocus(301)</onback>
+        <control type="label">
+          <left>Edge</left>
+          <width>1200</width>
+          <height>48</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <outline>true</outline>
+          <label>$INFO[Page.Season]</label>
+          <visible>[!Integer.IsGreater(Container(500).NumItems,1)] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        </control>
+        <control type="label">
+          <left>Edge</left>
+          <width>1200</width>
+          <height>48</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <label>$INFO[Page.Season]</label>
+          <visible>[!Integer.IsGreater(Container(500).NumItems,1)] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        </control>
+        <control type="list" id="500">
+          <height>48</height>
+          <content>details.seasons</content>
+          <itemgap>12</itemgap>
+          <padding start="48" end="48"/>
+          <scrolltime>250</scrolltime>
+          <visible>Integer.IsGreater(Container(500).NumItems,1)</visible>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <ondown>SetFocus(501)</ondown>
+          <onclick>SetFocus(501)</onclick>
+          <itemlayout width="220" height="48">
+            <control type="image">
+              <radius>24</radius>
+              <color>fill</color>
+              <visible>ListItem.IsSelected + !ListItem.HasFocus</visible>
+            </control>
+            <control type="image">
+              <radius>24</radius>
+              <color>focus</color>
+              <visible>ListItem.HasFocus</visible>
+            </control>
+            <control type="label">
+              <left>20</left>
+              <right>20</right>
+              <height>48</height>
+              <align>center</align>
+              <aligny>center</aligny>
+              <font>bodybold</font>
+              <outline>true</outline>
+              <label>$INFO[ListItem.Label]</label>
+              <visible>[!ListItem.HasFocus] + String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+            </control>
+            <control type="label">
+              <left>20</left>
+              <right>20</right>
+              <height>48</height>
+              <align>center</align>
+              <aligny>center</aligny>
+              <font>bodybold</font>
+              <label>$INFO[ListItem.Label]</label>
+              <visible>[!ListItem.HasFocus] + !String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+            </control>
+            <control type="label">
+              <left>20</left>
+              <right>20</right>
+              <height>48</height>
+              <align>center</align>
+              <aligny>center</aligny>
+              <font>bodybold</font>
+              <focusedcolor>onfocus</focusedcolor>
+              <label>$INFO[ListItem.Label]</label>
+              <visible>ListItem.HasFocus</visible>
+            </control>
+          </itemlayout>
+        </control>
+        <control type="list" id="501">
+          <left>24</left>
+          <top>31</top>
+          <width>1872</width>
+          <height>480</height>
+          <content>details.episodes</content>
+          <itemgap>24</itemgap>
+          <padding start="24" end="24"/>
+          <scrolltime>400</scrolltime>
+          <onup condition="Integer.IsGreater(Container(500).NumItems,1)">SetFocus(500)</onup>
+          <onup condition="!Integer.IsGreater(Container(500).NumItems,1)">SetFocus(300)</onup>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="592" height="480">
+            <include content="HomeCard">
+              <param name="width" value="592"/>
+              <param name="height" value="333"/>
+              <param name="art" value="$VAR[RowArt]"/>
+              <control type="group">
+                <left>542</left>
+                <top>16</top>
+                <width>34</width>
+                <height>34</height>
+                <visible>ListItem.IsWatched</visible>
+                <control type="image">
+                  <radius>17</radius>
+                  <color>focus</color>
+                </control>
+                <control type="icon">
+                  <left>8</left>
+                  <top>8</top>
+                  <width>18</width>
+                  <height>18</height>
+                  <icon size="18">check</icon>
+                  <color>onfocus</color>
+                </control>
+              </control>
+              <control type="progress">
+                <left>20</left>
+                <right>20</right>
+                <top>311</top>
+                <height>6</height>
+                <radius>3</radius>
+                <color>bar</color>
+                <trackcolor>track</trackcolor>
+              </control>
+            </include>
+              <control type="label">
+                <left>0</left>
+                <top>389</top>
+                <width>592</width>
+                <height>34</height>
+                <aligny>center</aligny>
+                <font>card</font>
+                <scroll>true</scroll>
+                <outline>true</outline>
+                <label>$INFO[ListItem.Title]</label>
+                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>389</top>
+                <width>592</width>
+                <height>34</height>
+                <aligny>center</aligny>
+                <font>card</font>
+                <scroll>true</scroll>
+                <label>$INFO[ListItem.Title]</label>
+                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>423</top>
+                <width>592</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>grey</textcolor>
+                <outline>true</outline>
+                <label>$INFO[ListItem.Subtitle]</label>
+                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>423</top>
+                <width>592</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[ListItem.Subtitle]</label>
+                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+          </itemlayout>
+        </control>
+      </control>
+
+      <control type="group" id="530">
+        <height>340</height>
+        <visible>Integer.IsGreater(Container(502).NumItems,0)</visible>
+        <onback>SetFocus(301)</onback>
+        <control type="label">
+          <left>Edge</left>
+          <width>1200</width>
+          <height>42</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <outline>true</outline>
+          <label>$LOCALIZE[Cast &amp; Crew]</label>
+          <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        </control>
+        <control type="label">
+          <left>Edge</left>
+          <width>1200</width>
+          <height>42</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <label>$LOCALIZE[Cast &amp; Crew]</label>
+          <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+        </control>
+        <control type="list" id="502">
+          <left>0</left>
+          <top>18</top>
+          <width>1920</width>
+          <height>300</height>
+          <content>details.cast</content>
+          <itemgap>10</itemgap>
+          <padding start="3" end="3"/>
+          <scrolltime>400</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout width="250" height="300">
+            <include content="HomeCard">
+              <param name="width" value="160"/>
+              <param name="height" value="160"/>
+              <param name="art" value="$VAR[RowArt]"/>
+              <param name="radius" value="80"/>
+              <param name="glow" value="glow"/>
+              <param name="edge" value="glowedge"/>
+              <param name="x" value="45"/>
+            </include>
+              <control type="label">
+                <left>0</left>
+                <top>216</top>
+                <width>250</width>
+                <height>34</height>
+                <aligny>center</aligny>
+                <font>smallbold</font>
+                <align>center</align>
+                <outline>true</outline>
+                <label>$INFO[ListItem.Title]</label>
+                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>216</top>
+                <width>250</width>
+                <height>34</height>
+                <aligny>center</aligny>
+                <font>smallbold</font>
+                <align>center</align>
+                <label>$INFO[ListItem.Title]</label>
+                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>246</top>
+                <width>250</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <align>center</align>
+                <textcolor>grey</textcolor>
+                <outline>true</outline>
+                <label>$INFO[ListItem.Subtitle]</label>
+                <visible>String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+              <control type="label">
+                <left>0</left>
+                <top>246</top>
+                <width>250</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <align>center</align>
+                <textcolor>grey</textcolor>
+                <label>$INFO[ListItem.Subtitle]</label>
+                <visible>!String.IsEmpty(Addon.Info(cast.plaintext))</visible>
+              </control>
+          </itemlayout>
+        </control>
+      </control>
+
+    </control>
+  </controls>
+</window>

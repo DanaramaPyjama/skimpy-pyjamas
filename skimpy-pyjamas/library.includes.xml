@@ -1,0 +1,142 @@
+<includes>
+  <!-- Which hero picture sits behind a collection, first match wins:
+       the selected sub-collection tile, the sub-collection that was opened, the collection opened
+       from Home, the page's own picture, then the selected title.
+       Pictures are saved on click with Skin.SetString, because SetProperty does not carry over to another
+       screen. Realfin writes a picture as id|Backdrop|tag, so "Backdrop" means a real one was saved. -->
+  <variable name="CollectionHero">
+    <value condition="Control.HasFocus(60) + !String.IsEmpty(Container(60).ListItem.Art(fanart))">$INFO[Container(60).ListItem.Art(fanart)]</value>
+    <value condition="String.Contains(Skin.String(folderhero),Backdrop) + Integer.IsEqual(Container(60).NumItems,0)">$INFO[Skin.String(folderhero)]</value>
+    <value condition="String.Contains(Skin.String(collectionhero),Backdrop)">$INFO[Skin.String(collectionhero)]</value>
+    <value condition="!String.IsEmpty(Page.Art(fanart))">$INFO[Page.Art(fanart)]</value>
+    <value>$INFO[Container(50).ListItem.Art(fanart)]</value>
+  </variable>
+  <!-- Wide picture for a tile. -->
+  <variable name="WideArt">
+    <value condition="Page.IsLandscape + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+    <value condition="Page.IsLandscape + !String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+    <value>$INFO[ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="FolderArt">
+    <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+    <value>$INFO[ListItem.Art(poster)]</value>
+  </variable>
+
+
+
+  <include name="FilterButton">
+    <param name="id"/>
+    <param name="menu"/>
+    <param name="label"/>
+    <definition>
+      <control type="button" id="$PARAM[id]">
+        <width>auto</width>
+        <height>68</height>
+        <radius>34</radius>
+        <textoffsetx>28</textoffsetx>
+        <icon size="20" gap="12">down</icon>
+        <font>body</font>
+        <color>fill</color>
+        <focuscolor>focus</focuscolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <label>$PARAM[label]</label>
+        <onclick>SetProperty(menu,$PARAM[menu])</onclick>
+        <onclick condition="String.IsEqual(Window.Property(menu),genres)">SetFocus(212)</onclick>
+        <onclick condition="String.IsEqual(Window.Property(menu),shows)">SetFocus(213)</onclick>
+        <nested/>
+      </control>
+    </definition>
+  </include>
+
+  <include name="FilterMenu">
+    <param name="id"/>
+    <param name="menu"/>
+    <param name="list"/>
+    <param name="back"/>
+    <definition>
+      <control type="group">
+        <visible>String.IsEqual(Window.Property(menu),$PARAM[menu])</visible>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <animation type="Visible" effect="zoom" start="94" end="100" time="200" tween="cubic" easing="out"/>
+        <animation type="Visible" effect="fade" start="0" end="100" time="150"/>
+        <control type="list" id="$PARAM[id]">
+          <centerleft>50%</centerleft>
+          <centertop>50%</centertop>
+          <width>520</width>
+          <height>auto</height>
+          <maxheight>820</maxheight>
+          <radius>34</radius>
+          <color>panel</color>
+          <border size="1.5">edge</border>
+          <shadow blur="70" y="24">shadow</shadow>
+          <orientation>vertical</orientation>
+          <padding start="16" end="16"/>
+          <itemgap>4</itemgap>
+          <scrolltime>180</scrolltime>
+          <content>$PARAM[list]</content>
+          <onclick>Select</onclick>
+          <onclick>SetFocus($PARAM[back])</onclick>
+          <onclick>ClearProperty(menu)</onclick>
+          <onback>SetFocus($PARAM[back])</onback>
+          <onback>ClearProperty(menu)</onback>
+          <itemlayout height="60">
+            <control type="group">
+              <left>16</left>
+              <width>488</width>
+              <include content="ChoiceRow"><param name="width" value="488"/></include>
+            </control>
+          </itemlayout>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <include name="ChoiceRow">
+    <param name="width"/>
+    <definition>
+      <control type="image">
+        <width>$PARAM[width]</width>
+        <height>60</height>
+        <radius>18</radius>
+        <color>focus</color>
+        <visible>ListItem.HasFocus</visible>
+      </control>
+      <control type="icon">
+        <left>18</left>
+        <top>18</top>
+        <width>24</width>
+        <height>24</height>
+        <icon size="24">check</icon>
+        <color>text</color>
+        <focuscolor>onfocus</focuscolor>
+        <visible>ListItem.IsChecked</visible>
+      </control>
+      <control type="label">
+        <left>58</left>
+        <right>70</right>
+        <height>60</height>
+        <aligny>center</aligny>
+        <focusedcolor>onfocus</focusedcolor>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Label]</label>
+      </control>
+      <control type="label">
+        <right>20</right>
+        <width>60</width>
+        <height>60</height>
+        <align>right</align>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>dim</textcolor>
+        <focusedcolor>ongrey</focusedcolor>
+        <label>$INFO[ListItem.Label2]</label>
+      </control>
+    </definition>
+  </include>
+</includes>

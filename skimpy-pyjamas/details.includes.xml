@@ -1,0 +1,14 @@
+<includes>
+  <include name="DetailsShade">
+    <definition>
+      <control type="gradient">
+        <width>1200</width>
+        <height>1080</height>
+        <direction>right</direction>
+        <from>shadehalf</from>
+        <to>clear</to>
+      </control>
+      <include content="FadeToBlack"/>
+    </definition>
+  </include>
+</includes>

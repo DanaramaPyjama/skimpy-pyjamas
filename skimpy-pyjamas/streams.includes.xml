@@ -1,0 +1,938 @@
+<includes>
+  <!-- Badges for the Choose a Version screen. Each one looks for the hidden marker your AIOStreams formatter adds.
+       The picture comes from the "badges" add-on. Without it, a plain drawn badge is used. -->
+  <include name="Badge">
+    <param name="picture"/>
+    <param name="info"/>
+    <param name="width"/>
+    <param name="text"/>
+    <param name="when"/>
+    <definition>
+      <control type="group">
+        <width>$PARAM[width]</width>
+        <height>36</height>
+        <visible>[$PARAM[when]] + !String.IsEmpty($PARAM[info])</visible>
+        <control type="image">
+          <left>9</left>
+          <right>9</right>
+          <top>5</top>
+          <height>26</height>
+          <texture>$PARAM[picture]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <!-- The outline is not part of the picture, so it is drawn here. -->
+        <control type="image">
+          <width>$PARAM[width]</width>
+          <height>36</height>
+          <radius>8</radius>
+          <border size="2">text</border>
+        </control>
+      </control>
+      <control type="grouplist">
+        <width>auto</width>
+        <height>36</height>
+        <radius>8</radius>
+        <border size="2">text</border>
+        <orientation>horizontal</orientation>
+        <itemgap>6</itemgap>
+        <padding start="11" end="11"/>
+        <visible>[$PARAM[when]] + String.IsEmpty($PARAM[info])</visible>
+        <nested/>
+        <control type="label">
+          <width>auto</width>
+          <height>36</height>
+          <aligny>center</aligny>
+          <font>smallbold</font>
+          <label>$PARAM[text]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <include name="StreamBadges">
+    <definition>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.seadex)]"/>
+        <param name="info" value="Addon.Info(badges.seadex)"/>
+        <param name="width" value="117"/>
+        <param name="text" value="SeaDex"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.r2160)]"/>
+        <param name="info" value="Addon.Info(badges.r2160)"/>
+        <param name="width" value="49"/>
+        <param name="text" value="4K"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label,2160p) | String.Contains(ListItem.Plot,2160p)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.r1440)]"/>
+        <param name="info" value="Addon.Info(badges.r1440)"/>
+        <param name="width" value="49"/>
+        <param name="text" value="2K"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label,1440p) | String.Contains(ListItem.Plot,1440p)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.r1080)]"/>
+        <param name="info" value="Addon.Info(badges.r1080)"/>
+        <param name="width" value="64"/>
+        <param name="text" value="FHD"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label,1080p) | String.Contains(ListItem.Plot,1080p)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.r720)]"/>
+        <param name="info" value="Addon.Info(badges.r720)"/>
+        <param name="width" value="51"/>
+        <param name="text" value="HD"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label,720p) | String.Contains(ListItem.Plot,720p)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.r576)]"/>
+        <param name="info" value="Addon.Info(badges.r576)"/>
+        <param name="width" value="72"/>
+        <param name="text" value="576p"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200C;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.r480)]"/>
+        <param name="info" value="Addon.Info(badges.r480)"/>
+        <param name="width" value="73"/>
+        <param name="text" value="480p"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label,480p) | String.Contains(ListItem.Plot,480p)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.r360)]"/>
+        <param name="info" value="Addon.Info(badges.r360)"/>
+        <param name="width" value="71"/>
+        <param name="text" value="360p"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x200D;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.r240)]"/>
+        <param name="info" value="Addon.Info(badges.r240)"/>
+        <param name="width" value="72"/>
+        <param name="text" value="240p"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.r144)]"/>
+        <param name="info" value="Addon.Info(badges.r144)"/>
+        <param name="width" value="69"/>
+        <param name="text" value="144p"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qremux)]"/>
+        <param name="info" value="Addon.Info(badges.qremux)"/>
+        <param name="width" value="116"/>
+        <param name="text" value="Remux"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qbluray)]"/>
+        <param name="info" value="Addon.Info(badges.qbluray)"/>
+        <param name="width" value="115"/>
+        <param name="text" value="BluRay"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qwebdl)]"/>
+        <param name="info" value="Addon.Info(badges.qwebdl)"/>
+        <param name="width" value="118"/>
+        <param name="text" value="WEB-DL"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qwebrip)]"/>
+        <param name="info" value="Addon.Info(badges.qwebrip)"/>
+        <param name="width" value="129"/>
+        <param name="text" value="WEBRip"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qhdrip)]"/>
+        <param name="info" value="Addon.Info(badges.qhdrip)"/>
+        <param name="width" value="102"/>
+        <param name="text" value="HDRip"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qhchdrip)]"/>
+        <param name="info" value="Addon.Info(badges.qhchdrip)"/>
+        <param name="width" value="130"/>
+        <param name="text" value="HC HDRip"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qdvdrip)]"/>
+        <param name="info" value="Addon.Info(badges.qdvdrip)"/>
+        <param name="width" value="122"/>
+        <param name="text" value="DVDRip"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qhdtv)]"/>
+        <param name="info" value="Addon.Info(badges.qhdtv)"/>
+        <param name="width" value="107"/>
+        <param name="text" value="HDTV"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qscr)]"/>
+        <param name="info" value="Addon.Info(badges.qscr)"/>
+        <param name="width" value="90"/>
+        <param name="text" value="SCR"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qcam)]"/>
+        <param name="info" value="Addon.Info(badges.qcam)"/>
+        <param name="width" value="98"/>
+        <param name="text" value="CAM"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200C;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qtc)]"/>
+        <param name="info" value="Addon.Info(badges.qtc)"/>
+        <param name="width" value="80"/>
+        <param name="text" value="TC"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.qts)]"/>
+        <param name="info" value="Addon.Info(badges.qts)"/>
+        <param name="width" value="76"/>
+        <param name="text" value="TS"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.vhdr)]"/>
+        <param name="info" value="Addon.Info(badges.vhdr)"/>
+        <param name="width" value="86"/>
+        <param name="text" value="HDR"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.vhlg)]"/>
+        <param name="info" value="Addon.Info(badges.vhlg)"/>
+        <param name="width" value="83"/>
+        <param name="text" value="HLG"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.v10bit)]"/>
+        <param name="info" value="Addon.Info(badges.v10bit)"/>
+        <param name="width" value="95"/>
+        <param name="text" value="10bit"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.vsdr)]"/>
+        <param name="info" value="Addon.Info(badges.vsdr)"/>
+        <param name="width" value="85"/>
+        <param name="text" value="SDR"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.vai)]"/>
+        <param name="info" value="Addon.Info(badges.vai)"/>
+        <param name="width" value="62"/>
+        <param name="text" value="AI"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.aatmos)]"/>
+        <param name="info" value="Addon.Info(badges.aatmos)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="Atmos"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.atruehd)]"/>
+        <param name="info" value="Addon.Info(badges.atruehd)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="TrueHD"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200C;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.addp)]"/>
+        <param name="info" value="Addon.Info(badges.addp)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="DD+"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.add)]"/>
+        <param name="info" value="Addon.Info(badges.add)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="DD"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.aflac)]"/>
+        <param name="info" value="Addon.Info(badges.aflac)"/>
+        <param name="width" value="91"/>
+        <param name="text" value="FLAC"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.aopus)]"/>
+        <param name="info" value="Addon.Info(badges.aopus)"/>
+        <param name="width" value="95"/>
+        <param name="text" value="OPUS"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.aaac)]"/>
+        <param name="info" value="Addon.Info(badges.aaac)"/>
+        <param name="width" value="81"/>
+        <param name="text" value="AAC"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200C;&#x200D;&#x200D;&#x2064;)"/>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.c71)]"/>
+        <param name="info" value="Addon.Info(badges.c71)"/>
+        <param name="width" value="73"/>
+        <param name="text" value="7.1"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200C;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.c61)]"/>
+        <param name="info" value="Addon.Info(badges.c61)"/>
+        <param name="width" value="73"/>
+        <param name="text" value="6.1"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.c51)]"/>
+        <param name="info" value="Addon.Info(badges.c51)"/>
+        <param name="width" value="73"/>
+        <param name="text" value="5.1"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200C;&#x200D;&#x200D;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.c20)]"/>
+        <param name="info" value="Addon.Info(badges.c20)"/>
+        <param name="width" value="74"/>
+        <param name="text" value="2.0"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x200C;&#x200C;&#x200C;&#x200D;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.len)]"/>
+        <param name="info" value="Addon.Info(badges.len)"/>
+        <param name="width" value="72"/>
+        <param name="text" value="EN"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x2060;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x2060;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x2060;&#x200C;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lja)]"/>
+        <param name="info" value="Addon.Info(badges.lja)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="JA"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lko)]"/>
+        <param name="info" value="Addon.Info(badges.lko)"/>
+        <param name="width" value="75"/>
+        <param name="text" value="KO"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lzh)]"/>
+        <param name="info" value="Addon.Info(badges.lzh)"/>
+        <param name="width" value="72"/>
+        <param name="text" value="ZH"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.les)]"/>
+        <param name="info" value="Addon.Info(badges.les)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="ES"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x2060;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x2060;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x2060;&#x2060;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lesmx)]"/>
+        <param name="info" value="Addon.Info(badges.lesmx)"/>
+        <param name="width" value="108"/>
+        <param name="text" value="ES-MX"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lfr)]"/>
+        <param name="info" value="Addon.Info(badges.lfr)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="FR"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lde)]"/>
+        <param name="info" value="Addon.Info(badges.lde)"/>
+        <param name="width" value="71"/>
+        <param name="text" value="DE"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lit)]"/>
+        <param name="info" value="Addon.Info(badges.lit)"/>
+        <param name="width" value="64"/>
+        <param name="text" value="IT"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x2060;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x2060;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x2060;&#x200C;&#x200D;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lpt)]"/>
+        <param name="info" value="Addon.Info(badges.lpt)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="PT"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200D;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200D;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200D;&#x2060;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lptbr)]"/>
+        <param name="info" value="Addon.Info(badges.lptbr)"/>
+        <param name="width" value="105"/>
+        <param name="text" value="PT-BR"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200C;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200C;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200C;&#x200C;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lru)]"/>
+        <param name="info" value="Addon.Info(badges.lru)"/>
+        <param name="width" value="73"/>
+        <param name="text" value="RU"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x2060;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x2060;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x2060;&#x200D;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lhi)]"/>
+        <param name="info" value="Addon.Info(badges.lhi)"/>
+        <param name="width" value="66"/>
+        <param name="text" value="HI"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200D;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200D;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200D;&#x200D;&#x200D;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lar)]"/>
+        <param name="info" value="Addon.Info(badges.lar)"/>
+        <param name="width" value="72"/>
+        <param name="text" value="AR"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200C;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200C;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200C;&#x2060;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lpl)]"/>
+        <param name="info" value="Addon.Info(badges.lpl)"/>
+        <param name="width" value="69"/>
+        <param name="text" value="PL"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200C;&#x2060;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200C;&#x2060;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200C;&#x2060;&#x200C;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lnl)]"/>
+        <param name="info" value="Addon.Info(badges.lnl)"/>
+        <param name="width" value="71"/>
+        <param name="text" value="NL"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200C;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200C;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200C;&#x2060;&#x200D;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.ltr)]"/>
+        <param name="info" value="Addon.Info(badges.ltr)"/>
+        <param name="width" value="71"/>
+        <param name="text" value="TR"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200D;&#x2060;&#x2060;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200D;&#x2060;&#x2060;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200D;&#x2060;&#x2060;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lsv)]"/>
+        <param name="info" value="Addon.Info(badges.lsv)"/>
+        <param name="width" value="71"/>
+        <param name="text" value="SV"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200C;&#x200C;&#x2060;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200C;&#x200C;&#x2060;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200C;&#x200C;&#x2060;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lda)]"/>
+        <param name="info" value="Addon.Info(badges.lda)"/>
+        <param name="width" value="72"/>
+        <param name="text" value="DA"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200D;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200D;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200D;&#x2060;&#x200D;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lno)]"/>
+        <param name="info" value="Addon.Info(badges.lno)"/>
+        <param name="width" value="75"/>
+        <param name="text" value="NO"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x200D;&#x200C;&#x2060;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x200D;&#x200C;&#x2060;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x200D;&#x200C;&#x2060;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.lfi)]"/>
+        <param name="info" value="Addon.Info(badges.lfi)"/>
+        <param name="width" value="63"/>
+        <param name="text" value="FI"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2062;&#x2060;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2062;&#x2060;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2062;&#x2060;&#x2060;&#x200D;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">audio</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sen)]"/>
+        <param name="info" value="Addon.Info(badges.sen)"/>
+        <param name="width" value="72"/>
+        <param name="text" value="EN"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x2060;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x2060;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x2060;&#x200C;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sja)]"/>
+        <param name="info" value="Addon.Info(badges.sja)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="JA"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200C;&#x200D;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sko)]"/>
+        <param name="info" value="Addon.Info(badges.sko)"/>
+        <param name="width" value="75"/>
+        <param name="text" value="KO"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200C;&#x200D;&#x200D;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.szh)]"/>
+        <param name="info" value="Addon.Info(badges.szh)"/>
+        <param name="width" value="72"/>
+        <param name="text" value="ZH"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200D;&#x200D;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.ses)]"/>
+        <param name="info" value="Addon.Info(badges.ses)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="ES"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x2060;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x2060;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x2060;&#x2060;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sesmx)]"/>
+        <param name="info" value="Addon.Info(badges.sesmx)"/>
+        <param name="width" value="108"/>
+        <param name="text" value="ES-MX"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200D;&#x200C;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sfr)]"/>
+        <param name="info" value="Addon.Info(badges.sfr)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="FR"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200C;&#x200C;&#x200D;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sde)]"/>
+        <param name="info" value="Addon.Info(badges.sde)"/>
+        <param name="width" value="71"/>
+        <param name="text" value="DE"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200D;&#x200C;&#x200D;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sit)]"/>
+        <param name="info" value="Addon.Info(badges.sit)"/>
+        <param name="width" value="64"/>
+        <param name="text" value="IT"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x2060;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x2060;&#x200C;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x2060;&#x200C;&#x200D;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.spt)]"/>
+        <param name="info" value="Addon.Info(badges.spt)"/>
+        <param name="width" value="70"/>
+        <param name="text" value="PT"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200D;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200D;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200D;&#x2060;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sptbr)]"/>
+        <param name="info" value="Addon.Info(badges.sptbr)"/>
+        <param name="width" value="105"/>
+        <param name="text" value="PT-BR"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200C;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200C;&#x200C;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200C;&#x200C;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sru)]"/>
+        <param name="info" value="Addon.Info(badges.sru)"/>
+        <param name="width" value="73"/>
+        <param name="text" value="RU"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x2060;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x2060;&#x200D;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x2060;&#x200D;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.shi)]"/>
+        <param name="info" value="Addon.Info(badges.shi)"/>
+        <param name="width" value="66"/>
+        <param name="text" value="HI"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200D;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200D;&#x200D;&#x200D;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200D;&#x200D;&#x200D;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sar)]"/>
+        <param name="info" value="Addon.Info(badges.sar)"/>
+        <param name="width" value="72"/>
+        <param name="text" value="AR"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200C;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200C;&#x2060;&#x200C;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200C;&#x2060;&#x200C;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.spl)]"/>
+        <param name="info" value="Addon.Info(badges.spl)"/>
+        <param name="width" value="69"/>
+        <param name="text" value="PL"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200C;&#x2060;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200C;&#x2060;&#x200C;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200C;&#x2060;&#x200C;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.snl)]"/>
+        <param name="info" value="Addon.Info(badges.snl)"/>
+        <param name="width" value="71"/>
+        <param name="text" value="NL"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200C;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200C;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200C;&#x2060;&#x200D;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.str)]"/>
+        <param name="info" value="Addon.Info(badges.str)"/>
+        <param name="width" value="71"/>
+        <param name="text" value="TR"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200D;&#x2060;&#x2060;&#x200C;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200D;&#x2060;&#x2060;&#x200C;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200D;&#x2060;&#x2060;&#x200C;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.ssv)]"/>
+        <param name="info" value="Addon.Info(badges.ssv)"/>
+        <param name="width" value="71"/>
+        <param name="text" value="SV"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200C;&#x200C;&#x2060;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200C;&#x200C;&#x2060;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200C;&#x200C;&#x2060;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sda)]"/>
+        <param name="info" value="Addon.Info(badges.sda)"/>
+        <param name="width" value="72"/>
+        <param name="text" value="DA"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200D;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200D;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200D;&#x2060;&#x200D;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sno)]"/>
+        <param name="info" value="Addon.Info(badges.sno)"/>
+        <param name="width" value="75"/>
+        <param name="text" value="NO"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x200D;&#x200C;&#x2060;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x200D;&#x200C;&#x2060;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x200D;&#x200C;&#x2060;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+      <include content="Badge">
+        <param name="picture" value="$INFO[Addon.Info(badges.sfi)]"/>
+        <param name="info" value="Addon.Info(badges.sfi)"/>
+        <param name="width" value="63"/>
+        <param name="text" value="FI"/>
+        <param name="when" value="String.Contains(ListItem.Label,&#x2063;&#x2061;&#x2060;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Label2,&#x2063;&#x2061;&#x2060;&#x2060;&#x200D;&#x200D;&#x2064;) | String.Contains(ListItem.Plot,&#x2063;&#x2061;&#x2060;&#x2060;&#x200D;&#x200D;&#x2064;)"/>
+        <control type="icon">
+          <top>9</top>
+          <width>18</width>
+          <height>18</height>
+          <icon size="18">subtitles</icon>
+          <color>text</color>
+        </control>
+      </include>
+    </definition>
+  </include>
+</includes>

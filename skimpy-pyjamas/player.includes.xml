@@ -1,0 +1,140 @@
+<includes>
+  <variable name="CastNote">
+    <value condition="!String.IsEmpty(Addon.Info(cast.status))">$INFO[Addon.Info(cast.status)]</value>
+    <value>Turn on Skimpy Pyjamas Extras in Settings, Add-ons.</value>
+  </variable>
+
+  <include name="PlayerIcon">
+    <param name="id"/>
+    <param name="icon"/>
+    <definition>
+      <control type="button" id="$PARAM[id]">
+        <width>56</width>
+        <height>56</height>
+        <radius>28</radius>
+        <icon size="30">$PARAM[icon]</icon>
+        <color>none</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>text</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <nested/>
+      </control>
+    </definition>
+  </include>
+
+  <!-- An icon from the skin's own pictures: white, or black on the selected circle.
+       Each is asked for twice, by name and by full address, because the guide doesn't say which Realfin wants. -->
+  <include name="PlayerPicture">
+    <param name="id"/>
+    <param name="picture"/>
+    <param name="size"/>
+    <param name="inset"/>
+    <definition>
+        <control type="image">
+          <left>$PARAM[inset]</left>
+          <top>$PARAM[inset]</top>
+          <width>$PARAM[size]</width>
+          <height>$PARAM[size]</height>
+          <texture>icon-$PARAM[picture]-white.png</texture>
+          <aspectratio>keep</aspectratio>
+          <visible>!Control.HasFocus($PARAM[id])</visible>
+        </control>
+        <control type="image">
+          <left>$PARAM[inset]</left>
+          <top>$PARAM[inset]</top>
+          <width>$PARAM[size]</width>
+          <height>$PARAM[size]</height>
+          <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/icon-$PARAM[picture]-white.png</texture>
+          <aspectratio>keep</aspectratio>
+          <visible>!Control.HasFocus($PARAM[id])</visible>
+        </control>
+        <control type="image">
+          <left>$PARAM[inset]</left>
+          <top>$PARAM[inset]</top>
+          <width>$PARAM[size]</width>
+          <height>$PARAM[size]</height>
+          <texture>icon-$PARAM[picture]-black.png</texture>
+          <aspectratio>keep</aspectratio>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+        </control>
+        <control type="image">
+          <left>$PARAM[inset]</left>
+          <top>$PARAM[inset]</top>
+          <width>$PARAM[size]</width>
+          <height>$PARAM[size]</height>
+          <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/icon-$PARAM[picture]-black.png</texture>
+          <aspectratio>keep</aspectratio>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+        </control>
+    </definition>
+  </include>
+
+  <include name="PlayerPanel">
+    <param name="name"/>
+    <param name="title"/>
+    <param name="list"/>
+    <param name="id"/>
+    <param name="back"/>
+    <definition>
+      <control type="grouplist">
+        <visible>String.IsEqual(Window.Property(overlay),$PARAM[name])</visible>
+        <right>80</right>
+        <bottom>60</bottom>
+        <width>520</width>
+        <height>auto</height>
+        <maxheight>900</maxheight>
+        <radius>20</radius>
+        <color>panel</color>
+        <border size="1.5">edge</border>
+        <orientation>vertical</orientation>
+        <padding start="26" end="16"/>
+        <itemgap>14</itemgap>
+        <onback>ClearProperty(overlay)</onback>
+        <onback>SetFocus($PARAM[back])</onback>
+        <control type="label">
+          <left>34</left>
+          <width>450</width>
+          <font>bodybold</font>
+          <label>$PARAM[title]</label>
+        </control>
+        <control type="list" id="$PARAM[id]">
+          <left>16</left>
+          <width>488</width>
+          <height>auto</height>
+          <maxheight>780</maxheight>
+          <orientation>vertical</orientation>
+          <content>$PARAM[list]</content>
+          <itemgap>4</itemgap>
+          <scrolltime>180</scrolltime>
+          <onup>noop</onup>
+          <ondown>noop</ondown>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <itemlayout height="60">
+            <include content="ChoiceRow"><param name="width" value="488"/></include>
+          </itemlayout>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- Background for Stats and MDBList: 75% solid with the glass tint and edge; change "popup" in colors.xml. -->
+  <include name="PopupBack">
+    <param name="width"/>
+    <param name="height"/>
+    <definition>
+      <control type="image">
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <radius>20</radius>
+        <color>popup</color>
+      </control>
+      <control type="image">
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <radius>20</radius>
+        <border size="1.5">edge</border>
+      </control>
+    </definition>
+  </include>
+</includes>
