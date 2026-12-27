@@ -1,4 +1,4 @@
-<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="2.2" author="DanaramaPyjama" api="1">
+<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="2.3" author="DanaramaPyjama" api="1">
   <summary>For the Skimpy Pyjamas skin: the cast row in the player, the pulsing glow, a screensaver of artwork from Home, and settings for how the skin looks.</summary>
   <page title="Skimpy Pyjamas Extras">
     <row list="people" title="Cast of what you're watching" style="poster"/>
@@ -9,16 +9,16 @@
     <option value="wall" label="Wall"/>
     <option value="strip" label="Filmstrip"/>
   </setting>
-  <setting id="shape" type="choice" label="Card shape" default="auto">
+  <setting id="shape" type="choice" label="Card shape" description="The YouTube row stays wide whatever you choose." default="auto">
     <option value="auto" label="Each row's own"/>
     <option value="portrait" label="Portrait"/>
     <option value="landscape" label="Landscape"/>
   </setting>
-  <setting id="size" type="choice" label="Card size (flat rows)" default="large">
+  <setting id="size" type="choice" label="Card size (flat rows)" description="Only for Flat rows. The other styles have a size of their own." default="large">
     <option value="large" label="Large"/>
     <option value="small" label="Small"/>
   </setting>
-  <setting id="glow" type="choice" label="Glow colour" default="white">
+  <setting id="glow" type="choice" label="Glow colour" description="From the poster takes its colours from the selected picture." default="white">
     <option value="white" label="White"/>
     <option value="blue" label="Blue"/>
     <option value="purple" label="Purple"/>
@@ -34,9 +34,9 @@
     <option value="fast" label="Fast"/>
     <option value="still" label="Still"/>
   </setting>
-  <setting id="shadows" type="bool" label="Text shadows" default="true"/>
-  <setting id="glide" type="bool" label="Moving background" default="true"/>
-  <setting id="saver" type="choice" label="Screensaver on Home, after no video for" default="off">
+  <setting id="shadows" type="bool" label="Text shadows" description="A dark edge on titles and summaries, so they stand out over artwork." default="true"/>
+  <setting id="glide" type="bool" label="Moving background" description="The picture behind Home and a title's page drifts and zooms slowly." default="true"/>
+  <setting id="saver" type="choice" label="Screensaver on Home, after no video for" description="Shows artwork from your lists. Only on Home, and never while a video is open. Any button closes it." default="off">
     <option value="off" label="Off"/>
     <option value="1" label="1 minute"/>
     <option value="3" label="3 minutes"/>
