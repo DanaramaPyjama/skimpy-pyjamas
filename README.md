@@ -183,6 +183,7 @@ It needs the colours `black`, `none`, `clear`, `shade` and `text`, and the fonts
 | --- | --- | --- |
 | Details: the MDBList button and "You last watched this" | `Details.xml` | `mdblist.title`, `mdblist.seen` |
 | Player: the MDBList button and cast row | `Player.xml` | `mdblist.title`, `mdblist.person`, `skimpyextras.people` |
+| Player: the X-Ray button | `Player.xml` | `xray.ready`, `xray.show` |
 | Home: the PyjamaTube button | `Home.xml` | `pyjamatube.ready` |
 | PyjamaTube's page, redrawn by the skin | `PyjamaTube.xml` | the whole file |
 | Versions: the badges | `streams.includes.xml` | `Badge`, `StreamBadges` |

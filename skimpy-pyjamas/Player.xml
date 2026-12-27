@@ -113,6 +113,14 @@
           <onclick>SetProperty(overlay,stats)</onclick>
           <onclick>SetFocus(680)</onclick>
         </include>
+        <!-- X-Ray: who's on screen. "ready" is empty when the add-on is off. -->
+        <include content="PlayerIcon">
+          <param name="id" value="612"/>
+          <param name="icon" value="user"/>
+          <visible>!String.IsEmpty(Addon.Info(xray.ready))</visible>
+          <onclick>RunScript(xray.show)</onclick>
+          <onclick>Player.Hide</onclick>
+        </include>
         <control type="group">
           <width>56</width>
           <height>56</height>
