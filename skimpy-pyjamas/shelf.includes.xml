@@ -290,8 +290,8 @@
       </control>
       <!-- Selected. The case always sticks out a little, with no animation, so there's one up all the time however fast you go. If you stop, it's pulled
            right out, turns to face you, and the disc and the words follow. All of that starts slowly, so none of it shows when you hold left or right.
-           These use "Visible", not "Focus": a "Focus" animation carries on from where it was when you come back to a case.
-           "Hidden" makes each part go at once. Without it, it jumps to the end and fades from there. -->
+           Only the innermost controls are hidden, never a group with an animated control in it: the first time a hidden group is shown, what's in it
+           is already at the end of its animation. "Hidden" and "Unfocus" put everything back at once, ready for next time. -->
       <control type="group">
         <top>-34</top>
         <width>58</width>
@@ -305,24 +305,21 @@
         <left>-108</left>
         <width>274</width>
         <height>452</height>
-        <visible>ListItem.HasFocus</visible>
-        <animation type="Visible" effect="fade" start="0" end="100" time="500" tween="cubic" easing="in"/>
-        <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+        <animation type="Focus" effect="fade" start="0" end="100" time="500" tween="cubic" easing="in"/>
+        <animation type="Unfocus" effect="fade" start="0" end="0" time="1"/>
         <control type="group">
           <width>274</width>
           <height>452</height>
-          <visible>ListItem.HasFocus</visible>
-          <animation type="Visible" effect="fade" start="0" end="100" time="500" tween="cubic" easing="in"/>
-          <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+          <animation type="Focus" effect="fade" start="0" end="100" time="500" tween="cubic" easing="in"/>
+          <animation type="Unfocus" effect="fade" start="0" end="0" time="1"/>
           <!-- The disc, which slides half out from behind the case, turning, as the case comes to rest. -->
           <control type="group">
             <left>19</left>
             <top>-304</top>
             <width>236</width>
             <height>236</height>
-            <visible>ListItem.HasFocus</visible>
-            <animation type="Visible" effect="slide" start="0,0" end="122,10" time="1300" tween="cubic" easing="inout"/>
-            <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+            <animation type="Focus" effect="slide" start="0,0" end="122,10" time="1300" tween="cubic" easing="inout"/>
+            <animation type="Unfocus" effect="slide" start="0,0" end="0,0" time="1"/>
             <control type="image">
               <width>236</width>
               <height>236</height>
@@ -369,16 +366,15 @@
         <top>-546</top>
         <width>860</width>
         <height>513</height>
-        <visible>ListItem.HasFocus</visible>
-        <animation type="Visible" effect="fade" start="0" end="100" time="520" tween="cubic" easing="in"/>
-        <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+        <animation type="Focus" effect="fade" start="0" end="100" time="520" tween="cubic" easing="in"/>
+        <animation type="Unfocus" effect="fade" start="0" end="0" time="1"/>
         <control type="group">
           <width>860</width>
           <height>513</height>
-          <visible>ListItem.HasFocus</visible>
-          <animation type="Visible" effect="fade" start="0" end="100" time="520" tween="cubic" easing="in"/>
-          <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+          <animation type="Focus" effect="fade" start="0" end="100" time="520" tween="cubic" easing="in"/>
+          <animation type="Unfocus" effect="fade" start="0" end="0" time="1"/>
           <control type="grouplist">
+            <visible>ListItem.HasFocus</visible>
             <left>0</left>
             <top>0</top>
             <width>860</width>
@@ -500,23 +496,28 @@
           <animation type="Visible" effect="rotate" start="0" end="5" time="640" tween="cubic" easing="inout"/>
           <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
         </control>
-        <control type="textbox">
-          <left>20</left>
-          <right>20</right>
+        <control type="group">
+          <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
-          <align>center</align>
-          <aligny>center</aligny>
-          <font>card</font>
-          <textcolor>text</textcolor>
-          <maxlines>4</maxlines>
-          <label>$INFO[ListItem.Title]</label>
-          <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + !ListItem.IsSeeAll</visible>
+          <visible>ListItem.HasFocus</visible>
+          <control type="textbox">
+            <left>20</left>
+            <right>20</right>
+            <height>$PARAM[height]</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>card</font>
+            <textcolor>text</textcolor>
+            <maxlines>4</maxlines>
+            <label>$INFO[ListItem.Title]</label>
+            <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + !ListItem.IsSeeAll</visible>
+          </control>
+          <include content="SeeAll">
+            <param name="width" value="$PARAM[width]"/>
+            <param name="height" value="$PARAM[height]"/>
+            <param name="radius" value="$PARAM[radius]"/>
+          </include>
         </control>
-        <include content="SeeAll">
-          <param name="width" value="$PARAM[width]"/>
-          <param name="height" value="$PARAM[height]"/>
-          <param name="radius" value="$PARAM[radius]"/>
-        </include>
         <nested/>
       </control>
     </definition>
