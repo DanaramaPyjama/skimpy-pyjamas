@@ -1,4 +1,4 @@
-// Skimpy Pyjamas Extras 2.1
+// Skimpy Pyjamas Extras 2.2
 // 1. The cast in the player: who's in what's playing. Loaded once for each title.
 let now = null, people = [];
 
@@ -147,7 +147,7 @@ function turnPage() {
 function repeat(f, first, wait) { const slot = moving.length; const go = () => { f(); moving[slot] = setTimeout(go, wait); }; moving.push(setTimeout(go, first)); }
 const later = (f, ms) => moving.push(setTimeout(f, ms));
 // The skin moves pictures in a slow circle, closer and away: each of these goes back and forth, at different times.
-// Home's background takes twice as long as the screensaver, where moving also helps against burn-in. The skin has the same times.
+// The background on Home and Details takes twice as long as the screensaver, where moving also helps against burn-in. The skin has the same times.
 const DRIFTS = {
   home: [["homeacross", 0, 32000], ["homedown", 16000, 32000], ["homenear", 0, 48000]],
   saver: [["across", 0, 16000], ["down", 8000, 16000], ["near", 0, 24000]],

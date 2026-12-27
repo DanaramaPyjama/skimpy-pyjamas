@@ -8,11 +8,7 @@
     <control type="group">
       <visible>!ControlGroup(530).HasFocus</visible>
       <animation type="Hidden" effect="fade" start="100" end="100" time="500"/>
-      <control type="image">
-        <texture>$INFO[Page.Art(fanart)]</texture>
-        <aspectratio>scale</aspectratio>
-        <fadetime>400</fadetime>
-      </control>
+      <include content="DetailsBackground"/>
       <include content="DetailsShade"/>
     </control>
     <control type="group">
