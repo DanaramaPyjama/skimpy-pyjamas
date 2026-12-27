@@ -1,10 +1,12 @@
 <includes>
   <!-- Which hero picture sits behind a collection, first match wins:
+       the title selected on the Blu-ray shelf,
        the selected sub-collection tile, the sub-collection that was opened, the collection opened
        from Home, the page's own picture, then the selected title.
        Pictures are saved on click with Skin.SetString, because SetProperty does not carry over to another
        screen. Realfin writes a picture as id|Backdrop|tag, so "Backdrop" means a real one was saved. -->
   <variable name="CollectionHero">
+    <value condition="Control.HasFocus(51) + !String.IsEmpty(Container.ListItem.Art(fanart))">$INFO[Container.ListItem.Art(fanart)]</value>
     <value condition="Control.HasFocus(60) + !String.IsEmpty(Container(60).ListItem.Art(fanart))">$INFO[Container(60).ListItem.Art(fanart)]</value>
     <value condition="String.Contains(Skin.String(folderhero),Backdrop) + Integer.IsEqual(Container(60).NumItems,0)">$INFO[Skin.String(folderhero)]</value>
     <value condition="String.Contains(Skin.String(collectionhero),Backdrop)">$INFO[Skin.String(collectionhero)]</value>

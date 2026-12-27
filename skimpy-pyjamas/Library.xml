@@ -1,6 +1,7 @@
 <window name="library">
   <defaultcontrol>206</defaultcontrol>
   <onload>ClearProperty(menu)</onload>
+  <onload condition="String.IsEqual(Addon.Info(skimpyextras.library),shelf)">RunScript(skimpyextras.shelf,$INFO[Page.Title])</onload>
 
   <background>
     <control type="image"><color>background</color></control>
@@ -39,108 +40,114 @@
   </background>
 
   <controls>
-    <!-- Name, filters and sub-collections. Slides away when you move down into the grid. -->
+    <!-- With the Blu-ray shelf, this sits higher, to clear it. -->
     <control type="group">
-      <animation type="Conditional" condition="Control.HasFocus(50)">
-        <effect type="slide" start="0,0" end="0,-300" time="400" tween="cubic" easing="out"/>
-        <effect type="fade" start="100" end="0" time="220"/>
-      </animation>
-      <control type="textbox">
-        <left>Edge</left>
-        <top>409</top>
-        <width>1200</width>
-        <height>150</height>
-        <aligny>bottom</aligny>
-        <maxlines>2</maxlines>
-        <font>title</font>
-        <linespacing>0</linespacing>
-        <textcolor>text</textcolor>
-        <label>$INFO[Page.Title]</label>
-      </control>
-      <control type="grouplist" id="200">
-        <left>Edge</left>
-        <top>585</top>
-        <width>1700</width>
-        <height>68</height>
-        <orientation>horizontal</orientation>
-        <itemgap>24</itemgap>
-        <onup>noop</onup>
-        <ondown condition="Integer.IsGreater(Container(60).NumItems,0)">SetFocus(60)</ondown>
-        <ondown condition="!Integer.IsGreater(Container(60).NumItems,0)">SetFocus(50)</ondown>
-        <onleft>noop</onleft>
-        <onright>noop</onright>
-        <onback>Back</onback>
-        <control type="button" id="206">
-          <width>auto</width>
-          <height>68</height>
-          <radius>34</radius>
-          <textoffsetx>64</textoffsetx>
-          <font>bodybold</font>
-          <color>fill</color>
-          <focuscolor>focus</focuscolor>
-          <focusedcolor>onfocus</focusedcolor>
-          <label>$LOCALIZE[Shuffle]</label>
-          <onclick>Shuffle</onclick>
+      <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.library),shelf) + !String.Contains(Page.Title,ollections) + !Integer.IsGreater(Container(60).NumItems,0)" effect="slide" start="0,0" end="0,-70" time="0"/>
+      <!-- Name, filters and sub-collections. Slides away when you move down into the grid. -->
+      <control type="group">
+        <animation type="Conditional" condition="Control.HasFocus(50) | Control.HasFocus(51)">
+          <effect type="slide" start="0,0" end="0,-300" time="400" tween="cubic" easing="out"/>
+          <effect type="fade" start="100" end="0" time="220"/>
+        </animation>
+        <control type="textbox">
+          <left>Edge</left>
+          <top>409</top>
+          <width>1200</width>
+          <height>150</height>
+          <aligny>bottom</aligny>
+          <maxlines>2</maxlines>
+          <font>title</font>
+          <linespacing>0</linespacing>
+          <textcolor>text</textcolor>
+          <label>$INFO[Page.Title]</label>
         </control>
-        <include content="FilterButton">
-          <param name="id" value="203"/>
-          <param name="menu" value="genres"/>
-          <param name="label" value="$INFO[Page.Genre]"/>
-          <visible>Integer.IsGreater(Container(212).NumItems,1)</visible>
-        </include>
-        <include content="FilterButton">
-          <param name="id" value="204"/>
-          <param name="menu" value="shows"/>
-          <param name="label" value="$INFO[Page.Show]"/>
-        </include>
-      </control>
-        <control type="list" id="60">
-          <left>24</left>
-          <top>667</top>
-          <width>1872</width>
-          <height>413</height>
-          <content>library.folders</content>
+        <control type="grouplist" id="200">
+          <left>Edge</left>
+          <top>585</top>
+          <width>1700</width>
+          <height>68</height>
+          <orientation>horizontal</orientation>
           <itemgap>24</itemgap>
-          <padding start="24" end="24"/>
-          <scrolltime>400</scrolltime>
-          <visible>Integer.IsGreater(Container(60).NumItems,0)</visible>
-          <onup>SetFocus(200)</onup>
-          <ondown>SetFocus(50)</ondown>
-          <onback>SetFocus(200)</onback>
-          <onclick>Skin.SetString(folderhero,$INFO[ListItem.Art(fanart)])</onclick>
-          <onclick>Select</onclick>
+          <onup>noop</onup>
+          <ondown condition="Integer.IsGreater(Container(60).NumItems,0)">SetFocus(60)</ondown>
+          <ondown condition="!Integer.IsGreater(Container(60).NumItems,0) + [!String.IsEqual(Addon.Info(skimpyextras.library),shelf) | String.Contains(Page.Title,ollections)]">SetFocus(50)</ondown>
+          <ondown condition="!Integer.IsGreater(Container(60).NumItems,0) + String.IsEqual(Addon.Info(skimpyextras.library),shelf) + !String.Contains(Page.Title,ollections)">SetFocus(51)</ondown>
           <onleft>noop</onleft>
           <onright>noop</onright>
-          <itemlayout width="592" height="413">
-            <include content="HomeCard">
-              <param name="width" value="592"/>
-              <param name="height" value="333"/>
-              <param name="art" value="$VAR[FolderArt]"/>
-              <control type="label">
-                <left>20</left>
-                <top>285</top>
-                <width>552</width>
-                <height>36</height>
-                <aligny>center</aligny>
-                <font>card</font>
-                <scroll>true</scroll>
-                <outline>true</outline><label>$INFO[ListItem.Title]</label>
-                <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
-              </control>
-              <control type="label">
-                <left>20</left>
-                <top>285</top>
-                <width>552</width>
-                <height>36</height>
-                <aligny>center</aligny>
-                <font>card</font>
-                <scroll>true</scroll>
-                <label>$INFO[ListItem.Title]</label>
-                <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
-              </control>
-            </include>
-          </itemlayout>
+          <onback>Back</onback>
+          <control type="button" id="206">
+            <width>auto</width>
+            <height>68</height>
+            <radius>34</radius>
+            <textoffsetx>64</textoffsetx>
+            <font>bodybold</font>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>$LOCALIZE[Shuffle]</label>
+            <onclick>Shuffle</onclick>
+          </control>
+          <include content="FilterButton">
+            <param name="id" value="203"/>
+            <param name="menu" value="genres"/>
+            <param name="label" value="$INFO[Page.Genre]"/>
+            <visible>Integer.IsGreater(Container(212).NumItems,1)</visible>
+          </include>
+          <include content="FilterButton">
+            <param name="id" value="204"/>
+            <param name="menu" value="shows"/>
+            <param name="label" value="$INFO[Page.Show]"/>
+          </include>
         </control>
+          <control type="list" id="60">
+            <left>24</left>
+            <top>667</top>
+            <width>1872</width>
+            <height>413</height>
+            <content>library.folders</content>
+            <itemgap>24</itemgap>
+            <padding start="24" end="24"/>
+            <scrolltime>400</scrolltime>
+            <visible>Integer.IsGreater(Container(60).NumItems,0)</visible>
+            <onup>SetFocus(200)</onup>
+            <ondown condition="[!String.IsEqual(Addon.Info(skimpyextras.library),shelf) | String.Contains(Page.Title,ollections)]">SetFocus(50)</ondown>
+            <ondown condition="String.IsEqual(Addon.Info(skimpyextras.library),shelf) + !String.Contains(Page.Title,ollections)">SetFocus(51)</ondown>
+            <onback>SetFocus(200)</onback>
+            <onclick>Skin.SetString(folderhero,$INFO[ListItem.Art(fanart)])</onclick>
+            <onclick>Select</onclick>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <itemlayout width="592" height="413">
+              <include content="HomeCard">
+                <param name="width" value="592"/>
+                <param name="height" value="333"/>
+                <param name="art" value="$VAR[FolderArt]"/>
+                <control type="label">
+                  <left>20</left>
+                  <top>285</top>
+                  <width>552</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <outline>true</outline><label>$INFO[ListItem.Title]</label>
+                  <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+                </control>
+                <control type="label">
+                  <left>20</left>
+                  <top>285</top>
+                  <width>552</width>
+                  <height>36</height>
+                  <aligny>center</aligny>
+                  <font>card</font>
+                  <scroll>true</scroll>
+                  <label>$INFO[ListItem.Title]</label>
+                  <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+                </control>
+              </include>
+            </itemlayout>
+          </control>
+      </control>
     </control>
 
     <!-- All titles, 3 across. Waits below (or off screen if there are sub-collections) until you move down. -->
@@ -158,6 +165,7 @@
         <visible>Control.HasFocus(50)</visible>
       </control>
       <control type="panel" id="50">
+        <visible>[!String.IsEqual(Addon.Info(skimpyextras.library),shelf) | String.Contains(Page.Title,ollections)]</visible>
         <left>24</left>
         <top>106</top>
         <width>1872</width>
@@ -224,6 +232,108 @@
               </control>
           </include>
         </itemlayout>
+      </control>
+    </control>
+
+    <!-- THE BLU-RAY SHELF: used when "Inside a collection" is set to it in Skimpy Pyjamas Extras. Not on the page that lists the collections themselves,
+         which is the one with "Collections" in its name. The cases are in shelf.includes.xml.
+         One row that goes round and round, with the selected case always two thirds of the way along: that's the padding, as "focusposition"
+         doesn't keep it in place. ShelfCopies in shelf.includes.xml fills the gaps if there are few titles.
+         Sub-collections come first, so it waits below them. -->
+    <control type="group">
+      <width>1920</width>
+      <height>1080</height>
+      <visible>String.IsEqual(Addon.Info(skimpyextras.library),shelf) + !String.Contains(Page.Title,ollections)</visible>
+      <animation type="Conditional" condition="!Control.HasFocus(51) + Integer.IsGreater(Container(60).NumItems,0)" effect="slide" start="0,0" end="0,560" time="400" tween="cubic" easing="out"/>
+      <control type="gradient">
+        <top>1041</top>
+        <width>1920</width>
+        <height>34</height>
+        <direction>down</direction>
+        <from>shelf</from>
+        <to>none</to>
+        <visible>Integer.IsGreater(Container(51).NumItems,0)</visible>
+      </control>
+      <!-- The cases and logos take a second or two to load, so a picture of a plain shelf comes up first, and the real one fades in over it when the
+           "skimpyextras" add-on ends the wait. Pressing down shows the real one straight away.
+           Until then the real one is at 2%, not 0: Realfin only loads a picture once it's drawn. Under 7 titles there's no plain shelf, as it would be too full. It stays behind the real one: see ShelfItem. -->
+      <control type="group">
+        <top>628</top>
+        <width>1920</width>
+        <height>411</height>
+        <visible>Integer.IsGreater(Container(51).NumItems,6)</visible>
+        <animation type="Visible" effect="slide" start="0,460" end="0,0" time="480" tween="cubic" easing="out"/>
+        <control type="image">
+          <width>1920</width>
+          <height>411</height>
+          <texture>case-shelf.png</texture>
+          <fadetime>0</fadetime>
+        </control>
+        <control type="image">
+          <width>1920</width>
+          <height>411</height>
+          <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-shelf.png</texture>
+          <fadetime>0</fadetime>
+        </control>
+      </control>
+      <control type="group">
+        <width>1920</width>
+        <height>1080</height>
+        <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.logos),wait) + !Control.HasFocus(51) + [Integer.IsEqual(Container(51).NumItems,0) | Integer.IsGreater(Container(51).NumItems,6)]" effect="fade" start="100" end="2" time="500"/>
+        <control type="group">
+          <width>1920</width>
+          <height>1080</height>
+          <!-- With 20 titles or fewer, Realfin puts the selected case one or more whole rows (titles x 61 pixels) too far left, so the shelf is moved back. -->
+          <control type="group">
+            <width>1920</width>
+            <height>1080</height>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,1)" effect="slide" start="0,0" end="1220,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,2)" effect="slide" start="0,0" end="1220,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,3)" effect="slide" start="0,0" end="1098,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,4)" effect="slide" start="0,0" end="1220,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,5)" effect="slide" start="0,0" end="1220,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,6)" effect="slide" start="0,0" end="1098,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="854,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="976,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="1098,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="1220,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,11)" effect="slide" start="0,0" end="671,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,12)" effect="slide" start="0,0" end="732,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="793,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="854,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,15)" effect="slide" start="0,0" end="915,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,16)" effect="slide" start="0,0" end="976,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,17)" effect="slide" start="0,0" end="1037,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,18)" effect="slide" start="0,0" end="1098,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,19)" effect="slide" start="0,0" end="1159,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,20)" effect="slide" start="0,0" end="1220,0" time="0"/>
+            <control type="wraplist" id="51">
+              <visible>Integer.IsGreater(Container(51).NumItems,0)</visible>
+              <animation type="Visible" effect="fade" start="0" end="100" time="500" tween="cubic" easing="in"/>
+              <left>0</left>
+              <top>588</top>
+              <width>1920</width>
+              <height>452</height>
+              <content>library.items</content>
+              <focusposition>0</focusposition>
+              <itemgap>0</itemgap>
+              <padding start="1251" end="0"/>
+              <scrolltime>260</scrolltime>
+              <clip>false</clip>
+              <onup condition="Integer.IsGreater(Container(60).NumItems,0)">SetFocus(60)</onup>
+              <onup condition="!Integer.IsGreater(Container(60).NumItems,0)">SetFocus(200)</onup>
+              <ondown>noop</ondown>
+              <onleft>noop</onleft>
+              <onright>noop</onright>
+              <onback>SetFocus(200)</onback>
+              <!-- 61, not 58 with a gap of 3: with a gap, a case that's only just off the left edge isn't drawn, and hasn't moved to the other end yet,
+                   so one goes missing where the row loops. -->
+              <itemlayout width="61" height="452">
+                <include content="ShelfItem"/>
+              </itemlayout>
+            </control>
+          </control>
+        </control>
       </control>
     </control>
 

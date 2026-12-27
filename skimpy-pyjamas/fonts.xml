@@ -8,4 +8,5 @@
   <font name="card" size="25" weight="bold"/>
   <font name="small" size="23" weight="regular"/>
   <font name="smallbold" size="23" weight="bold"/>
+  <font name="spine" size="16" weight="bold"/>
 </fonts>

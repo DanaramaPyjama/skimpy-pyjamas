@@ -69,4 +69,8 @@
   <color name="menuglass">66202127</color>
   <color name="menushade">40000000</color>
   <color name="datepill">99101115</color>
+  <!-- The Blu-ray shelf -->
+  <color name="spinetint">73000000</color>
+  <color name="shelf">2EFFFFFF</color>
+  <color name="shelfback">FF08090C</color>
 </colors>

@@ -10,6 +10,9 @@ By DanaramaPyjama.
 ![Home with rows set to Filmstrip: the selected episode is lit up like a frame in a projector](images/filmstrip.jpg)
 *Home rows set to Filmstrip*
 
+![A collection as a shelf of Blu-ray cases seen from the side. The selected one has been lifted out to show its cover, with a disc sliding out from behind it](images/shelf.jpg)
+*Inside a collection, set to Blu-ray shelf*
+
 This repo holds two things:
 
 | Folder | What it is |
@@ -44,6 +47,7 @@ In Settings > Add-ons > Skimpy Pyjamas Extras:
 | Home rows | Flat, Leaning in, Wall, Filmstrip | The shape of every row on Home |
 | Card shape | Each row's own, Portrait, Landscape | Every row on Home. A row called YouTube stays landscape |
 | Card size | Large, Small | Flat rows only |
+| Inside a collection | Wide cards, Blu-ray shelf | How the titles are laid out when you open a collection. See below |
 | Glow colour | White, Blue, Purple, Gold, Cyan, Pink, Mint, From the poster | The glow round the selected card. Filmstrip has its own light |
 | Glow pulse | Slow, Normal, Fast, Still | How quickly the glow breathes |
 | Text shadows | On, Off | Titles and summaries over artwork |
@@ -53,6 +57,16 @@ In Settings > Add-ons > Skimpy Pyjamas Extras:
 Changes show straight away.
 
 **From the poster** gives each card on Home a glow in its own colours. Other screens use white. It's the most work for your device, so choose a plain colour if Home doesn't scroll smoothly.
+
+### The Blu-ray shelf
+
+Set **Inside a collection** to **Blu-ray shelf**, and each title is a case on a shelf, with its logo on the spine. Stop on one and it's pulled out, turns to show its cover, and the disc slides out. Hold left or right to run along the shelf.
+
+- A plain shelf comes up first, and the real one follows once its pictures have loaded. That takes about two seconds the first time you open a collection, and less after that.
+- The shelf loops. With 7 to 32 titles, they're repeated to fill the screen.
+- A page with "Collections" in its name keeps the wide cards, as it lists the collections themselves.
+
+**Some logos are blank?** Realfin can't draw SVG logos. If your server is AIOMetadata, its server settings have **Jellyfin PNG Logo Clients** under Features. Change `infuse` to `infuse, real, unknown, okhttp`, then clear Realfin's cache.
 
 ### The screensaver
 
@@ -99,6 +113,9 @@ Its ID is `skimpyextras`. Everything it gives a skin:
 | `Addon.Info(skimpyextras.rows)` | `flat`, `lean`, `wall` or `strip` |
 | `Addon.Info(skimpyextras.shape)` | `portrait`, `landscape`, or empty for each row's own |
 | `Addon.Info(skimpyextras.small)` | Not empty for small cards |
+| `Addon.Info(skimpyextras.library)` | `shelf` for the Blu-ray shelf, or empty for wide cards |
+| `RunScript(skimpyextras.shelf,$INFO[Page.Title])` | Run this when a collection opens. It starts the wait below: 2 seconds, or 0.9 for one that's been open before |
+| `Addon.Info(skimpyextras.logos)` | `wait` while a collection's pictures load, then empty |
 | `Addon.Info(skimpyextras.glow)` | `blue`, `purple`, `gold`, `cyan`, `pink`, `mint`, `poster`, or empty for white |
 | `Addon.Info(skimpyextras.plaintext)` | Not empty when text shadows are off |
 | `Addon.Info(skimpyextras.noglide)` | Not empty when backgrounds should keep still |
@@ -179,6 +196,7 @@ Each add-on's README has the code to copy: [MDBList Integration](https://github.
 | Colours and text sizes | `colors.xml`, `fonts.xml` |
 | The card, its glow and the film | `home.includes.xml`: `HomeCard`, `PosterGlow…`, `Film` |
 | The picture on the All collections tile | `collections.jpg`: wide, with the main thing in the middle |
+| The Blu-ray shelf | `shelf.includes.xml` for the cases, and list 51 in `Library.xml`. The pictures are `case-….png` |
 | How the background moves on Home and Details | `glide.includes.xml` |
 | The screensaver's look | `scenes.includes.xml` |
 | The shapes of Home's rows | `Home.xml`: one `rowlayout` for each style and shape |

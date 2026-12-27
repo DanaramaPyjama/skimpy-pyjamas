@@ -1,4 +1,4 @@
-// Skimpy Pyjamas Extras 2.3
+// Skimpy Pyjamas Extras 3.3
 // 1. The cast in the player: who's in what's playing. Loaded once for each title.
 let now = null, people = [];
 
@@ -86,6 +86,7 @@ function looks() {
   const is = (id) => app.settings.get(id);
   app.set("rows", ["lean", "wall", "strip"].includes(is("rows")) ? is("rows") : "flat");
   app.set("shape", ["portrait", "landscape"].includes(is("shape")) ? is("shape") : "");
+  app.set("library", is("library") === "shelf" ? "shelf" : "");
   app.set("small", is("size") === "small" ? "yes" : "");
   app.set("glow", ["blue", "purple", "gold", "cyan", "pink", "mint", "poster"].includes(is("glow")) ? is("glow") : "");
   app.set("plaintext", is("shadows") === false || is("shadows") === "false" ? "yes" : "");
@@ -94,6 +95,16 @@ function looks() {
   pulse(is("pulse"));
   saverWait();
 }
+
+// The Blu-ray shelf: "logos" is "wait" while a collection's cases and logos load, and the skin shows a plain shelf until then.
+// The skin runs this when a collection opens. One you've been in already loads faster, so it waits less.
+const loaded = {};
+let logos = null;
+app.on("shelf", (title) => {
+  if (logos !== null) clearTimeout(logos);
+  app.set("logos", "wait");
+  logos = setTimeout(() => { logos = null; if (title) loaded[title] = true; app.set("logos", ""); }, title && loaded[title] ? 900 : 2000);
+});
 
 // 4. The screensaver. When no video has played for a while, the skin covers Home with artwork from Home's own lists.
 // Add-ons can't open a page by themselves, so the skin draws it. This says when, and picks the pictures.

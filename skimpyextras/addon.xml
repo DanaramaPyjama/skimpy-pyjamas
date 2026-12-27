@@ -1,4 +1,4 @@
-<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="2.3" author="DanaramaPyjama" api="1">
+<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="3.3" author="DanaramaPyjama" api="1">
   <summary>For the Skimpy Pyjamas skin: the cast row in the player, the pulsing glow, a screensaver of artwork from Home, and settings for how the skin looks.</summary>
   <page title="Skimpy Pyjamas Extras">
     <row list="people" title="Cast of what you're watching" style="poster"/>
@@ -17,6 +17,10 @@
   <setting id="size" type="choice" label="Card size (flat rows)" description="Only for Flat rows. The other styles have a size of their own." default="large">
     <option value="large" label="Large"/>
     <option value="small" label="Small"/>
+  </setting>
+  <setting id="library" type="choice" label="Inside a collection" description="How the titles are laid out when you open a collection." default="cards">
+    <option value="cards" label="Wide cards"/>
+    <option value="shelf" label="Blu-ray shelf"/>
   </setting>
   <setting id="glow" type="choice" label="Glow colour" description="From the poster takes its colours from the selected picture." default="white">
     <option value="white" label="White"/>
