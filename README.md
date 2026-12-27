@@ -4,11 +4,11 @@ A skin for Realfin, the Jellyfin client for Android TV. Big artwork, a glass bar
 
 By DanaramaPyjama.
 
-![Home with rows set to Filmstrip: the selected episode is lit up like a frame in a projector](images/filmstrip.jpg)
-*Home rows set to Filmstrip*
-
 ![Home with rows set to Leaning in: the cards on each side tilt towards the selected one, which has a soft white glow](images/leaning-in.jpg)
 *Home rows set to Leaning in*
+
+![Home with rows set to Filmstrip: the selected episode is lit up like a frame in a projector](images/filmstrip.jpg)
+*Home rows set to Filmstrip*
 
 This repo holds two things:
 
