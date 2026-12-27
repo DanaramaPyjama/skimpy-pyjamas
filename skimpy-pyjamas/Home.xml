@@ -1,14 +1,11 @@
 <window name="home">
   <defaultcontrol>100</defaultcontrol>
+  <onload>RunScript(skimpyextras.wake)</onload>
 
   <!-- Background: Cinema's, kept as a stand-in until the gradients are done. -->
   <background>
     <control type="image"><color>background</color></control>
-    <control type="image">
-      <texture>$INFO[Container.ListItem.Art(fanart)]</texture>
-      <aspectratio>scale</aspectratio>
-      <fadetime wait="250">600</fadetime>
-    </control>
+    <include content="HomeBackground"/>
     <control type="gradient">
       <width>1150</width>
       <height>1080</height>
@@ -24,7 +21,7 @@
     <control type="button" id="99">
       <width>1920</width>
       <height>1080</height>
-      <visible>Integer.IsLessOrEqual(Row.CurrentItem,0)</visible>
+      <visible>Integer.IsLessOrEqual(Row.CurrentItem,0) + String.IsEmpty(Addon.Info(skimpyextras.scene))</visible>
       <onup>SetFocus(902)</onup>
       <ondown>noop</ondown>
       <onleft>noop</onleft>
@@ -104,6 +101,7 @@
 
     <!-- One row at a time. Each row is 511 high, the same as the space it scrolls in. -->
     <control type="rows" id="100">
+      <visible>String.IsEmpty(Addon.Info(skimpyextras.scene))</visible>
       <top>559</top>
       <height>521</height>
       <content>home.rows</content>
@@ -119,6 +117,7 @@
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <!-- Leaning in, overlapping, with the selected tile in the middle. -->
         <control type="coverflow" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>35</top>
           <width>1920</width>
@@ -226,6 +225,7 @@
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <!-- Leaning in, overlapping, with the selected tile in the middle. -->
         <control type="coverflow" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>35</top>
           <width>1920</width>
@@ -308,6 +308,7 @@
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <!-- Leaning in, overlapping, with the selected tile in the middle. -->
         <control type="coverflow" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>35</top>
           <width>1920</width>
@@ -416,6 +417,7 @@
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <!-- Leaning in, overlapping, with the selected tile in the middle. -->
         <control type="coverflow" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>35</top>
           <width>1920</width>
@@ -498,6 +500,7 @@
       <rowlayout height="511" condition="String.IsEqual(Addon.Info(skimpyextras.rows),wall) + [String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]]">
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <control type="coverflow" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>35</top>
           <width>1920</width>
@@ -586,6 +589,7 @@
       <rowlayout height="511" condition="String.IsEqual(Addon.Info(skimpyextras.rows),wall)">
         <include content="RowHeading"><param name="x" value="0"/><param name="y" value="15"/><param name="width" value="1920"/><param name="align" value="center"/></include>
         <control type="coverflow" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>35</top>
           <width>1920</width>
@@ -657,6 +661,7 @@
         <include content="RowHeading"><param name="y" value="15"/></include>
         <include content="FilmRow"/>
         <control type="wraplist" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>35</top>
           <width>1920</width>
@@ -737,6 +742,7 @@
         <include content="RowHeading"><param name="y" value="15"/></include>
         <include content="FilmRow"/>
         <control type="wraplist" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>35</top>
           <width>1920</width>
@@ -795,6 +801,7 @@
       <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(skimpyextras.small)) + [String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]] + String.Contains(Row.Title,Upcoming)">
         <include content="RowHeading"><param name="y" value="90"/></include>
         <control type="list" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>110</top>
           <width>1920</width>
@@ -858,6 +865,7 @@
       <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(skimpyextras.small)) + String.Contains(Row.Title,Upcoming)">
         <include content="RowHeading"><param name="y" value="90"/></include>
         <control type="list" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>110</top>
           <width>1920</width>
@@ -896,6 +904,7 @@
       <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(skimpyextras.small)) + [String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]]">
         <include content="RowHeading"><param name="y" value="90"/></include>
         <control type="list" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>110</top>
           <width>1920</width>
@@ -958,6 +967,7 @@
       <rowlayout height="511" condition="!String.IsEmpty(Addon.Info(skimpyextras.small))">
         <include content="RowHeading"><param name="y" value="90"/></include>
         <control type="list" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>110</top>
           <width>1920</width>
@@ -996,6 +1006,7 @@
       <rowlayout height="511" condition="[String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]] + String.Contains(Row.Title,Upcoming)">
         <include content="RowHeading"/>
         <control type="list" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>20</top>
           <width>1920</width>
@@ -1060,6 +1071,7 @@
       <rowlayout height="511" condition="String.Contains(Row.Title,Upcoming)">
         <include content="RowHeading"/>
         <control type="list" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>20</top>
           <width>1920</width>
@@ -1100,6 +1112,7 @@
       <rowlayout height="511" condition="[String.IsEqual(Addon.Info(skimpyextras.shape),landscape) | String.IsEqual(Row.Title,YouTube) | [String.IsEqual(Row.Style,landscape) + String.IsEmpty(Addon.Info(skimpyextras.shape))]]">
         <include content="RowHeading"/>
         <control type="list" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>20</top>
           <width>1920</width>
@@ -1166,6 +1179,7 @@
       <rowlayout height="511">
         <include content="RowHeading"/>
         <control type="list" id="50">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <left>0</left>
           <top>20</top>
           <width>1920</width>
@@ -1240,6 +1254,7 @@
         <visible>!String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
       </control>
       <control type="grouplist" id="900">
+        <visible>String.IsEmpty(Addon.Info(skimpyextras.scene))</visible>
         <left>6</left>
         <top>6</top>
         <width>306</width>
@@ -1257,6 +1272,7 @@
           <visible>String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
         </control>
         <control type="button" id="901">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <width>72</width>
           <height>66</height>
           <radius>18</radius>
@@ -1268,6 +1284,7 @@
           <onclick>ActivateWindow(search)</onclick>
         </control>
         <control type="button" id="902">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <width>72</width>
           <height>66</height>
           <radius>18</radius>
@@ -1279,6 +1296,7 @@
           <onclick>SetFocus(100)</onclick>
         </control>
         <control type="button" id="904">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <width>72</width>
           <visible>!String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
           <height>66</height>
@@ -1291,6 +1309,7 @@
           <onclick>ActivateWindow(addon.pyjamatube)</onclick>
         </control>
         <control type="button" id="903">
+          <onfocus>RunScript(skimpyextras.here)</onfocus>
           <width>72</width>
           <height>66</height>
           <radius>18</radius>
@@ -1303,5 +1322,8 @@
         </control>
       </control>
     </control>
+
+    <!-- The screensaver, over everything. It's in scenes.includes.xml. -->
+    <include content="Screensaver"/>
   </controls>
 </window>

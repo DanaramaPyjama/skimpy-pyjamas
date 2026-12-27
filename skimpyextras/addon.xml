@@ -1,5 +1,5 @@
-<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="1.4" author="DanaramaPyjama" api="1">
-  <summary>For the Skimpy Pyjamas skin: the cast row in the player, the pulsing glow, and settings for how the skin looks.</summary>
+<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="1.9" author="DanaramaPyjama" api="1">
+  <summary>For the Skimpy Pyjamas skin: the cast row in the player, the pulsing glow, a screensaver of artwork from Home, and settings for how the skin looks.</summary>
   <page title="Skimpy Pyjamas Extras">
     <row list="people" title="Cast of what you're watching" style="poster"/>
   </page>
@@ -35,6 +35,16 @@
     <option value="still" label="Still"/>
   </setting>
   <setting id="shadows" type="bool" label="Text shadows" default="true"/>
+  <setting id="glide" type="bool" label="Background glide on Home" default="true"/>
+  <setting id="saver" type="choice" label="Screensaver on Home, after no video for" default="off">
+    <option value="off" label="Off"/>
+    <option value="1" label="1 minute"/>
+    <option value="3" label="3 minutes"/>
+    <option value="5" label="5 minutes"/>
+    <option value="10" label="10 minutes"/>
+    <option value="15" label="15 minutes"/>
+    <option value="30" label="30 minutes"/>
+  </setting>
   <permissions>
     <library/>
     <watching/>

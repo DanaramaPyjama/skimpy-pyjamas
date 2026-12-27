@@ -23,7 +23,7 @@ This repo holds two things:
 2. **Choose it** in Settings > Appearance > Skin.
 3. **Add Extras.** Settings > Add-ons > Get More Add-ons > Add from a Link, with the same `DanaramaPyjama/skimpy-pyjamas`. Then turn it on in Settings > Add-ons.
 
-The skin works without Extras, but the glow doesn't pulse, the player has no cast row, and you can't change any of the settings below.
+The skin works without Extras, but the glow doesn't pulse, there's no screensaver, the player has no cast row, and you can't change any of the settings below.
 
 ### Copying it over by hand
 
@@ -47,10 +47,20 @@ In Settings > Add-ons > Skimpy Pyjamas Extras:
 | Glow colour | White, Blue, Purple, Gold, Cyan, Pink, Mint, From the poster | The glow round the selected card. Filmstrip has its own light |
 | Glow pulse | Slow, Normal, Fast, Still | How quickly the glow breathes |
 | Text shadows | On, Off | Titles and summaries over artwork |
+| Background glide on Home | On, Off | Home's background slides a little as you move, so it seems to sit behind the cards |
+| Screensaver on Home, after no video for | Off, 1 to 30 minutes | Starts off. See below |
 
 Changes show straight away.
 
 **From the poster** gives each card on Home a glow in its own colours. Other screens use white. It's the most work for your device, so choose a plain colour if Home doesn't scroll smoothly.
+
+### The screensaver
+
+When no video has played for the time you choose, Home fades to a slideshow of artwork from Continue Watching, Next Up and the newest titles in your film and TV lists. Any button closes it.
+
+- It only appears on Home, and never while a video is open, even a paused one.
+- Moving between rows restarts the count, but moving along one row doesn't. 5 or 10 minutes works well.
+- Everything on screen keeps moving, and the logo changes sides, to lower the risk of burn-in. It can't rule it out, so keep your TV's own screensaver on too.
 
 ## Using it
 
@@ -91,6 +101,10 @@ Its ID is `skimpyextras`. Everything it gives a skin:
 | `Addon.Info(skimpyextras.small)` | Not empty for small cards |
 | `Addon.Info(skimpyextras.glow)` | `blue`, `purple`, `gold`, `cyan`, `pink`, `mint`, `poster`, or empty for white |
 | `Addon.Info(skimpyextras.plaintext)` | Not empty when text shadows are off |
+| `Addon.Info(skimpyextras.noglide)` | Not empty when the background glide is off |
+| `Addon.Info(skimpyextras.scene)` | Not empty while the screensaver is on |
+| `RunScript(skimpyextras.wake)` | Closes the screensaver, and restarts the count |
+| `RunScript(skimpyextras.here)` | Restarts the count |
 
 All of the choices are empty or normal when the add-on is off, so test for the special case and let everything else be the default.
 
@@ -135,6 +149,16 @@ Skins can't repeat an animation, so the add-on supplies the beat. The time shoul
 <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),on)" effect="fade" start="100" end="30" time="1200"/>
 ```
 
+### The screensaver
+
+An add-on can't open a page by itself, so the skin draws it over Home. While `scene` isn't empty, Home hides its rows and bar, which leaves the highlight on a hidden button that runs `skimpyextras.wake`. To use it in your skin, copy `scenes.includes.xml`, add `<include content="Screensaver"/>` at the end of Home, and give everything else that can be highlighted this:
+
+```xml
+<visible>String.IsEmpty(Addon.Info(skimpyextras.scene))</visible>
+```
+
+It needs the colours `black`, `none`, `clear`, `shade` and `text`, and the fonts `title` and `small`.
+
 ## Where the other add-ons plug in
 
 | Place | File | What to look for |
@@ -154,6 +178,8 @@ Each add-on's README has the code to copy: [MDBList Integration](https://github.
 | Colours and text sizes | `colors.xml`, `fonts.xml` |
 | The card, its glow and the film | `home.includes.xml`: `HomeCard`, `PosterGlow…`, `Film` |
 | The picture on the All collections tile | `collections.jpg`: wide, with the main thing in the middle |
+| How far Home's background slides | `glide.includes.xml` |
+| The screensaver's look | `scenes.includes.xml` |
 | The shapes of Home's rows | `Home.xml`: one `rowlayout` for each style and shape |
 | The player's buttons and panels | `player.includes.xml` |
 

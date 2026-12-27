@@ -1,0 +1,169 @@
+<includes>
+  <!-- The screensaver on Home: artwork from Home's rows, one picture at a time. Skimpy Pyjamas Extras says when, and picks the pictures.
+       While it's on, Home hides its rows and bar, so the highlight has nowhere to go but the button here, which closes it. -->
+  <include name="Screensaver">
+    <definition>
+      <control type="group">
+        <width>1920</width>
+        <height>1080</height>
+        <visible>!String.IsEmpty(Addon.Info(skimpyextras.scene))</visible>
+        <control type="button" id="990">
+          <width>1920</width>
+          <height>1080</height>
+          <color>none</color>
+          <focuscolor>none</focuscolor>
+          <onclick>RunScript(skimpyextras.wake)</onclick>
+          <onback>RunScript(skimpyextras.wake)</onback>
+          <onup>RunScript(skimpyextras.wake)</onup>
+          <ondown>RunScript(skimpyextras.wake)</ondown>
+          <onleft>RunScript(skimpyextras.wake)</onleft>
+          <onright>RunScript(skimpyextras.wake)</onright>
+        </control>
+        <control type="image">
+          <width>1920</width>
+          <height>1080</height>
+          <color>black</color>
+        </control>
+        <!-- Against burn-in, everything moves in a slow circle: "across" and "down" each go back and forth, half a turn apart.
+             The picture is a little bigger than the screen, so its edges never show. -->
+        <control type="group">
+          <width>1920</width>
+          <height>1080</height>
+          <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.across))" effect="slide" start="0,0" end="80,0" time="16000" tween="quadratic" easing="inout"/>
+          <control type="group">
+            <width>1920</width>
+            <height>1080</height>
+            <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.down))" effect="slide" start="0,0" end="0,80" time="16000" tween="quadratic" easing="inout"/>
+            <!-- Slowly closer, then slowly away. -->
+            <control type="group">
+              <width>1920</width>
+              <height>1080</height>
+              <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.near))" effect="zoom" start="100" end="114" time="24000" tween="quadratic" easing="inout"/>
+              <control type="image">
+                <left>-120</left>
+                <top>-85</top>
+                <width>2080</width>
+                <height>1170</height>
+                <texture>$INFO[Addon.Info(skimpyextras.art)]</texture>
+                <aspectratio>scale</aspectratio>
+                <fadetime>1800</fadetime>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control type="gradient">
+          <top>560</top>
+          <width>1920</width>
+          <height>520</height>
+          <direction>down</direction>
+          <from>clear</from>
+          <to>shade</to>
+        </control>
+        <!-- The logo or title. It floats the opposite way to the picture, so it seems to hang in front. It fades out before each new one, and changes sides. -->
+        <control type="group">
+          <width>1920</width>
+          <height>1080</height>
+          <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.across))" effect="slide" start="0,0" end="-56,0" time="16000" tween="quadratic" easing="inout"/>
+          <control type="group">
+            <width>1920</width>
+            <height>1080</height>
+            <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.down))" effect="slide" start="0,0" end="0,-56" time="16000" tween="quadratic" easing="inout"/>
+            <control type="group">
+              <width>1920</width>
+              <height>1080</height>
+              <visible>!String.IsEmpty(Addon.Info(skimpyextras.words)) + String.IsEmpty(Addon.Info(skimpyextras.right))</visible>
+              <animation type="Visible" effect="fade" start="0" end="85" time="1200"/>
+              <animation type="Hidden" effect="fade" start="85" end="0" time="700"/>
+              <control type="image">
+                <left>136</left>
+                <top>800</top>
+                <width>520</width>
+                <height>170</height>
+                <texture>$INFO[Addon.Info(skimpyextras.artlogo)]</texture>
+                <aspectratio>keep</aspectratio>
+                <align>left</align>
+                <aligny>bottom</aligny>
+              </control>
+              <control type="textbox">
+                <left>136</left>
+                <top>800</top>
+                <width>900</width>
+                <height>170</height>
+                <align>left</align>
+                <aligny>bottom</aligny>
+                <maxlines>2</maxlines>
+                <font>title</font>
+                <linespacing>0</linespacing>
+                <textcolor>text</textcolor>
+                <label>$INFO[Addon.Info(skimpyextras.arttitle)]</label>
+                <visible>String.IsEmpty(Addon.Info(skimpyextras.artlogo))</visible>
+              </control>
+              <control type="label">
+                <left>136</left>
+                <top>990</top>
+                <width>1100</width>
+                <height>40</height>
+                <align>left</align>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>text</textcolor>
+                <label>$INFO[Addon.Info(skimpyextras.artline)]</label>
+              </control>
+            </control>
+            <control type="group">
+              <width>1920</width>
+              <height>1080</height>
+              <visible>!String.IsEmpty(Addon.Info(skimpyextras.words)) + !String.IsEmpty(Addon.Info(skimpyextras.right))</visible>
+              <animation type="Visible" effect="fade" start="0" end="85" time="1200"/>
+              <animation type="Hidden" effect="fade" start="85" end="0" time="700"/>
+              <control type="image">
+                <left>1320</left>
+                <top>800</top>
+                <width>520</width>
+                <height>170</height>
+                <texture>$INFO[Addon.Info(skimpyextras.artlogo)]</texture>
+                <aspectratio>keep</aspectratio>
+                <align>right</align>
+                <aligny>bottom</aligny>
+              </control>
+              <control type="textbox">
+                <left>940</left>
+                <top>800</top>
+                <width>900</width>
+                <height>170</height>
+                <align>right</align>
+                <aligny>bottom</aligny>
+                <maxlines>2</maxlines>
+                <font>title</font>
+                <linespacing>0</linespacing>
+                <textcolor>text</textcolor>
+                <label>$INFO[Addon.Info(skimpyextras.arttitle)]</label>
+                <visible>String.IsEmpty(Addon.Info(skimpyextras.artlogo))</visible>
+              </control>
+              <control type="label">
+                <left>740</left>
+                <top>990</top>
+                <width>1100</width>
+                <height>40</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>text</textcolor>
+                <label>$INFO[Addon.Info(skimpyextras.artline)]</label>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <!-- Black while the first picture loads. It fades in over Home, then out over the picture. -->
+      <control type="image">
+        <width>1920</width>
+        <height>1080</height>
+        <color>black</color>
+        <visible>!String.IsEmpty(Addon.Info(skimpyextras.dark))</visible>
+        <animation type="Visible" effect="fade" start="0" end="100" time="700"/>
+        <animation type="Hidden" effect="fade" start="100" end="0" time="1200"/>
+      </control>
+    </definition>
+  </include>
+</includes>

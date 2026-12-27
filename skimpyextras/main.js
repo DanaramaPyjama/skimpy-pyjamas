@@ -1,4 +1,4 @@
-// Skimpy Pyjamas Extras 1.4
+// Skimpy Pyjamas Extras 1.9
 // 1. The cast in the player: who's in what's playing. Loaded once for each title.
 let now = null, people = [];
 
@@ -44,6 +44,7 @@ async function load(id) {
 app.list("people", () => people, { style: "poster", onSelect: () => {} });
 
 app.on("playback", async (e) => {
+  watched(e);
   const id = e && e.id;
   if (!id || id === now) return;                     // this also runs every 10 seconds
   now = id;
@@ -88,7 +89,91 @@ function looks() {
   app.set("small", is("size") === "small" ? "yes" : "");
   app.set("glow", ["blue", "purple", "gold", "cyan", "pink", "mint", "poster"].includes(is("glow")) ? is("glow") : "");
   app.set("plaintext", is("shadows") === false || is("shadows") === "false" ? "yes" : "");
+  app.set("noglide", is("glide") === false || is("glide") === "false" ? "yes" : "");
   pulse(is("pulse"));
+  saverWait();
 }
+
+// 4. The screensaver. When no video has played for a while, the skin covers Home with artwork from Home's own lists.
+// Add-ons can't open a page by themselves, so the skin draws it. This says when, and picks the pictures.
+const EACH = 15000, FRESH = 30 * 60000, FIELDS = "Genres,ProductionYear";
+let saver = null, scene = "", turn = 0, moving = [], art = [], artAt = 0, side = false, video = { open: false, at: 0, state: "" };
+const saverNote = (t) => { try { console.log("Screensaver: " + t); } catch (_) {} };
+// A video counts as open until it stops. If one was playing and Realfin has said nothing for a minute, it has gone.
+const watching = () => video.open && !(video.state === "playing" && Date.now() - video.at > 60000);
+function saverWait() {
+  if (saver !== null) clearTimeout(saver);
+  const minutes = parseFloat(app.settings.get("saver"));
+  if (!minutes) { saver = null; if (scene) wake(); return; }
+  saver = setTimeout(() => { saver = null; if (scene || watching()) saverWait(); else sleep(); }, minutes * 60000);
+}
+
+// Continue Watching, Next Up, then the newest in each of the server's lists: what Home shows. One list failing doesn't matter.
+async function ask(path, query) {
+  try { const got = await app.jellyfin(path, { limit: 20, fields: FIELDS, ...query }); return (Array.isArray(got) ? got : (got && got.Items) || []).filter(Boolean); }
+  catch (x) { saverNote(path + ": " + String((x && x.message) || x)); return []; }
+}
+function picture(id, type, tag) {
+  if (!id || !tag) return "";
+  try { return app.image(type === "Backdrop" ? { Id: id, BackdropImageTags: [tag], ImageTags: {} } : { Id: id, ImageTags: { [type]: tag }, BackdropImageTags: [] }, type) || ""; } catch (_) { return ""; }
+}
+function slide(i) {
+  const show = i.Type === "Episode", own = (i.BackdropImageTags || [])[0], from = (i.ParentBackdropImageTags || [])[0];
+  const back = own ? picture(i.Id, "Backdrop", own) : picture(i.ParentBackdropItemId, "Backdrop", from);
+  const logo = picture(i.Id, "Logo", (i.ImageTags || {}).Logo) || picture(i.ParentLogoItemId, "Logo", i.ParentLogoImageTag);
+  const title = (show && i.SeriesName) || i.Name || "";
+  const line = show ? [] : [i.ProductionYear,      // nothing about the episode, just the show
+    (i.Genres || []).slice(0, 2).join(", ")];
+  return { back, logo, title, line: line.filter(Boolean).join("  ·  ") };
+}
+function shuffle(list) { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } return list; }
+async function artwork() {
+  if (art.length && Date.now() - artAt < FRESH) return;
+  const views = (await ask("/UserViews", {})).filter((v) => !v.CollectionType || ["movies", "tvshows", "homevideos"].includes(v.CollectionType)).slice(0, 16);
+  const lists = await Promise.all([ask("/UserItems/Resume", { mediaTypes: "Video" }), ask("/Shows/NextUp", { enableResumable: false }), ...views.map((v) => ask("/Items/Latest", { parentId: v.Id }))]);
+  const seen = {}, found = [];
+  lists.forEach((l) => l.forEach((i) => { const s = slide(i); if (s.back && s.title && !seen[s.title]) { seen[s.title] = true; found.push(s); } }));
+  saverNote(views.length + " lists, " + lists.reduce((n, l) => n + l.length, 0) + " titles, " + found.length + " with artwork");
+  if (found.length) { art = shuffle(found); artAt = Date.now(); turn = 0; }
+}
+function turnPage() {
+  if (turn >= art.length) { const last = art[art.length - 1]; shuffle(art); if (art.length > 1 && art[0] === last) art.push(art.shift()); turn = 0; }
+  const s = art[turn++];
+  app.set("words", "");                              // they fade out, then change with the picture and come back on the other side
+  later(() => { side = !side; app.set("art", s.back); app.set("artlogo", s.logo); app.set("arttitle", s.title); app.set("artline", s.line); app.set("right", side ? "yes" : ""); }, 750);
+  later(() => app.set("words", "yes"), 2300);
+}
+function repeat(f, first, wait) { const slot = moving.length; const go = () => { f(); moving[slot] = setTimeout(go, wait); }; moving.push(setTimeout(go, first)); }
+const later = (f, ms) => moving.push(setTimeout(f, ms));
+// Against burn-in, the skin moves everything in a slow circle: across and down, each back and forth, half a turn apart.
+function drift(name, first, ms) { let on = false; repeat(() => { on = !on; app.set(name, on ? "on" : ""); }, first, ms); }
+
+// Home fades to black, the first picture loads behind it, then the black clears.
+async function sleep() {
+  const mine = {}; sleeping = mine;
+  await artwork();
+  if (sleeping !== mine) return;                     // someone moved, or started a video, while the lists were loading
+  if (!art.length) { saverNote("no artwork to show"); sleeping = null; saverWait(); return; }
+  saverNote("starting"); app.set("dark", "yes");
+  later(() => { scene = "art"; app.set("scene", scene); turnPage(); }, 800);
+  later(() => { app.set("dark", ""); drift("across", 0, 16000); drift("down", 8000, 16000); drift("near", 0, 24000); repeat(turnPage, EACH, EACH); }, 3400);
+}
+let sleeping = null;
+function wake() {
+  if (scene) saverNote("closed");
+  sleeping = null; scene = ""; app.set("scene", ""); app.set("dark", ""); app.set("words", "");
+  moving.forEach((t) => clearTimeout(t)); moving = [];
+  saverWait();
+}
+function watched(e) {
+  if (!e) return;
+  const was = video.open;
+  video = { open: e.state !== "stopped", at: Date.now(), state: e.state };
+  if (was !== video.open) wake();
+}
+app.on("wake", wake);
+app.on("here", () => { if (!scene) wake(); });       // moving between rows on Home. The rows being hidden can set this off too, so it never closes the screensaver
+
+["scene", "dark", "words", "right", "across", "down", "near", "art", "artlogo", "arttitle", "artline"].forEach((n) => app.set(n, ""));
 app.on("setting", looks);
 looks();

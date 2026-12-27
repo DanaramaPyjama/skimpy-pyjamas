@@ -1,0 +1,157 @@
+<includes>
+  <!-- Home's background picture. It's bigger than the screen, and slides a little as you move: 12 pixels for each title along the row
+       and 18 for each row down. The cards move much further, so the picture seems to be a long way behind them.
+       Every group below is one step, up to 20 titles and 6 rows. "Background glide" in Skimpy Pyjamas Extras turns it off. -->
+  <include name="HomeBackground">
+    <definition>
+      <control type="image">
+        <texture>$INFO[Container.ListItem.Art(fanart)]</texture>
+        <aspectratio>scale</aspectratio>
+        <fadetime wait="250">600</fadetime>
+        <visible>!String.IsEmpty(Addon.Info(skimpyextras.noglide))</visible>
+      </control>
+      <control type="group">
+        <width>1920</width>
+        <height>1080</height>
+        <visible>String.IsEmpty(Addon.Info(skimpyextras.noglide))</visible>
+        <control type="group">
+          <width>1920</width>
+          <height>1080</height>
+          <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,1)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+          <control type="group">
+            <width>1920</width>
+            <height>1080</height>
+            <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,2)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+            <control type="group">
+              <width>1920</width>
+              <height>1080</height>
+              <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,3)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+              <control type="group">
+                <width>1920</width>
+                <height>1080</height>
+                <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,4)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                <control type="group">
+                  <width>1920</width>
+                  <height>1080</height>
+                  <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,5)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                  <control type="group">
+                    <width>1920</width>
+                    <height>1080</height>
+                    <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,6)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                    <control type="group">
+                      <width>1920</width>
+                      <height>1080</height>
+                      <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,7)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                      <control type="group">
+                        <width>1920</width>
+                        <height>1080</height>
+                        <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,8)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                        <control type="group">
+                          <width>1920</width>
+                          <height>1080</height>
+                          <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,9)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                          <control type="group">
+                            <width>1920</width>
+                            <height>1080</height>
+                            <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,10)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                            <control type="group">
+                              <width>1920</width>
+                              <height>1080</height>
+                              <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,11)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                              <control type="group">
+                                <width>1920</width>
+                                <height>1080</height>
+                                <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,12)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                                <control type="group">
+                                  <width>1920</width>
+                                  <height>1080</height>
+                                  <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,13)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                                  <control type="group">
+                                    <width>1920</width>
+                                    <height>1080</height>
+                                    <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,14)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                                    <control type="group">
+                                      <width>1920</width>
+                                      <height>1080</height>
+                                      <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,15)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                                      <control type="group">
+                                        <width>1920</width>
+                                        <height>1080</height>
+                                        <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,16)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                                        <control type="group">
+                                          <width>1920</width>
+                                          <height>1080</height>
+                                          <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,17)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                                          <control type="group">
+                                            <width>1920</width>
+                                            <height>1080</height>
+                                            <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,18)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                                            <control type="group">
+                                              <width>1920</width>
+                                              <height>1080</height>
+                                              <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,19)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                                              <control type="group">
+                                                <width>1920</width>
+                                                <height>1080</height>
+                                                <animation type="Conditional" condition="Integer.IsGreater(Row.CurrentItem,20)" effect="slide" start="0,0" end="-12,0" time="700" tween="cubic" easing="out"/>
+                                                <control type="group">
+                                                  <width>1920</width>
+                                                  <height>1080</height>
+                                                  <animation type="Conditional" condition="Integer.IsGreater(Container(100).CurrentItem,1)" effect="slide" start="0,0" end="0,-18" time="700" tween="cubic" easing="out"/>
+                                                  <control type="group">
+                                                    <width>1920</width>
+                                                    <height>1080</height>
+                                                    <animation type="Conditional" condition="Integer.IsGreater(Container(100).CurrentItem,2)" effect="slide" start="0,0" end="0,-18" time="700" tween="cubic" easing="out"/>
+                                                    <control type="group">
+                                                      <width>1920</width>
+                                                      <height>1080</height>
+                                                      <animation type="Conditional" condition="Integer.IsGreater(Container(100).CurrentItem,3)" effect="slide" start="0,0" end="0,-18" time="700" tween="cubic" easing="out"/>
+                                                      <control type="group">
+                                                        <width>1920</width>
+                                                        <height>1080</height>
+                                                        <animation type="Conditional" condition="Integer.IsGreater(Container(100).CurrentItem,4)" effect="slide" start="0,0" end="0,-18" time="700" tween="cubic" easing="out"/>
+                                                        <control type="group">
+                                                          <width>1920</width>
+                                                          <height>1080</height>
+                                                          <animation type="Conditional" condition="Integer.IsGreater(Container(100).CurrentItem,5)" effect="slide" start="0,0" end="0,-18" time="700" tween="cubic" easing="out"/>
+                                                          <control type="group">
+                                                            <width>1920</width>
+                                                            <height>1080</height>
+                                                            <animation type="Conditional" condition="Integer.IsGreater(Container(100).CurrentItem,6)" effect="slide" start="0,0" end="0,-18" time="700" tween="cubic" easing="out"/>
+                                                            <control type="image">
+                                                              <width>2160</width>
+                                                              <height>1215</height>
+                                                              <texture>$INFO[Container.ListItem.Art(fanart)]</texture>
+                                                              <aspectratio>scale</aspectratio>
+                                                              <fadetime wait="250">600</fadetime>
+                                                            </control>
+                                                          </control>
+                                                        </control>
+                                                      </control>
+                                                    </control>
+                                                  </control>
+                                                </control>
+                                              </control>
+                                            </control>
+                                          </control>
+                                        </control>
+                                      </control>
+                                    </control>
+                                  </control>
+                                </control>
+                              </control>
+                            </control>
+                          </control>
+                        </control>
+                      </control>
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </definition>
+  </include>
+</includes>
