@@ -47,7 +47,7 @@ In Settings > Add-ons > Skimpy Pyjamas Extras:
 | Glow colour | White, Blue, Purple, Gold, Cyan, Pink, Mint, From the poster | The glow round the selected card. Filmstrip has its own light |
 | Glow pulse | Slow, Normal, Fast, Still | How quickly the glow breathes |
 | Text shadows | On, Off | Titles and summaries over artwork |
-| Background glide on Home | On, Off | Home's background slides a little as you move, so it seems to sit behind the cards |
+| Moving background on Home | On, Off | Home's background drifts and zooms very slowly |
 | Screensaver on Home, after no video for | Off, 1 to 30 minutes | Starts off. See below |
 
 Changes show straight away.
@@ -101,7 +101,8 @@ Its ID is `skimpyextras`. Everything it gives a skin:
 | `Addon.Info(skimpyextras.small)` | Not empty for small cards |
 | `Addon.Info(skimpyextras.glow)` | `blue`, `purple`, `gold`, `cyan`, `pink`, `mint`, `poster`, or empty for white |
 | `Addon.Info(skimpyextras.plaintext)` | Not empty when text shadows are off |
-| `Addon.Info(skimpyextras.noglide)` | Not empty when the background glide is off |
+| `Addon.Info(skimpyextras.noglide)` | Not empty when Home's background should keep still |
+| `Addon.Info(skimpyextras.across)`, `.down`, `.near` | Switch back and forth every 16, 16 and 24 seconds, for slow movement |
 | `Addon.Info(skimpyextras.scene)` | Not empty while the screensaver is on |
 | `RunScript(skimpyextras.wake)` | Closes the screensaver, and restarts the count |
 | `RunScript(skimpyextras.here)` | Restarts the count |
@@ -178,7 +179,7 @@ Each add-on's README has the code to copy: [MDBList Integration](https://github.
 | Colours and text sizes | `colors.xml`, `fonts.xml` |
 | The card, its glow and the film | `home.includes.xml`: `HomeCard`, `PosterGlow…`, `Film` |
 | The picture on the All collections tile | `collections.jpg`: wide, with the main thing in the middle |
-| How far Home's background slides | `glide.includes.xml` |
+| How Home's background moves | `glide.includes.xml` |
 | The screensaver's look | `scenes.includes.xml` |
 | The shapes of Home's rows | `Home.xml`: one `rowlayout` for each style and shape |
 | The player's buttons and panels | `player.includes.xml` |

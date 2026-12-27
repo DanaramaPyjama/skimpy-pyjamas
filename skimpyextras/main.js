@@ -1,4 +1,4 @@
-// Skimpy Pyjamas Extras 1.9
+// Skimpy Pyjamas Extras 2.0
 // 1. The cast in the player: who's in what's playing. Loaded once for each title.
 let now = null, people = [];
 
@@ -89,7 +89,8 @@ function looks() {
   app.set("small", is("size") === "small" ? "yes" : "");
   app.set("glow", ["blue", "purple", "gold", "cyan", "pink", "mint", "poster"].includes(is("glow")) ? is("glow") : "");
   app.set("plaintext", is("shadows") === false || is("shadows") === "false" ? "yes" : "");
-  app.set("noglide", is("glide") === false || is("glide") === "false" ? "yes" : "");
+  app.set("noglide", homeMoves() ? "" : "yes");
+  if (!scene) drift(homeMoves());
   pulse(is("pulse"));
   saverWait();
 }
@@ -145,8 +146,18 @@ function turnPage() {
 }
 function repeat(f, first, wait) { const slot = moving.length; const go = () => { f(); moving[slot] = setTimeout(go, wait); }; moving.push(setTimeout(go, first)); }
 const later = (f, ms) => moving.push(setTimeout(f, ms));
-// Against burn-in, the skin moves everything in a slow circle: across and down, each back and forth, half a turn apart.
-function drift(name, first, ms) { let on = false; repeat(() => { on = !on; app.set(name, on ? "on" : ""); }, first, ms); }
+// The skin moves the picture in a slow circle, closer and away: across, down and near each go back and forth, at different times.
+// The same three do for Home's background and for the screensaver, where they also help against burn-in.
+let drifting = [];
+function drift(on) {
+  if (on === drifting.length > 0) return;
+  drifting.forEach((t) => clearTimeout(t)); drifting = [];
+  if (on) [["across", 0, 16000], ["down", 8000, 16000], ["near", 0, 24000]].forEach(([name, first, ms], slot) => {
+    let way = false; const go = () => { way = !way; app.set(name, way ? "on" : ""); drifting[slot] = setTimeout(go, ms); };
+    drifting[slot] = setTimeout(go, first);
+  });
+}
+const homeMoves = () => !(app.settings.get("glide") === false || app.settings.get("glide") === "false");
 
 // Home fades to black, the first picture loads behind it, then the black clears.
 async function sleep() {
@@ -156,13 +167,14 @@ async function sleep() {
   if (!art.length) { saverNote("no artwork to show"); sleeping = null; saverWait(); return; }
   saverNote("starting"); app.set("dark", "yes");
   later(() => { scene = "art"; app.set("scene", scene); turnPage(); }, 800);
-  later(() => { app.set("dark", ""); drift("across", 0, 16000); drift("down", 8000, 16000); drift("near", 0, 24000); repeat(turnPage, EACH, EACH); }, 3400);
+  later(() => { app.set("dark", ""); drift(true); repeat(turnPage, EACH, EACH); }, 3400);
 }
 let sleeping = null;
 function wake() {
   if (scene) saverNote("closed");
   sleeping = null; scene = ""; app.set("scene", ""); app.set("dark", ""); app.set("words", "");
   moving.forEach((t) => clearTimeout(t)); moving = [];
+  drift(homeMoves());
   saverWait();
 }
 function watched(e) {
