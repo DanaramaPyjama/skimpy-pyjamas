@@ -102,7 +102,7 @@ Its ID is `skimpyextras`. Everything it gives a skin:
 | `Addon.Info(skimpyextras.glow)` | `blue`, `purple`, `gold`, `cyan`, `pink`, `mint`, `poster`, or empty for white |
 | `Addon.Info(skimpyextras.plaintext)` | Not empty when text shadows are off |
 | `Addon.Info(skimpyextras.noglide)` | Not empty when Home's background should keep still |
-| `Addon.Info(skimpyextras.across)`, `.down`, `.near` | Switch back and forth every 16, 16 and 24 seconds, for slow movement |
+| `Addon.Info(skimpyextras.homeacross)`, `.homedown`, `.homenear` | Switch back and forth every 32, 32 and 48 seconds, for slow movement |
 | `Addon.Info(skimpyextras.scene)` | Not empty while the screensaver is on |
 | `RunScript(skimpyextras.wake)` | Closes the screensaver, and restarts the count |
 | `RunScript(skimpyextras.here)` | Restarts the count |

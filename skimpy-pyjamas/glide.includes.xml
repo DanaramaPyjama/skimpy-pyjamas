@@ -1,6 +1,6 @@
 <includes>
-  <!-- Home's background picture. It drifts in a slow circle, and slowly comes closer and goes away again, as on the screensaver.
-       Skimpy Pyjamas Extras switches "across", "down" and "near" back and forth. "Moving background on Home" there turns it off.
+  <!-- Home's background picture. It drifts in a slow circle, and slowly comes closer and goes away again, like the screensaver but at half the speed.
+       Skimpy Pyjamas Extras switches "homeacross", "homedown" and "homenear" back and forth, and has the same times. "Moving background on Home" there turns it off.
        The picture is a little bigger than the screen, so its edges never show. -->
   <include name="HomeBackground">
     <definition>
@@ -14,15 +14,15 @@
         <width>1920</width>
         <height>1080</height>
         <visible>String.IsEmpty(Addon.Info(skimpyextras.noglide))</visible>
-        <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.across))" effect="slide" start="0,0" end="80,0" time="16000" tween="quadratic" easing="inout"/>
+        <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homeacross))" effect="slide" start="0,0" end="80,0" time="32000" tween="quadratic" easing="inout"/>
         <control type="group">
           <width>1920</width>
           <height>1080</height>
-          <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.down))" effect="slide" start="0,0" end="0,80" time="16000" tween="quadratic" easing="inout"/>
+          <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homedown))" effect="slide" start="0,0" end="0,80" time="32000" tween="quadratic" easing="inout"/>
           <control type="group">
             <width>1920</width>
             <height>1080</height>
-            <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.near))" effect="zoom" start="100" end="114" time="24000" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homenear))" effect="zoom" start="100" end="114" time="48000" tween="quadratic" easing="inout"/>
             <control type="image">
               <left>-120</left>
               <top>-85</top>
