@@ -249,20 +249,20 @@
            "skimpyextras" add-on ends the wait. Pressing down shows the real one straight away.
            Until then the real one is at 2%, not 0: Realfin only loads a picture once it's drawn. Under 7 titles there's no plain shelf, as it would be too full. It stays behind the real one: see ShelfItem. -->
       <control type="group">
-        <top>556</top>
+        <top>582</top>
         <width>1920</width>
-        <height>520</height>
+        <height>494</height>
         <visible>Integer.IsGreater(Container(51).NumItems,6)</visible>
-        <animation type="Visible" effect="slide" start="0,540" end="0,0" time="480" tween="cubic" easing="out"/>
+        <animation type="Visible" effect="slide" start="0,514" end="0,0" time="480" tween="cubic" easing="out"/>
         <control type="image">
           <width>1920</width>
-          <height>520</height>
+          <height>494</height>
           <texture>case-shelf.png</texture>
           <fadetime>0</fadetime>
         </control>
         <control type="image">
           <width>1920</width>
-          <height>520</height>
+          <height>494</height>
           <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-shelf.png</texture>
           <fadetime>0</fadetime>
         </control>
@@ -311,9 +311,9 @@
               <visible>Integer.IsGreater(Container(51).NumItems,0)</visible>
               <animation type="Visible" effect="fade" start="0" end="100" time="500" tween="cubic" easing="in"/>
               <left>0</left>
-              <top>516</top>
+              <top>542</top>
               <width>1920</width>
-              <height>561</height>
+              <height>535</height>
               <content>library.items</content>
               <focusposition>0</focusposition>
               <itemgap>0</itemgap>
@@ -328,7 +328,7 @@
               <onback>SetFocus(200)</onback>
               <!-- 43, not 40 with a gap of 3: with a gap, a case that's only just off the left edge isn't drawn, and hasn't moved to the other end yet,
                    so one goes missing where the row loops. -->
-              <itemlayout width="43" height="561">
+              <itemlayout width="43" height="535">
                 <include content="ShelfItem"/>
               </itemlayout>
             </control>
