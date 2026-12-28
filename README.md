@@ -91,6 +91,7 @@ All of these are optional. The skin shows what they add when they're on, and lea
 | Add-on | What it adds here |
 | --- | --- |
 | [MDBList Integration](https://github.com/DanaramaPyjama/mdblist-integration) | Scores, comments, ratings and lists, from Details, the player and the hold-OK menu. OK on someone in the player's cast row opens their page |
+| [Film Nerd](https://github.com/DanaramaPyjama/film-nerd) | How a film was made, who made it and when it came out on disc, from a button on Details |
 | [PyjamaTube](https://github.com/DanaramaPyjama/pyjamatube) | YouTube channels: a button in the glass bar, a row on Home, and a page in the skin's own style |
 | [Stream Badges](https://github.com/DanaramaPyjama/stream-badges) | Picture badges for each version, such as 4K, HDR and Atmos, in place of plain text ones |
 
@@ -182,6 +183,7 @@ It needs the colours `black`, `none`, `clear`, `shade` and `text`, and the fonts
 | Place | File | What to look for |
 | --- | --- | --- |
 | Details: the MDBList button and "You last watched this" | `Details.xml` | `mdblist.title`, `mdblist.seen` |
+| Details: the Film Nerd button | `Details.xml` | `filmnerd.show`, `filmnerd.ready` |
 | Player: the MDBList button and cast row | `Player.xml` | `mdblist.title`, `mdblist.person`, `skimpyextras.people` |
 | Player: the X-Ray button | `Player.xml` | `xray.ready`, `xray.show` |
 | Home: the PyjamaTube button | `Home.xml` | `pyjamatube.ready` |

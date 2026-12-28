@@ -176,6 +176,27 @@
             <onfocus>RunScript(mdblist.seen,$INFO[Page.Id])</onfocus>
             <onclick>RunScript(mdblist.title,$INFO[Page.Id])</onclick>
           </control>
+          <!-- Film Nerd: how the film was made. "ready" is empty when the add-on is off. -->
+          <control type="group">
+            <width>64</width>
+            <height>64</height>
+            <visible>Page.IsLoaded + !Page.IsSeries + !String.IsEmpty(Addon.Info(filmnerd.ready))</visible>
+            <control type="button" id="311">
+              <width>64</width>
+              <height>64</height>
+              <radius>32</radius>
+              <color>fill</color>
+              <focuscolor>focus</focuscolor>
+              <onfocus>RunScript(mdblist.seen,$INFO[Page.Id])</onfocus>
+              <onclick>RunScript(filmnerd.show,$INFO[Page.Id])</onclick>
+            </control>
+            <include content="PlayerPicture">
+              <param name="id" value="311"/>
+              <param name="picture" value="booklet"/>
+              <param name="size" value="36"/>
+              <param name="inset" value="14"/>
+            </include>
+          </control>
         </control>
       </control>
 
