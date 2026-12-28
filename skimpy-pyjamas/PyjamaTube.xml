@@ -133,7 +133,9 @@
       <onleft>noop</onleft>
       <onright>noop</onright>
       <itemlayout width="616" height="430">
+        <include content="PosterGlow592"><param name="art" value="$INFO[ListItem.Art(thumb)]"/><param name="x" value="48"/><param name="y" value="48"/></include>
         <include content="HomeCard">
+          <param name="whiteinstead" value="ListItem.IsSeeAll"/>
           <param name="width" value="592"/>
           <param name="height" value="333"/>
           <param name="x" value="48"/>

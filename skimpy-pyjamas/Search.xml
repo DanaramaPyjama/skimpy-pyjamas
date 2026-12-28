@@ -221,7 +221,9 @@
           <onleft>noop</onleft>
           <onright>noop</onright>
           <itemlayout width="592" height="403">
+            <include content="PosterGlow592"><param name="art" value="$VAR[ResultArt]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
             <param name="width" value="592"/>
             <param name="height" value="333"/>
             <param name="art" value="$VAR[ResultArt]"/>
@@ -319,7 +321,9 @@
           <onleft>noop</onleft>
           <onright>noop</onright>
           <itemlayout width="592" height="403">
+            <include content="PosterGlow592"><param name="art" value="$VAR[ResultArt]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
             <param name="width" value="592"/>
             <param name="height" value="333"/>
             <param name="art" value="$VAR[ResultArt]"/>
@@ -415,7 +419,9 @@
           <onleft>noop</onleft>
           <onright>noop</onright>
           <itemlayout width="160" height="300">
+            <include content="PosterGlowCast"><param name="art" value="$VAR[RowArt]"/><param name="x" value="0"/><param name="y" value="40"/></include>
             <include content="HomeCard">
+              <param name="whiteinstead" value="ListItem.IsSeeAll"/>
               <param name="width" value="160"/>
               <param name="height" value="160"/>
               <param name="art" value="$VAR[RowArt]"/>

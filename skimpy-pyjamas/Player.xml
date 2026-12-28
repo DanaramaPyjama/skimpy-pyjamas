@@ -395,7 +395,9 @@
         <!-- Their details, from the MDBList add-on. -->
         <onclick>RunScript(mdblist.person,$INFO[ListItem.Title])</onclick>
         <itemlayout width="250" height="300">
+          <include content="PosterGlowCast"><param name="art" value="$VAR[RowArt]"/><param name="x" value="45"/><param name="y" value="40"/></include>
           <include content="HomeCard">
+            <param name="whiteinstead" value="ListItem.IsSeeAll"/>
             <param name="width" value="160"/>
             <param name="height" value="160"/>
             <param name="art" value="$VAR[RowArt]"/>
@@ -449,7 +451,9 @@
         <onup>noop</onup>
         <ondown>noop</ondown>
         <itemlayout width="320" height="310">
+          <include content="PosterGlow320"><param name="art" value="$VAR[RowArt]"/><param name="x" value="0"/><param name="y" value="40"/></include>
           <include content="HomeCard">
+            <param name="whiteinstead" value="ListItem.IsSeeAll"/>
             <param name="width" value="320"/>
             <param name="height" value="180"/>
             <param name="art" value="$VAR[RowArt]"/>

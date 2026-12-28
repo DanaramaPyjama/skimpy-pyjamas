@@ -59,7 +59,7 @@ In Settings > Add-ons > Skimpy Pyjamas Extras:
 
 Changes show straight away.
 
-**From the poster** gives each card on Home a glow in its own colours. Other screens use white. It's the most work for your device, so choose a plain colour if Home doesn't scroll smoothly.
+**From the poster** gives each card a glow in its own colours, all through the skin. Filmstrip keeps its own light. It's the most work for your device, so choose a plain colour if scrolling isn't smooth.
 
 ### The Blu-ray shelf
 

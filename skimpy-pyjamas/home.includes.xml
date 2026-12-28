@@ -2318,6 +2318,751 @@
       </control>
     </definition>
   </include>
+  <!-- The same for the other pages: wide cards, chapters in the player, and round pictures of people. -->
+  <include name="PosterGlow592">
+    <param name="art"/>
+    <param name="x" default="0"/>
+    <param name="y"/>
+    <definition>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>592</width>
+        <height>333</height>
+        <visible>ListItem.HasFocus + !ListItem.IsSeeAll + String.IsEqual(Addon.Info(skimpyextras.glow),poster)</visible>
+        <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),on)" effect="fade" start="100" end="30" time="1200" tween="quadratic" easing="inout"/>
+        <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),slow)" effect="fade" start="100" end="30" time="2000" tween="quadratic" easing="inout"/>
+        <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),fast)" effect="fade" start="100" end="30" time="700" tween="quadratic" easing="inout"/>
+        <control type="image">
+          <left>-38</left>
+          <top>-38</top>
+          <width>668</width>
+          <height>409</height>
+          <radius>48</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="1" time="240"/>
+        </control>
+        <control type="image">
+          <left>-34</left>
+          <top>-34</top>
+          <width>660</width>
+          <height>401</height>
+          <radius>44</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="3" time="240"/>
+        </control>
+        <control type="image">
+          <left>-30</left>
+          <top>-30</top>
+          <width>652</width>
+          <height>393</height>
+          <radius>40</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="4" time="240"/>
+        </control>
+        <control type="image">
+          <left>-27</left>
+          <top>-27</top>
+          <width>646</width>
+          <height>387</height>
+          <radius>37</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-24</left>
+          <top>-24</top>
+          <width>640</width>
+          <height>381</height>
+          <radius>34</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-22</left>
+          <top>-22</top>
+          <width>636</width>
+          <height>377</height>
+          <radius>32</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-20</left>
+          <top>-20</top>
+          <width>632</width>
+          <height>373</height>
+          <radius>30</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-18</left>
+          <top>-18</top>
+          <width>628</width>
+          <height>369</height>
+          <radius>28</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="6" time="240"/>
+        </control>
+        <control type="image">
+          <left>-16</left>
+          <top>-16</top>
+          <width>624</width>
+          <height>365</height>
+          <radius>26</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="7" time="240"/>
+        </control>
+        <control type="image">
+          <left>-14</left>
+          <top>-14</top>
+          <width>620</width>
+          <height>361</height>
+          <radius>24</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-12</left>
+          <top>-12</top>
+          <width>616</width>
+          <height>357</height>
+          <radius>22</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="9" time="240"/>
+        </control>
+        <control type="image">
+          <left>-10</left>
+          <top>-10</top>
+          <width>612</width>
+          <height>353</height>
+          <radius>20</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-9</left>
+          <top>-9</top>
+          <width>610</width>
+          <height>351</height>
+          <radius>19</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="6" time="240"/>
+        </control>
+        <control type="image">
+          <left>-8</left>
+          <top>-8</top>
+          <width>608</width>
+          <height>349</height>
+          <radius>18</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="6" time="240"/>
+        </control>
+        <control type="image">
+          <left>-7</left>
+          <top>-7</top>
+          <width>606</width>
+          <height>347</height>
+          <radius>17</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="7" time="240"/>
+        </control>
+        <control type="image">
+          <left>-6</left>
+          <top>-6</top>
+          <width>604</width>
+          <height>345</height>
+          <radius>16</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-5</left>
+          <top>-5</top>
+          <width>602</width>
+          <height>343</height>
+          <radius>15</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-4</left>
+          <top>-4</top>
+          <width>600</width>
+          <height>341</height>
+          <radius>14</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="9" time="240"/>
+        </control>
+        <control type="image">
+          <left>-3</left>
+          <top>-3</top>
+          <width>598</width>
+          <height>339</height>
+          <radius>13</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="11" time="240"/>
+        </control>
+        <control type="image">
+          <left>-2</left>
+          <top>-2</top>
+          <width>596</width>
+          <height>337</height>
+          <radius>12</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="12" time="240"/>
+        </control>
+        <control type="image">
+          <left>-1</left>
+          <top>-1</top>
+          <width>594</width>
+          <height>335</height>
+          <radius>11</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="14" time="240"/>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <include name="PosterGlowCast">
+    <param name="art"/>
+    <param name="x" default="0"/>
+    <param name="y"/>
+    <definition>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>160</width>
+        <height>160</height>
+        <visible>ListItem.HasFocus + !ListItem.IsSeeAll + String.IsEqual(Addon.Info(skimpyextras.glow),poster)</visible>
+        <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),on)" effect="fade" start="100" end="30" time="1200" tween="quadratic" easing="inout"/>
+        <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),slow)" effect="fade" start="100" end="30" time="2000" tween="quadratic" easing="inout"/>
+        <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),fast)" effect="fade" start="100" end="30" time="700" tween="quadratic" easing="inout"/>
+        <control type="image">
+          <left>-38</left>
+          <top>-38</top>
+          <width>236</width>
+          <height>236</height>
+          <radius>118</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="1" time="240"/>
+        </control>
+        <control type="image">
+          <left>-34</left>
+          <top>-34</top>
+          <width>228</width>
+          <height>228</height>
+          <radius>114</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="3" time="240"/>
+        </control>
+        <control type="image">
+          <left>-30</left>
+          <top>-30</top>
+          <width>220</width>
+          <height>220</height>
+          <radius>110</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="4" time="240"/>
+        </control>
+        <control type="image">
+          <left>-27</left>
+          <top>-27</top>
+          <width>214</width>
+          <height>214</height>
+          <radius>107</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-24</left>
+          <top>-24</top>
+          <width>208</width>
+          <height>208</height>
+          <radius>104</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-22</left>
+          <top>-22</top>
+          <width>204</width>
+          <height>204</height>
+          <radius>102</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-20</left>
+          <top>-20</top>
+          <width>200</width>
+          <height>200</height>
+          <radius>100</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-18</left>
+          <top>-18</top>
+          <width>196</width>
+          <height>196</height>
+          <radius>98</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="6" time="240"/>
+        </control>
+        <control type="image">
+          <left>-16</left>
+          <top>-16</top>
+          <width>192</width>
+          <height>192</height>
+          <radius>96</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="7" time="240"/>
+        </control>
+        <control type="image">
+          <left>-14</left>
+          <top>-14</top>
+          <width>188</width>
+          <height>188</height>
+          <radius>94</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-12</left>
+          <top>-12</top>
+          <width>184</width>
+          <height>184</height>
+          <radius>92</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="9" time="240"/>
+        </control>
+        <control type="image">
+          <left>-10</left>
+          <top>-10</top>
+          <width>180</width>
+          <height>180</height>
+          <radius>90</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-9</left>
+          <top>-9</top>
+          <width>178</width>
+          <height>178</height>
+          <radius>89</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="6" time="240"/>
+        </control>
+        <control type="image">
+          <left>-8</left>
+          <top>-8</top>
+          <width>176</width>
+          <height>176</height>
+          <radius>88</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="6" time="240"/>
+        </control>
+        <control type="image">
+          <left>-7</left>
+          <top>-7</top>
+          <width>174</width>
+          <height>174</height>
+          <radius>87</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="7" time="240"/>
+        </control>
+        <control type="image">
+          <left>-6</left>
+          <top>-6</top>
+          <width>172</width>
+          <height>172</height>
+          <radius>86</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-5</left>
+          <top>-5</top>
+          <width>170</width>
+          <height>170</height>
+          <radius>85</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-4</left>
+          <top>-4</top>
+          <width>168</width>
+          <height>168</height>
+          <radius>84</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="9" time="240"/>
+        </control>
+        <control type="image">
+          <left>-3</left>
+          <top>-3</top>
+          <width>166</width>
+          <height>166</height>
+          <radius>83</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="11" time="240"/>
+        </control>
+        <control type="image">
+          <left>-2</left>
+          <top>-2</top>
+          <width>164</width>
+          <height>164</height>
+          <radius>82</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="12" time="240"/>
+        </control>
+        <control type="image">
+          <left>-1</left>
+          <top>-1</top>
+          <width>162</width>
+          <height>162</height>
+          <radius>81</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="14" time="240"/>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <include name="PosterGlow320">
+    <param name="art"/>
+    <param name="x" default="0"/>
+    <param name="y"/>
+    <definition>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>320</width>
+        <height>180</height>
+        <visible>ListItem.HasFocus + !ListItem.IsSeeAll + String.IsEqual(Addon.Info(skimpyextras.glow),poster)</visible>
+        <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),on)" effect="fade" start="100" end="30" time="1200" tween="quadratic" easing="inout"/>
+        <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),slow)" effect="fade" start="100" end="30" time="2000" tween="quadratic" easing="inout"/>
+        <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.beat),fast)" effect="fade" start="100" end="30" time="700" tween="quadratic" easing="inout"/>
+        <control type="image">
+          <left>-38</left>
+          <top>-38</top>
+          <width>396</width>
+          <height>256</height>
+          <radius>48</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="1" time="240"/>
+        </control>
+        <control type="image">
+          <left>-34</left>
+          <top>-34</top>
+          <width>388</width>
+          <height>248</height>
+          <radius>44</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="3" time="240"/>
+        </control>
+        <control type="image">
+          <left>-30</left>
+          <top>-30</top>
+          <width>380</width>
+          <height>240</height>
+          <radius>40</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="4" time="240"/>
+        </control>
+        <control type="image">
+          <left>-27</left>
+          <top>-27</top>
+          <width>374</width>
+          <height>234</height>
+          <radius>37</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-24</left>
+          <top>-24</top>
+          <width>368</width>
+          <height>228</height>
+          <radius>34</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-22</left>
+          <top>-22</top>
+          <width>364</width>
+          <height>224</height>
+          <radius>32</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-20</left>
+          <top>-20</top>
+          <width>360</width>
+          <height>220</height>
+          <radius>30</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="5" time="240"/>
+        </control>
+        <control type="image">
+          <left>-18</left>
+          <top>-18</top>
+          <width>356</width>
+          <height>216</height>
+          <radius>28</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="6" time="240"/>
+        </control>
+        <control type="image">
+          <left>-16</left>
+          <top>-16</top>
+          <width>352</width>
+          <height>212</height>
+          <radius>26</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="7" time="240"/>
+        </control>
+        <control type="image">
+          <left>-14</left>
+          <top>-14</top>
+          <width>348</width>
+          <height>208</height>
+          <radius>24</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-12</left>
+          <top>-12</top>
+          <width>344</width>
+          <height>204</height>
+          <radius>22</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="9" time="240"/>
+        </control>
+        <control type="image">
+          <left>-10</left>
+          <top>-10</top>
+          <width>340</width>
+          <height>200</height>
+          <radius>20</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-9</left>
+          <top>-9</top>
+          <width>338</width>
+          <height>198</height>
+          <radius>19</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="6" time="240"/>
+        </control>
+        <control type="image">
+          <left>-8</left>
+          <top>-8</top>
+          <width>336</width>
+          <height>196</height>
+          <radius>18</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="6" time="240"/>
+        </control>
+        <control type="image">
+          <left>-7</left>
+          <top>-7</top>
+          <width>334</width>
+          <height>194</height>
+          <radius>17</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="7" time="240"/>
+        </control>
+        <control type="image">
+          <left>-6</left>
+          <top>-6</top>
+          <width>332</width>
+          <height>192</height>
+          <radius>16</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-5</left>
+          <top>-5</top>
+          <width>330</width>
+          <height>190</height>
+          <radius>15</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="8" time="240"/>
+        </control>
+        <control type="image">
+          <left>-4</left>
+          <top>-4</top>
+          <width>328</width>
+          <height>188</height>
+          <radius>14</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="9" time="240"/>
+        </control>
+        <control type="image">
+          <left>-3</left>
+          <top>-3</top>
+          <width>326</width>
+          <height>186</height>
+          <radius>13</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="11" time="240"/>
+        </control>
+        <control type="image">
+          <left>-2</left>
+          <top>-2</top>
+          <width>324</width>
+          <height>184</height>
+          <radius>12</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="12" time="240"/>
+        </control>
+        <control type="image">
+          <left>-1</left>
+          <top>-1</top>
+          <width>322</width>
+          <height>182</height>
+          <radius>11</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <blur>24</blur>
+          <animation type="Focus" effect="fade" start="0" end="14" time="240"/>
+        </control>
+      </control>
+    </definition>
+  </include>
 
   <!-- CARD: change "radius" here to make every corner rounder (18 = Cinema) or squarer (0 = square).
        The selected card keeps its size and gets a soft white glow. Its strength is "tileglow" and "tileedge" in colors.xml ("glow" and "glowedge" for cast). -->
