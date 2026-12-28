@@ -72,4 +72,7 @@
   <!-- The Blu-ray shelf -->
   <color name="spinetint">73000000</color>
   <color name="shelfback">FF08090C</color>
+  <!-- The shadow behind the Blu-ray shelf, from "none" to these. -->
+  <color name="shelfshade">80000000</color>
+  <color name="shelfdark">E0000000</color>
 </colors>

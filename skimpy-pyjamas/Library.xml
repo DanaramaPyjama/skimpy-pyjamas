@@ -245,6 +245,29 @@
       <height>1080</height>
       <visible>String.IsEqual(Addon.Info(skimpyextras.library),shelf) + !String.Contains(Page.Title,ollections)</visible>
       <animation type="Conditional" condition="!Control.HasFocus(51) + Integer.IsGreater(Container(60).NumItems,0)" effect="slide" start="0,0" end="0,560" time="400" tween="cubic" easing="out"/>
+      <!-- A shadow behind the whole shelf. It starts 70 above the cases, and shows where one has been taken out. -->
+      <control type="group">
+        <width>1920</width>
+        <height>1080</height>
+        <visible>Integer.IsGreater(Container(51).NumItems,0)</visible>
+        <animation type="Visible" effect="fade" start="0" end="100" time="480"/>
+        <control type="gradient">
+          <top>512</top>
+          <width>1920</width>
+          <height>140</height>
+          <direction>down</direction>
+          <from>none</from>
+          <to>shelfshade</to>
+        </control>
+        <control type="gradient">
+          <top>652</top>
+          <width>1920</width>
+          <height>428</height>
+          <direction>down</direction>
+          <from>shelfshade</from>
+          <to>shelfdark</to>
+        </control>
+      </control>
       <!-- The cases and logos take a second or two to load, so a picture of a plain shelf comes up first, and the real one fades in over it when the
            "skimpyextras" add-on ends the wait. Pressing down shows the real one straight away.
            Until then the real one is at 2%, not 0: Realfin only loads a picture once it's drawn. Under 7 titles there's no plain shelf, as it would be too full. It stays behind the real one: see ShelfItem. -->

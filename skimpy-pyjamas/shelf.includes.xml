@@ -373,13 +373,22 @@
   <include name="ShelfItem">
     <definition>
       <include content="ShelfCopies"/>
-      <!-- The dark behind each case, up to the next one, so together they're one dark shelf with a hole where a case has been taken out.
-           The plain shelf in Library.xml stays behind it all. Where the row loops, Realfin leaves a case out for a frame or two, and that shows instead. -->
+      <!-- The dark behind each case, up to the next one, so together they're one dark shelf. The selected one only has the thin strip beside the next case, so the artwork shows where it was taken out.
+           The plain shelf in Library.xml stays behind it all. Where the row loops, Realfin leaves a case out for a frame or two, and that shows instead. It has a hole at 1251, where the selected case goes, or it would fill the gap. -->
       <control type="image">
         <top>40</top>
         <width>43</width>
         <height>494</height>
         <color>shelfback</color>
+        <visible>!ListItem.HasFocus + !ListItem.IsSelected</visible>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>40</top>
+        <width>3</width>
+        <height>494</height>
+        <color>shelfback</color>
+        <visible>ListItem.HasFocus | ListItem.IsSelected</visible>
       </control>
       <control type="group">
         <width>40</width>
