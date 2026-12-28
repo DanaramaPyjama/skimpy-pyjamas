@@ -48,6 +48,7 @@
         <onclick>SetProperty(menu,$PARAM[menu])</onclick>
         <onclick condition="String.IsEqual(Window.Property(menu),genres)">SetFocus(212)</onclick>
         <onclick condition="String.IsEqual(Window.Property(menu),shows)">SetFocus(213)</onclick>
+        <onclick condition="String.IsEqual(Window.Property(menu),sorts)">SetFocus(214)</onclick>
         <nested/>
       </control>
     </definition>

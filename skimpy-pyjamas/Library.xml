@@ -1,7 +1,8 @@
 <window name="library">
   <defaultcontrol>206</defaultcontrol>
   <onload>ClearProperty(menu)</onload>
-  <onload condition="String.IsEqual(Addon.Info(skimpyextras.library),shelf)">RunScript(skimpyextras.shelf,$INFO[Page.Title])</onload>
+  <!-- Tells Extras which collection this is. It answers with shelf or cards. -->
+  <onload condition="!String.IsEmpty(Addon.Info(skimpyextras.shelves))">RunScript(skimpyextras.shelf,$INFO[Page.Id]|$INFO[Page.Title])</onload>
 
   <background>
     <control type="image"><color>background</color></control>
@@ -42,7 +43,7 @@
   <controls>
     <!-- With the Blu-ray shelf, this sits higher, to clear it. -->
     <control type="group">
-      <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.library),shelf) + !String.Contains(Page.Title,ollections) + !Integer.IsGreater(Container(60).NumItems,0)" effect="slide" start="0,0" end="0,-142" time="0"/>
+      <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.library),az) + !String.Contains(Page.Title,ollections) + !Integer.IsGreater(Container(60).NumItems,0)" effect="slide" start="0,0" end="0,-142" time="0"/>
       <!-- Name, filters and sub-collections. Slides away when you move down into the grid. -->
       <control type="group">
         <animation type="Conditional" condition="Control.HasFocus(50) | Control.HasFocus(51)">
@@ -70,8 +71,8 @@
           <itemgap>24</itemgap>
           <onup>noop</onup>
           <ondown condition="Integer.IsGreater(Container(60).NumItems,0)">SetFocus(60)</ondown>
-          <ondown condition="!Integer.IsGreater(Container(60).NumItems,0) + [!String.IsEqual(Addon.Info(skimpyextras.library),shelf) | String.Contains(Page.Title,ollections)]">SetFocus(50)</ondown>
-          <ondown condition="!Integer.IsGreater(Container(60).NumItems,0) + String.IsEqual(Addon.Info(skimpyextras.library),shelf) + !String.Contains(Page.Title,ollections)">SetFocus(51)</ondown>
+          <ondown condition="!Integer.IsGreater(Container(60).NumItems,0) + [!String.IsEqual(Addon.Info(skimpyextras.library),az) | String.Contains(Page.Title,ollections)]">SetFocus(50)</ondown>
+          <ondown condition="!Integer.IsGreater(Container(60).NumItems,0) + String.IsEqual(Addon.Info(skimpyextras.library),az) + !String.Contains(Page.Title,ollections)">SetFocus(51)</ondown>
           <onleft>noop</onleft>
           <onright>noop</onright>
           <onback>Back</onback>
@@ -85,19 +86,43 @@
             <focuscolor>focus</focuscolor>
             <focusedcolor>onfocus</focusedcolor>
             <label>$LOCALIZE[Shuffle]</label>
+            <onfocus condition="!String.IsEmpty(Addon.Info(skimpyextras.shelves))">RunScript(skimpyextras.page,$INFO[Page.Id]|$INFO[Page.Title])</onfocus>
             <onclick>Shuffle</onclick>
           </control>
           <include content="FilterButton">
             <param name="id" value="203"/>
             <param name="menu" value="genres"/>
             <param name="label" value="$INFO[Page.Genre]"/>
-            <visible>Integer.IsGreater(Container(212).NumItems,1)</visible>
+            <!-- The filters are for the cards, as the shelf has its own list. -->
+            <visible>Integer.IsGreater(Container(212).NumItems,1) + [!String.IsEqual(Addon.Info(skimpyextras.library),az) | String.Contains(Page.Title,ollections)]</visible>
           </include>
           <include content="FilterButton">
             <param name="id" value="204"/>
             <param name="menu" value="shows"/>
             <param name="label" value="$INFO[Page.Show]"/>
+            <visible>[!String.IsEqual(Addon.Info(skimpyextras.library),az) | String.Contains(Page.Title,ollections)]</visible>
           </include>
+          <!-- Realfin's own sort menu, on the pages it can sort. -->
+          <include content="FilterButton">
+            <param name="id" value="205"/>
+            <param name="menu" value="sorts"/>
+            <param name="label" value="$INFO[Page.Sort]"/>
+            <visible>Page.IsSortable + [!String.IsEqual(Addon.Info(skimpyextras.library),az) | String.Contains(Page.Title,ollections)]</visible>
+          </include>
+          <!-- Swaps the Blu-ray shelf and the wide cards, and Extras remembers it for this collection. -->
+          <control type="button" id="207">
+            <width>auto</width>
+            <height>68</height>
+            <radius>34</radius>
+            <textoffsetx>28</textoffsetx>
+            <font>body</font>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>$INFO[Addon.Info(skimpyextras.viewname)]</label>
+            <visible>!String.IsEmpty(Addon.Info(skimpyextras.shelves)) + !String.Contains(Page.Title,ollections)</visible>
+            <onclick>RunScript(skimpyextras.view)</onclick>
+          </control>
         </control>
           <control type="list" id="60">
             <left>24</left>
@@ -109,9 +134,10 @@
             <padding start="24" end="24"/>
             <scrolltime>400</scrolltime>
             <visible>Integer.IsGreater(Container(60).NumItems,0)</visible>
+            <onfocus condition="!String.IsEmpty(Addon.Info(skimpyextras.shelves))">RunScript(skimpyextras.page,$INFO[Page.Id]|$INFO[Page.Title])</onfocus>
             <onup>SetFocus(200)</onup>
-            <ondown condition="[!String.IsEqual(Addon.Info(skimpyextras.library),shelf) | String.Contains(Page.Title,ollections)]">SetFocus(50)</ondown>
-            <ondown condition="String.IsEqual(Addon.Info(skimpyextras.library),shelf) + !String.Contains(Page.Title,ollections)">SetFocus(51)</ondown>
+            <ondown condition="[!String.IsEqual(Addon.Info(skimpyextras.library),az) | String.Contains(Page.Title,ollections)]">SetFocus(50)</ondown>
+            <ondown condition="String.IsEqual(Addon.Info(skimpyextras.library),az) + !String.Contains(Page.Title,ollections)">SetFocus(51)</ondown>
             <onback>SetFocus(200)</onback>
             <onclick>Skin.SetString(folderhero,$INFO[ListItem.Art(fanart)])</onclick>
             <onclick>Select</onclick>
@@ -165,7 +191,7 @@
         <visible>Control.HasFocus(50)</visible>
       </control>
       <control type="panel" id="50">
-        <visible>[!String.IsEqual(Addon.Info(skimpyextras.library),shelf) | String.Contains(Page.Title,ollections)]</visible>
+        <visible>[!String.IsEqual(Addon.Info(skimpyextras.library),az) | String.Contains(Page.Title,ollections)]</visible>
         <left>24</left>
         <top>106</top>
         <width>1872</width>
@@ -243,7 +269,7 @@
     <control type="group">
       <width>1920</width>
       <height>1080</height>
-      <visible>String.IsEqual(Addon.Info(skimpyextras.library),shelf) + !String.Contains(Page.Title,ollections)</visible>
+      <visible>String.IsEqual(Addon.Info(skimpyextras.library),az) + !String.Contains(Page.Title,ollections)</visible>
       <animation type="Conditional" condition="!Control.HasFocus(51) + Integer.IsGreater(Container(60).NumItems,0)" effect="slide" start="0,0" end="0,560" time="400" tween="cubic" easing="out"/>
       <!-- A shadow behind the whole shelf. It starts 70 above the cases, and shows where one has been taken out. -->
       <control type="group">
@@ -337,7 +363,8 @@
               <top>542</top>
               <width>1920</width>
               <height>535</height>
-              <content>library.items</content>
+              <!-- The same titles, in alphabetical order, from Extras. -->
+              <content>Addon(skimpyextras.cases)</content>
               <focusposition>0</focusposition>
               <itemgap>0</itemgap>
               <padding start="1251" end="0"/>
@@ -373,7 +400,7 @@
       <centertop>860</centertop>
       <width>72</width>
       <height>72</height>
-      <visible>Page.IsLoading</visible>
+      <visible>Page.IsLoading | [String.IsEqual(Addon.Info(skimpyextras.library),az) + !String.IsEmpty(Addon.Info(skimpyextras.fetching)) + !String.Contains(Page.Title,ollections)]</visible>
     </control>
 
     <control type="image">
@@ -392,6 +419,12 @@
       <param name="menu" value="shows"/>
       <param name="list" value="library.shows"/>
       <param name="back" value="204"/>
+    </include>
+    <include content="FilterMenu">
+      <param name="id" value="214"/>
+      <param name="menu" value="sorts"/>
+      <param name="list" value="library.sorts"/>
+      <param name="back" value="205"/>
     </include>
   </controls>
 </window>

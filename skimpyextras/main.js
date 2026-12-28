@@ -1,4 +1,4 @@
-// Skimpy Pyjamas Extras 3.3
+// Skimpy Pyjamas Extras 3.7
 // 1. The cast in the player: who's in what's playing. Loaded once for each title.
 let now = null, people = [];
 
@@ -86,7 +86,8 @@ function looks() {
   const is = (id) => app.settings.get(id);
   app.set("rows", ["lean", "wall", "strip"].includes(is("rows")) ? is("rows") : "flat");
   app.set("shape", ["portrait", "landscape"].includes(is("shape")) ? is("shape") : "");
-  app.set("library", is("library") === "shelf" ? "shelf" : "");
+  app.set("shelves", is("library") === "shelf" ? "on" : "");
+  here(true); if (is("library") === "shelf") { learnSoon(); stock(); }
   app.set("small", is("size") === "small" ? "yes" : "");
   app.set("glow", ["blue", "purple", "gold", "cyan", "pink", "mint", "poster"].includes(is("glow")) ? is("glow") : "");
   app.set("plaintext", is("shadows") === false || is("shadows") === "false" ? "yes" : "");
@@ -96,15 +97,134 @@ function looks() {
   saverWait();
 }
 
-// The Blu-ray shelf: "logos" is "wait" while a collection's cases and logos load, and the skin shows a plain shelf until then.
-// The skin runs this when a collection opens. One you've been in already loads faster, so it waits less.
+// The Blu-ray shelf. "library" is "az" when the collection that's open should be one (it was "shelf" up to 3.4, so a skin and an Extras that don't match show cards), and "shelves" is "on" when any can be.
+// A collection's own button comes first, then the settings: films or TV, and collections inside collections.
+const text = (x) => String(x === undefined || x === null ? "" : x).trim(), plain = (x) => text(x).toLowerCase();
+const FOLDER = ["BoxSet", "Folder", "CollectionFolder", "UserView", "Playlist"];
+let views = {}, tree = { at: 0, nodes: {} }, wanted = null, open = null, before = null, learning = false, learnTimer = null;      // { collection: "shelf" or "cards" }, { id: { id, name, up, deep, kind } }
+const recalled = (async () => { try { views = (await app.storage.get("views")) || {}; tree = (await app.storage.get("tree")) || tree; } catch (_) {} here(false); })();
+// Which collection a page is. Realfin gives its name, and its ID if it can. Two can share a name, so then it's the one inside, or around, the page before.
+function which(page) {
+  if (page.id && tree.nodes[page.id]) return tree.nodes[page.id];
+  const same = Object.values(tree.nodes).filter((n) => plain(n.name) === plain(page.title));
+  return same.length < 2 || !before ? same[0] || null : same.find((n) => n.up === before.id) || same.find((n) => n.id === before.up) || same[0];
+}
+const nameOf = (page, node) => (node && node.id) || page.id || "name:" + plain(page.title);
+const chosen = (page, node) => views[nameOf(page, node)] || views["name:" + plain(page.title)];
+function usual(node) {
+  const only = app.settings.get("shelffor"), deep = app.settings.get("shelfdeep");
+  if (!node) return "shelf";
+  if ((deep === false || deep === "false") && node.deep > 1) return "cards";
+  return (only === "film" || only === "tv") && node.kind && node.kind !== only ? "cards" : "shelf";
+}
+// Works out how the open page should look. "fresh" once something that matters has changed
+function here(fresh) {
+  const on = app.settings.get("library") === "shelf";
+  if (!on) { app.set("library", ""); app.set("viewname", ""); return; }
+  if (open && fresh) open.node = open.node || which(open);
+  const look = open ? chosen(open, open.node) || usual(open.node) : "shelf";
+  app.set("library", look === "shelf" ? "az" : ""); app.set("viewname", look === "shelf" ? "Posters" : "Shelf");
+}
+function enter(value) {                                      // "ID|name", or just the name from an older skin
+  const raw = text(value), cut = raw.indexOf("|"), page = { raw, id: cut < 0 ? "" : raw.slice(0, cut).trim(), title: cut < 0 ? raw : raw.slice(cut + 1).trim(), node: null };
+  if (open && open.raw === raw) return false;
+  if (open) before = open.node || before;
+  open = page; page.node = which(page); here(false); stock();
+  if (!page.node && page.id) look(page.id).then((got) => { if (open !== page || !got) return; page.node = { id: page.id, name: page.title, up: "", deep: before ? 2 : 1, kind: got.kind }; here(false); stock(); }, () => {});
+  return true;
+}
+// "logos" is "wait" while a collection's cases and logos load, and the skin shows a plain shelf until then. One you've been in already loads faster, so it waits less.
 const loaded = {};
 let logos = null;
-app.on("shelf", (title) => {
+function wait(title) {
   if (logos !== null) clearTimeout(logos);
   app.set("logos", "wait");
   logos = setTimeout(() => { logos = null; if (title) loaded[title] = true; app.set("logos", ""); }, title && loaded[title] ? 900 : 2000);
+}
+app.on("shelf", (value) => { enter(value); wait(open && open.raw); });      // a collection has opened
+app.on("page", (value) => { if (enter(value)) wait(open.raw); });           // the same, from its buttons, in case coming back doesn't count as opening
+app.on("view", () => {                                       // the button that swaps shelf and cards
+  if (!open) return;
+  const next = (chosen(open, open.node) || usual(open.node)) === "shelf" ? "cards" : "shelf";
+  delete views["name:" + plain(open.title)]; views[nameOf(open, open.node)] = next;
+  if (next === "shelf") wait(open.raw);
+  here(false); stock(); recalled.then(() => app.storage.set("views", views)).catch(() => {});
 });
+
+// What's on the shelf, in alphabetical order unless that's turned off. Realfin can't sort a collection, so this gets the titles and does it.
+const stocks = {}, KEEP = 6, MOST = 1500;                    // { collection: { at, list } }, for the last few opened
+let cases = [], stocking = 0;
+app.list("cases", () => cases);
+const order = (n) => { let k = plain(n); try { k = k.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (_) {} return k.replace(/^(the|an|a)\s+(?=\S)/, "").replace(/^[^a-z0-9\u00c0-\uffff]+/, "").replace(/['\u2019.]/g, "").replace(/\d+/g, (d) => d.padStart(6, "0")); };
+const byName = () => { const x = app.settings.get("shelfaz"); return x !== false && x !== "false"; };
+function arranged(all) {                                     // films and shows only, once each
+  const seen = {}, kept = all.filter((x) => x && x.Id && !FOLDER.includes(x.Type) && !seen[x.Id] && (seen[x.Id] = true));
+  if (!byName()) return kept;
+  return kept.map((x) => [order(x.Name), Number(x.ProductionYear) || 0, x]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1])).map((k) => k[2]);
+}
+async function titles(id) {                                  // everything in a collection, a page at a time
+  const page = async (from) => { const got = await app.jellyfin("/Items", { parentId: id, startIndex: from, limit: 200, fields: "Overview,Genres" }); return { list: (Array.isArray(got) ? got : (got && got.Items) || []), total: Number(got && got.TotalRecordCount) || 0 }; };
+  const first = await page(0), all = first.list.slice(), parts = {}, step = first.list.length; if (!step) return [];
+  const starts = []; for (let i = step; i < Math.min(first.total, MOST); i += step) starts.push(i);
+  let last = step; const work = async () => { for (let i; (i = starts.shift()) !== undefined;) { const p = await page(i); parts[i] = p.list; } };
+  await Promise.all([work(), work(), work()]);
+  Object.keys(parts).map(Number).sort((a, b) => a - b).forEach((i) => { all.push(...parts[i]); last = parts[i].length; });      // they can arrive in any order
+  while (last >= 200 && all.length < MOST) { const p = await page(all.length); last = p.list.length; all.push(...p.list); }      // the server's own count can be too low
+  return all;
+}
+async function stock() {
+  const page = open, now = ++stocking, put = (list) => { cases = arranged(list); app.refresh("cases"); };
+  if (!page || app.get("library") !== "az") { app.set("fetching", ""); return; }
+  const late = () => now !== stocking;
+  const known = (page.node && page.node.id) || page.id, had = known && stocks[known];
+  if (page.stocked !== true || had) put(had ? had.list : []);
+  if (had && Date.now() - had.at < 10 * 60000) { page.stocked = true; app.set("fetching", ""); return; }
+  if (!had) app.set("fetching", "yes");
+  try {
+    let id = known; if (!id) { const node = await locate(page.title); if (late()) return; if (!node) throw new Error("no collection called " + page.title); page.node = node; id = node.id; here(false); if (app.get("library") !== "az") { app.set("fetching", ""); return; } }
+    const list = await titles(id); stocks[id] = { at: Date.now(), list };
+    Object.keys(stocks).sort((a, b) => stocks[b].at - stocks[a].at).slice(KEEP).forEach((k) => delete stocks[k]);
+    if (late()) return;
+    page.stocked = true; app.set("fetching", "");
+    if (!had || had.list.map((x) => x.Id).join() !== list.map((x) => x.Id).join()) { put(list); wait(page.raw); }
+  } catch (x) {
+    if (late()) return;
+    app.set("fetching", ""); if (!had) app.set("library", "");      // better as cards than not at all
+    try { console.log("Shelf: " + String((x && x.message) || x)); } catch (_) {}
+  }
+}
+// A collection that hasn't been learnt yet: learn them now, and stop waiting as soon as it turns up
+function locate(title) {
+  return new Promise((done) => {
+    const end = (n) => { if (wanted && wanted.end === end) wanted = null; done(n || null); };
+    wanted = { title: plain(title), end }; setTimeout(() => end(null), 20000);
+    if (!learning) { learning = true; learn().then(() => end(null), () => end(null)).then(() => { learning = false; }); }
+  });
+}
+
+// How the collections nest, and whether each has more films or TV. Learnt quietly after Realfin starts, then again once a day.
+async function look(id) {
+  const got = await app.jellyfin("/Items", { parentId: id, limit: 200 }), all = (Array.isArray(got) ? got : (got && got.Items) || []).filter(Boolean);
+  const films = all.filter((x) => x.Type === "Movie").length, shows = all.filter((x) => ["Series", "Season", "Episode"].includes(x.Type)).length;
+  return { inside: all.filter((x) => FOLDER.includes(x.Type)), kind: films + shows === 0 ? "" : shows > films ? "tv" : "film" };
+}
+async function learn() {
+  const got = await app.jellyfin("/UserViews"), nodes = {}, todo = [];
+  const add = (x, up, deep) => { if (!x || !x.Id || nodes[x.Id]) return; nodes[x.Id] = { id: x.Id, name: text(x.Name), up, deep, kind: "" }; todo.push(x.Id); if (wanted && plain(x.Name) === wanted.title) wanted.end(nodes[x.Id]); };
+  (Array.isArray(got) ? got : (got && got.Items) || []).filter((v) => !/^(music|books|livetv|homevideos|photos)$/.test((v && v.CollectionType) || "")).forEach((v) => add(v, "", 0));
+  let asked = 0; const work = async () => { for (let id; (id = todo.shift()) && asked < 300;) { asked++; try { const x = await look(id); nodes[id].kind = x.kind; if (nodes[id].deep < 4) x.inside.forEach((c) => add(c, id, nodes[id].deep + 1)); } catch (_) {} } };
+  await work();
+  if (Object.keys(nodes).length) { tree = { at: Date.now(), nodes }; await Promise.resolve(app.storage.set("tree", tree)).catch(() => {}); }
+  try { console.log("Shelf: " + Object.keys(nodes).length + " collections, " + asked + " requests"); } catch (_) {}
+}
+function learnSoon() {
+  if (learnTimer !== null || learning) return;
+  learnTimer = setTimeout(async () => {
+    learnTimer = null; await recalled;
+    if (learning || Date.now() - tree.at < 24 * 3600000) return;
+    learning = true; try { await learn(); } catch (x) { try { console.log("Shelf: " + String((x && x.message) || x)); } catch (_) {} } learning = false;
+  }, 8000);
+}
 
 // 4. The screensaver. When no video has played for a while, the skin covers Home with artwork from Home's own lists.
 // Add-ons can't open a page by themselves, so the skin draws it. This says when, and picks the pictures.

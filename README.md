@@ -48,6 +48,9 @@ In Settings > Add-ons > Skimpy Pyjamas Extras:
 | Card shape | Each row's own, Portrait, Landscape | Every row on Home. A row called YouTube stays landscape |
 | Card size | Large, Small | Flat rows only |
 | Inside a collection | Wide cards, Blu-ray shelf | How the titles are laid out when you open a collection. See below |
+| Blu-ray shelf in alphabetical order | On, Off | Ignores The, A and An. When off, the shelf keeps the collection's own order, as cards always do |
+| Blu-ray shelf for | Films and TV, Films only, TV only | A collection with both counts as whichever it has more of |
+| Shelf for collections inside collections | On, Off | When off, those open as wide cards |
 | Glow colour | White, Blue, Purple, Gold, Cyan, Pink, Mint, From the poster | The glow round the selected card. Filmstrip has its own light |
 | Glow pulse | Slow, Normal, Fast, Still | How quickly the glow breathes |
 | Text shadows | On, Off | Titles and summaries over artwork |
@@ -64,6 +67,9 @@ Set **Inside a collection** to **Blu-ray shelf**, and each title is a case on a 
 
 - A plain shelf comes up first, and the real one follows once its pictures have loaded. That takes about two seconds the first time you open a collection, and less after that.
 - The shelf loops. With 7 to 45 titles, they're repeated to fill the screen.
+- **Posters**, next to Shuffle, swaps that one collection to cards and remembers it, whatever the settings say. **Shelf** swaps it back.
+- The genre and Show filters are only there with cards.
+- It holds up to about 1,500 titles.
 - A page with "Collections" in its name keeps the wide cards, as it lists the collections themselves.
 
 **Some logos are blank?** Realfin can't draw SVG logos. If your server is AIOMetadata, its server settings have **Jellyfin PNG Logo Clients** under Features. Change `infuse` to `infuse, real, unknown, okhttp`, then clear Realfin's cache.
@@ -114,8 +120,12 @@ Its ID is `skimpyextras`. Everything it gives a skin:
 | `Addon.Info(skimpyextras.rows)` | `flat`, `lean`, `wall` or `strip` |
 | `Addon.Info(skimpyextras.shape)` | `portrait`, `landscape`, or empty for each row's own |
 | `Addon.Info(skimpyextras.small)` | Not empty for small cards |
-| `Addon.Info(skimpyextras.library)` | `shelf` for the Blu-ray shelf, or empty for wide cards |
-| `RunScript(skimpyextras.shelf,$INFO[Page.Title])` | Run this when a collection opens. It starts the wait below: 2 seconds, or 0.9 for one that's been open before |
+| `Addon.Info(skimpyextras.library)` | `az` when the open collection should be a shelf, or empty for wide cards |
+| `Addon.Info(skimpyextras.shelves)` | `on` when the Blu-ray shelf is chosen in settings, or empty |
+| `Addon(skimpyextras.cases)` | The titles on the shelf, in order |
+| `Addon.Info(skimpyextras.fetching)` | `yes` while the titles are on their way, or empty |
+| `RunScript(skimpyextras.shelf,$INFO[Page.Id]\|$INFO[Page.Title])` | Run this when a collection opens. It works out the look, gets the titles, and starts the wait below: 2 seconds, or 0.9 for one that's been open before |
+| `RunScript(skimpyextras.view)` | Swaps the open collection between shelf and cards, and remembers it. `Addon.Info(skimpyextras.viewname)` is the button's label |
 | `Addon.Info(skimpyextras.logos)` | `wait` while a collection's pictures load, then empty |
 | `Addon.Info(skimpyextras.glow)` | `blue`, `purple`, `gold`, `cyan`, `pink`, `mint`, `poster`, or empty for white |
 | `Addon.Info(skimpyextras.plaintext)` | Not empty when text shadows are off |

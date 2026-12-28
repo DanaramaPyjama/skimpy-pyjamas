@@ -1,4 +1,4 @@
-<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="3.3" author="DanaramaPyjama" api="1">
+<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="3.7" author="DanaramaPyjama" api="1">
   <summary>For the Skimpy Pyjamas skin: the cast row in the player, the pulsing glow, a screensaver of artwork from Home, and settings for how the skin looks.</summary>
   <page title="Skimpy Pyjamas Extras">
     <row list="people" title="Cast of what you're watching" style="poster"/>
@@ -22,6 +22,13 @@
     <option value="cards" label="Wide cards"/>
     <option value="shelf" label="Blu-ray shelf"/>
   </setting>
+  <setting id="shelffor" type="choice" label="Blu-ray shelf for" description="A collection with both counts as whichever it has more of. The button on a collection's page overrules this." default="both">
+    <option value="both" label="Films and TV"/>
+    <option value="film" label="Films only"/>
+    <option value="tv" label="TV only"/>
+  </setting>
+  <setting id="shelfaz" type="bool" label="Blu-ray shelf in alphabetical order" description="Ignores The, A and An. When off, it keeps the collection's own order, as cards always do." default="true"/>
+  <setting id="shelfdeep" type="bool" label="Shelf for collections inside collections" description="When off, those open as wide cards." default="true"/>
   <setting id="glow" type="choice" label="Glow colour" description="From the poster takes its colours from the selected picture." default="white">
     <option value="white" label="White"/>
     <option value="blue" label="Blue"/>
