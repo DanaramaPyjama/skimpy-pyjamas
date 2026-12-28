@@ -5,56 +5,57 @@
     <value>$INFO[ListItem.Art(fanart)]</value>
   </variable>
   <!-- A Blu-ray case seen from its spine, for the Blu-ray shelf inside a collection: the left edge of the poster as the sleeve, the logo on its side,
-       and case-spine.png over them for the blue plastic. 58 x 411, the same height as the cover. -->
+       and case-spine.png over them for the shading and the blue at each end. 40 x 520, the same height as the cover. -->
   <include name="Spine">
     <definition>
       <control type="group">
         <top>40</top>
-        <width>58</width>
-        <height>411</height>
+        <width>40</width>
+        <height>520</height>
         <control type="image">
-          <width>58</width>
-          <height>411</height>
+          <width>40</width>
+          <height>520</height>
           <radius>4</radius>
           <color>seeall</color>
         </control>
         <!-- The left edge of the front cover, as it would wrap round a real case. It's asked for by Id, as "poster" is a wide picture in some collections. Realfin always crops a picture from its middle, so this is the whole poster in
              a narrow strip that cuts the rest off. With a logo it's under a tint; without one it's all there is, as Realfin can't turn text on its side. -->
         <control type="grouplist">
-          <width>58</width>
-          <height>411</height>
+          <top>15</top>
+          <width>40</width>
+          <height>498</height>
           <orientation>horizontal</orientation>
           <clip>true</clip>
           <visible>!ListItem.IsSeeAll</visible>
           <control type="image">
-            <width>274</width>
-            <height>411</height>
+            <width>332</width>
+            <height>498</height>
             <texture>$INFO[ListItem.Id]|Primary|poster</texture>
             <aspectratio>scale</aspectratio>
             <blur>5</blur>
           </control>
         </control>
         <control type="image">
-          <width>58</width>
-          <height>411</height>
+          <width>40</width>
+          <height>520</height>
           <radius>4</radius>
           <color>spinetint</color>
           <visible>!String.IsEmpty(ListItem.Art(clearlogo))</visible>
         </control>
         <!-- A wide box, centred on the spine, then turned a quarter so the logo reads from top to bottom. -->
         <control type="image">
-          <left>-141</left>
-          <top>171</top>
-          <width>340</width>
-          <height>47</height>
+          <left>-200</left>
+          <top>235</top>
+          <width>440</width>
+          <height>33</height>
           <texture>$INFO[ListItem.Art(clearlogo)]</texture>
           <aspectratio>keep</aspectratio>
           <visible>!String.IsEmpty(ListItem.Art(clearlogo))</visible>
           <animation type="Conditional" condition="ListItem.HasFocus | !ListItem.HasFocus" effect="rotate" start="90" end="90" time="0"/>
         </control>
         <control type="icon">
-          <left>13</left>
-          <top>192</top>
+          <left>4</left>
+          <top>244</top>
           <width>32</width>
           <height>32</height>
           <icon size="32">grid</icon>
@@ -64,20 +65,20 @@
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>58</width>
-          <height>411</height>
+          <width>40</width>
+          <height>520</height>
           <texture>case-spine.png</texture>
         </control>
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>58</width>
-          <height>411</height>
+          <width>40</width>
+          <height>520</height>
           <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-spine.png</texture>
         </control>
         <control type="label">
-          <top>375</top>
-          <width>58</width>
+          <top>487</top>
+          <width>40</width>
           <height>26</height>
           <align>center</align>
           <aligny>center</aligny>
@@ -89,169 +90,278 @@
     </definition>
   </include>
 
-  <!-- One place on the shelf. When it's selected, the case rises out of it, fades, and comes to rest above the shelf as the front cover, at a slight angle. -->
-  <!-- With 7 to 32 titles there'd be gaps at the ends, so each case also draws itself a whole row (titles x 61 pixels) to the left and right,
+  <!-- One place on the shelf. When it's selected, the case rises out of it, fades, and comes to rest above the shelf as the front cover, at a slight angle.
+       The spine is as thick as a real one, 13 mm for a height of 171.5. The front is narrower than the real 135, to fit a whole poster. -->
+  <!-- With 7 to 45 titles there'd be gaps at the ends, so each case also draws itself a whole row (titles x 43 pixels) to the left and right,
        and again beyond that if there are few of them. They're only pictures. Fewer than 7 titles aren't repeated. -->
   <include name="ShelfCopies">
     <definition>
       <control type="group">
-        <width>58</width>
-        <height>452</height>
-        <visible>Integer.IsGreater(Container(51).NumItems,6) + Integer.IsLess(Container(51).NumItems,33)</visible>
+        <width>40</width>
+        <height>561</height>
+        <visible>Integer.IsGreater(Container(51).NumItems,6) + Integer.IsLess(Container(51).NumItems,46)</visible>
         <control type="group">
-          <width>58</width>
-          <height>452</height>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="427,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="488,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="549,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="610,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,11)" effect="slide" start="0,0" end="671,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,12)" effect="slide" start="0,0" end="732,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="793,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="854,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,15)" effect="slide" start="0,0" end="915,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,16)" effect="slide" start="0,0" end="976,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,17)" effect="slide" start="0,0" end="1037,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,18)" effect="slide" start="0,0" end="1098,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,19)" effect="slide" start="0,0" end="1159,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,20)" effect="slide" start="0,0" end="1220,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,21)" effect="slide" start="0,0" end="1281,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,22)" effect="slide" start="0,0" end="1342,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,23)" effect="slide" start="0,0" end="1403,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,24)" effect="slide" start="0,0" end="1464,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,25)" effect="slide" start="0,0" end="1525,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,26)" effect="slide" start="0,0" end="1586,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,27)" effect="slide" start="0,0" end="1647,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,28)" effect="slide" start="0,0" end="1708,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,29)" effect="slide" start="0,0" end="1769,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,30)" effect="slide" start="0,0" end="1830,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,31)" effect="slide" start="0,0" end="1891,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,32)" effect="slide" start="0,0" end="1952,0" time="0"/>
+          <width>40</width>
+          <height>561</height>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="301,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="344,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="387,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="430,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,11)" effect="slide" start="0,0" end="473,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,12)" effect="slide" start="0,0" end="516,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="559,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="602,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,15)" effect="slide" start="0,0" end="645,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,16)" effect="slide" start="0,0" end="688,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,17)" effect="slide" start="0,0" end="731,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,18)" effect="slide" start="0,0" end="774,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,19)" effect="slide" start="0,0" end="817,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,20)" effect="slide" start="0,0" end="860,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,21)" effect="slide" start="0,0" end="903,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,22)" effect="slide" start="0,0" end="946,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,23)" effect="slide" start="0,0" end="989,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,24)" effect="slide" start="0,0" end="1032,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,25)" effect="slide" start="0,0" end="1075,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,26)" effect="slide" start="0,0" end="1118,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,27)" effect="slide" start="0,0" end="1161,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,28)" effect="slide" start="0,0" end="1204,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,29)" effect="slide" start="0,0" end="1247,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,30)" effect="slide" start="0,0" end="1290,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,31)" effect="slide" start="0,0" end="1333,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,32)" effect="slide" start="0,0" end="1376,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,33)" effect="slide" start="0,0" end="1419,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,34)" effect="slide" start="0,0" end="1462,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,35)" effect="slide" start="0,0" end="1505,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,36)" effect="slide" start="0,0" end="1548,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,37)" effect="slide" start="0,0" end="1591,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,38)" effect="slide" start="0,0" end="1634,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,39)" effect="slide" start="0,0" end="1677,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,40)" effect="slide" start="0,0" end="1720,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,41)" effect="slide" start="0,0" end="1763,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,42)" effect="slide" start="0,0" end="1806,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,43)" effect="slide" start="0,0" end="1849,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,44)" effect="slide" start="0,0" end="1892,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,45)" effect="slide" start="0,0" end="1935,0" time="0"/>
           <control type="image">
             <top>40</top>
-            <width>61</width>
-            <height>411</height>
+            <width>43</width>
+            <height>520</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
         </control>
         <control type="group">
-          <width>58</width>
-          <height>452</height>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="-427,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="-488,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="-549,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="-610,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,11)" effect="slide" start="0,0" end="-671,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,12)" effect="slide" start="0,0" end="-732,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="-793,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="-854,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,15)" effect="slide" start="0,0" end="-915,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,16)" effect="slide" start="0,0" end="-976,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,17)" effect="slide" start="0,0" end="-1037,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,18)" effect="slide" start="0,0" end="-1098,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,19)" effect="slide" start="0,0" end="-1159,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,20)" effect="slide" start="0,0" end="-1220,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,21)" effect="slide" start="0,0" end="-1281,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,22)" effect="slide" start="0,0" end="-1342,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,23)" effect="slide" start="0,0" end="-1403,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,24)" effect="slide" start="0,0" end="-1464,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,25)" effect="slide" start="0,0" end="-1525,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,26)" effect="slide" start="0,0" end="-1586,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,27)" effect="slide" start="0,0" end="-1647,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,28)" effect="slide" start="0,0" end="-1708,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,29)" effect="slide" start="0,0" end="-1769,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,30)" effect="slide" start="0,0" end="-1830,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,31)" effect="slide" start="0,0" end="-1891,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,32)" effect="slide" start="0,0" end="-1952,0" time="0"/>
+          <width>40</width>
+          <height>561</height>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="-301,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="-344,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="-387,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="-430,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,11)" effect="slide" start="0,0" end="-473,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,12)" effect="slide" start="0,0" end="-516,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="-559,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="-602,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,15)" effect="slide" start="0,0" end="-645,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,16)" effect="slide" start="0,0" end="-688,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,17)" effect="slide" start="0,0" end="-731,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,18)" effect="slide" start="0,0" end="-774,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,19)" effect="slide" start="0,0" end="-817,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,20)" effect="slide" start="0,0" end="-860,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,21)" effect="slide" start="0,0" end="-903,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,22)" effect="slide" start="0,0" end="-946,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,23)" effect="slide" start="0,0" end="-989,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,24)" effect="slide" start="0,0" end="-1032,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,25)" effect="slide" start="0,0" end="-1075,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,26)" effect="slide" start="0,0" end="-1118,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,27)" effect="slide" start="0,0" end="-1161,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,28)" effect="slide" start="0,0" end="-1204,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,29)" effect="slide" start="0,0" end="-1247,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,30)" effect="slide" start="0,0" end="-1290,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,31)" effect="slide" start="0,0" end="-1333,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,32)" effect="slide" start="0,0" end="-1376,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,33)" effect="slide" start="0,0" end="-1419,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,34)" effect="slide" start="0,0" end="-1462,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,35)" effect="slide" start="0,0" end="-1505,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,36)" effect="slide" start="0,0" end="-1548,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,37)" effect="slide" start="0,0" end="-1591,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,38)" effect="slide" start="0,0" end="-1634,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,39)" effect="slide" start="0,0" end="-1677,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,40)" effect="slide" start="0,0" end="-1720,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,41)" effect="slide" start="0,0" end="-1763,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,42)" effect="slide" start="0,0" end="-1806,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,43)" effect="slide" start="0,0" end="-1849,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,44)" effect="slide" start="0,0" end="-1892,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,45)" effect="slide" start="0,0" end="-1935,0" time="0"/>
           <control type="image">
             <top>40</top>
-            <width>61</width>
-            <height>411</height>
+            <width>43</width>
+            <height>520</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
         </control>
         <control type="group">
-          <width>58</width>
-          <height>452</height>
-          <visible>Integer.IsLess(Container(51).NumItems,21)</visible>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="854,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="976,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="1098,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="1220,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,11)" effect="slide" start="0,0" end="1342,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,12)" effect="slide" start="0,0" end="1464,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="1586,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="1708,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,15)" effect="slide" start="0,0" end="1830,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,16)" effect="slide" start="0,0" end="1952,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,17)" effect="slide" start="0,0" end="2074,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,18)" effect="slide" start="0,0" end="2196,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,19)" effect="slide" start="0,0" end="2318,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,20)" effect="slide" start="0,0" end="2440,0" time="0"/>
+          <width>40</width>
+          <height>561</height>
+          <visible>Integer.IsLess(Container(51).NumItems,30)</visible>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="602,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="688,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="774,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="860,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,11)" effect="slide" start="0,0" end="946,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,12)" effect="slide" start="0,0" end="1032,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="1118,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="1204,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,15)" effect="slide" start="0,0" end="1290,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,16)" effect="slide" start="0,0" end="1376,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,17)" effect="slide" start="0,0" end="1462,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,18)" effect="slide" start="0,0" end="1548,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,19)" effect="slide" start="0,0" end="1634,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,20)" effect="slide" start="0,0" end="1720,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,21)" effect="slide" start="0,0" end="1806,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,22)" effect="slide" start="0,0" end="1892,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,23)" effect="slide" start="0,0" end="1978,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,24)" effect="slide" start="0,0" end="2064,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,25)" effect="slide" start="0,0" end="2150,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,26)" effect="slide" start="0,0" end="2236,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,27)" effect="slide" start="0,0" end="2322,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,28)" effect="slide" start="0,0" end="2408,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,29)" effect="slide" start="0,0" end="2494,0" time="0"/>
           <control type="image">
             <top>40</top>
-            <width>61</width>
-            <height>411</height>
+            <width>43</width>
+            <height>520</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
         </control>
         <control type="group">
-          <width>58</width>
-          <height>452</height>
-          <visible>Integer.IsLess(Container(51).NumItems,21)</visible>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="-854,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="-976,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="-1098,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="-1220,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,11)" effect="slide" start="0,0" end="-1342,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,12)" effect="slide" start="0,0" end="-1464,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="-1586,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="-1708,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,15)" effect="slide" start="0,0" end="-1830,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,16)" effect="slide" start="0,0" end="-1952,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,17)" effect="slide" start="0,0" end="-2074,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,18)" effect="slide" start="0,0" end="-2196,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,19)" effect="slide" start="0,0" end="-2318,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,20)" effect="slide" start="0,0" end="-2440,0" time="0"/>
+          <width>40</width>
+          <height>561</height>
+          <visible>Integer.IsLess(Container(51).NumItems,30)</visible>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="-602,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="-688,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="-774,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="-860,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,11)" effect="slide" start="0,0" end="-946,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,12)" effect="slide" start="0,0" end="-1032,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="-1118,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="-1204,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,15)" effect="slide" start="0,0" end="-1290,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,16)" effect="slide" start="0,0" end="-1376,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,17)" effect="slide" start="0,0" end="-1462,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,18)" effect="slide" start="0,0" end="-1548,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,19)" effect="slide" start="0,0" end="-1634,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,20)" effect="slide" start="0,0" end="-1720,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,21)" effect="slide" start="0,0" end="-1806,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,22)" effect="slide" start="0,0" end="-1892,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,23)" effect="slide" start="0,0" end="-1978,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,24)" effect="slide" start="0,0" end="-2064,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,25)" effect="slide" start="0,0" end="-2150,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,26)" effect="slide" start="0,0" end="-2236,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,27)" effect="slide" start="0,0" end="-2322,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,28)" effect="slide" start="0,0" end="-2408,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,29)" effect="slide" start="0,0" end="-2494,0" time="0"/>
           <control type="image">
             <top>40</top>
-            <width>61</width>
-            <height>411</height>
+            <width>43</width>
+            <height>520</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
         </control>
         <control type="group">
-          <width>58</width>
-          <height>452</height>
-          <visible>Integer.IsLess(Container(51).NumItems,11)</visible>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="1281,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="1464,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="1647,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="1830,0" time="0"/>
+          <width>40</width>
+          <height>561</height>
+          <visible>Integer.IsLess(Container(51).NumItems,15)</visible>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="903,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="1032,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="1161,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="1290,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,11)" effect="slide" start="0,0" end="1419,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,12)" effect="slide" start="0,0" end="1548,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="1677,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="1806,0" time="0"/>
           <control type="image">
             <top>40</top>
-            <width>61</width>
-            <height>411</height>
+            <width>43</width>
+            <height>520</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
         </control>
         <control type="group">
-          <width>58</width>
-          <height>452</height>
-          <visible>Integer.IsLess(Container(51).NumItems,11)</visible>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="-1281,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="-1464,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="-1647,0" time="0"/>
-          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="-1830,0" time="0"/>
+          <width>40</width>
+          <height>561</height>
+          <visible>Integer.IsLess(Container(51).NumItems,15)</visible>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="-903,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="-1032,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="-1161,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,10)" effect="slide" start="0,0" end="-1290,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,11)" effect="slide" start="0,0" end="-1419,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,12)" effect="slide" start="0,0" end="-1548,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="-1677,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="-1806,0" time="0"/>
           <control type="image">
             <top>40</top>
-            <width>61</width>
-            <height>411</height>
+            <width>43</width>
+            <height>520</height>
+            <color>shelfback</color>
+          </control>
+          <include content="Spine"/>
+        </control>
+        <control type="group">
+          <width>40</width>
+          <height>561</height>
+          <visible>Integer.IsLess(Container(51).NumItems,10)</visible>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="1204,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="1376,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="1548,0" time="0"/>
+          <control type="image">
+            <top>40</top>
+            <width>43</width>
+            <height>520</height>
+            <color>shelfback</color>
+          </control>
+          <include content="Spine"/>
+        </control>
+        <control type="group">
+          <width>40</width>
+          <height>561</height>
+          <visible>Integer.IsLess(Container(51).NumItems,10)</visible>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="-1204,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="-1376,0" time="0"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="-1548,0" time="0"/>
+          <control type="image">
+            <top>40</top>
+            <width>43</width>
+            <height>520</height>
+            <color>shelfback</color>
+          </control>
+          <include content="Spine"/>
+        </control>
+        <control type="group">
+          <width>40</width>
+          <height>561</height>
+          <visible>Integer.IsLess(Container(51).NumItems,8)</visible>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="1505,0" time="0"/>
+          <control type="image">
+            <top>40</top>
+            <width>43</width>
+            <height>520</height>
+            <color>shelfback</color>
+          </control>
+          <include content="Spine"/>
+        </control>
+        <control type="group">
+          <width>40</width>
+          <height>561</height>
+          <visible>Integer.IsLess(Container(51).NumItems,8)</visible>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="-1505,0" time="0"/>
+          <control type="image">
+            <top>40</top>
+            <width>43</width>
+            <height>520</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
@@ -267,13 +377,13 @@
            The plain shelf in Library.xml stays behind it all. Where the row loops, Realfin leaves a case out for a frame or two, and that shows instead. -->
       <control type="image">
         <top>40</top>
-        <width>61</width>
-        <height>411</height>
+        <width>43</width>
+        <height>520</height>
         <color>shelfback</color>
       </control>
       <control type="group">
-        <width>58</width>
-        <height>452</height>
+        <width>40</width>
+        <height>561</height>
         <visible>!ListItem.HasFocus + !ListItem.IsSelected</visible>
         <!-- The one you leave settles back down, which makes a small wave when you hold left or right. -->
         <animation type="Unfocus" effect="slide" start="0,-34" end="0,0" time="220" tween="cubic" easing="out"/>
@@ -282,8 +392,8 @@
       <!-- While you're up on the buttons, the one that will be selected sticks out a little. -->
       <control type="group">
         <top>-34</top>
-        <width>58</width>
-        <height>452</height>
+        <width>40</width>
+        <height>561</height>
         <visible>ListItem.IsSelected + !ListItem.HasFocus</visible>
         <animation type="Visible" effect="slide" start="0,34" end="0,0" time="260" tween="cubic" easing="out"/>
         <include content="Spine"/>
@@ -294,35 +404,35 @@
            is already at the end of its animation. "Hidden" and "Unfocus" put everything back at once, ready for next time. -->
       <control type="group">
         <top>-34</top>
-        <width>58</width>
-        <height>452</height>
+        <width>40</width>
+        <height>561</height>
         <visible>ListItem.HasFocus</visible>
-        <animation type="Visible" effect="slide" start="0,0" end="0,-398" time="460" tween="cubic" easing="inout"/>
+        <animation type="Visible" effect="slide" start="0,0" end="0,-502" time="460" tween="cubic" easing="inout"/>
         <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
         <include content="Spine"/>
       </control>
       <control type="group">
-        <left>-108</left>
-        <width>274</width>
-        <height>452</height>
+        <left>-155</left>
+        <width>350</width>
+        <height>561</height>
         <animation type="Focus" effect="fade" start="0" end="100" time="500" tween="cubic" easing="in"/>
         <animation type="Unfocus" effect="fade" start="0" end="0" time="1"/>
         <control type="group">
-          <width>274</width>
-          <height>452</height>
+          <width>350</width>
+          <height>561</height>
           <animation type="Focus" effect="fade" start="0" end="100" time="500" tween="cubic" easing="in"/>
           <animation type="Unfocus" effect="fade" start="0" end="0" time="1"/>
           <!-- The disc, which slides half out from behind the case, turning, as the case comes to rest. -->
           <control type="group">
-            <left>19</left>
-            <top>-304</top>
-            <width>236</width>
-            <height>236</height>
-            <animation type="Focus" effect="slide" start="0,0" end="122,10" time="1300" tween="cubic" easing="inout"/>
+            <left>17</left>
+            <top>-394</top>
+            <width>316</width>
+            <height>316</height>
+            <animation type="Focus" effect="slide" start="0,0" end="155,10" time="1300" tween="cubic" easing="inout"/>
             <animation type="Unfocus" effect="slide" start="0,0" end="0,0" time="1"/>
             <control type="image">
-              <width>236</width>
-              <height>236</height>
+              <width>316</width>
+              <height>316</height>
               <texture>case-disc.png</texture>
               <fadetime>0</fadetime>
               <visible>ListItem.HasFocus</visible>
@@ -330,8 +440,8 @@
               <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
             </control>
             <control type="image">
-              <width>236</width>
-              <height>236</height>
+              <width>316</width>
+              <height>316</height>
               <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-disc.png</texture>
               <fadetime>0</fadetime>
               <visible>ListItem.HasFocus</visible>
@@ -340,30 +450,43 @@
             </control>
           </control>
           <include content="TiltedCard">
-            <param name="width" value="274"/>
-            <param name="height" value="411"/>
+            <param name="width" value="350"/>
+            <param name="height" value="520"/>
             <param name="radius" value="5"/>
-            <param name="y" value="-392"/>
+            <param name="y" value="-496"/>
             <param name="art" value="$VAR[LibraryTall]"/>
-            <!-- Some collections give a wide picture as the poster. This asks for the title's own main picture, which goes over it if there is one. -->
+            <!-- The same poster, blurred, underneath. Only the first 6 show, left of the crease, where the cover turns onto the spine. -->
             <control type="image">
-              <width>274</width>
-              <height>411</height>
-              <radius>5</radius>
+              <top>15</top>
+              <width>332</width>
+              <height>498</height>
+              <texture>$INFO[ListItem.Id]|Primary|poster</texture>
+              <aspectratio>scale</aspectratio>
+              <blur>5</blur>
+              <visible>ListItem.HasFocus</visible>
+              <animation type="Visible" effect="rotate" start="0" end="5" time="800" tween="cubic" easing="inout"/>
+              <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+            </control>
+            <!-- The whole poster, between the blue at the top, the bottom and the side that opens. Asked for by Id, as some collections give a wide picture as the poster. -->
+            <control type="image">
+              <left>6</left>
+              <top>15</top>
+              <width>332</width>
+              <height>498</height>
               <texture>$INFO[ListItem.Id]|Primary|poster</texture>
               <aspectratio>scale</aspectratio>
               <visible>ListItem.HasFocus</visible>
               <animation type="Visible" effect="rotate" start="0" end="5" time="800" tween="cubic" easing="inout"/>
               <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
             </control>
-            <include content="CaseFront"><param name="width" value="274"/></include>
+            <include content="CaseFront"><param name="width" value="350"/></include>
           </include>
         </control>
       </control>
       <!-- The logo, summary and details at the top left of the screen. They're part of the case so they wait for it. -->
       <control type="group">
         <left>-1203</left>
-        <top>-546</top>
+        <top>-474</top>
         <width>860</width>
         <height>513</height>
         <animation type="Focus" effect="fade" start="0" end="100" time="520" tween="cubic" easing="in"/>
@@ -452,18 +575,18 @@
     <definition>
       <control type="image">
         <width>$PARAM[width]</width>
-        <height>411</height>
+        <height>520</height>
         <texture>case-front-$PARAM[width].png</texture>
         <visible>ListItem.HasFocus</visible>
-        <animation type="Visible" effect="rotate" start="0" end="5" time="640" tween="cubic" easing="inout"/>
+        <animation type="Visible" effect="rotate" start="0" end="5" time="800" tween="cubic" easing="inout"/>
         <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
       </control>
       <control type="image">
         <width>$PARAM[width]</width>
-        <height>411</height>
+        <height>520</height>
         <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-front-$PARAM[width].png</texture>
         <visible>ListItem.HasFocus</visible>
-        <animation type="Visible" effect="rotate" start="0" end="5" time="640" tween="cubic" easing="inout"/>
+        <animation type="Visible" effect="rotate" start="0" end="5" time="800" tween="cubic" easing="inout"/>
         <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
       </control>
     </definition>
@@ -493,7 +616,7 @@
           <aspectratio>scale</aspectratio>
           <fadetime>200</fadetime>
           <visible>ListItem.HasFocus</visible>
-          <animation type="Visible" effect="rotate" start="0" end="5" time="640" tween="cubic" easing="inout"/>
+          <animation type="Visible" effect="rotate" start="0" end="5" time="800" tween="cubic" easing="inout"/>
           <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
         </control>
         <control type="group">

@@ -63,7 +63,7 @@ Changes show straight away.
 Set **Inside a collection** to **Blu-ray shelf**, and each title is a case on a shelf, with its logo on the spine. Stop on one and it's pulled out, turns to show its cover, and the disc slides out. Hold left or right to run along the shelf.
 
 - A plain shelf comes up first, and the real one follows once its pictures have loaded. That takes about two seconds the first time you open a collection, and less after that.
-- The shelf loops. With 7 to 32 titles, they're repeated to fill the screen.
+- The shelf loops. With 7 to 45 titles, they're repeated to fill the screen.
 - A page with "Collections" in its name keeps the wide cards, as it lists the collections themselves.
 
 **Some logos are blank?** Realfin can't draw SVG logos. If your server is AIOMetadata, its server settings have **Jellyfin PNG Logo Clients** under Features. Change `infuse` to `infuse, real, unknown, okhttp`, then clear Realfin's cache.
