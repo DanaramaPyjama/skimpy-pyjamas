@@ -144,6 +144,26 @@
         <control type="group">
           <width>56</width>
           <height>56</height>
+          <!-- PyjamaTube: a QR code of the video, to open it on a phone. -->
+          <visible>!Player.IsLibraryItem + !String.IsEmpty(Addon.Info(pyjamatube.qrready))</visible>
+          <control type="button" id="613">
+            <width>56</width>
+            <height>56</height>
+            <radius>28</radius>
+            <color>none</color>
+            <focuscolor>focus</focuscolor>
+            <onclick>RunScript(pyjamatube.qr)</onclick>
+          </control>
+          <include content="PlayerPicture">
+            <param name="id" value="613"/>
+            <param name="picture" value="qr"/>
+            <param name="size" value="40"/>
+            <param name="inset" value="8"/>
+          </include>
+        </control>
+        <control type="group">
+          <width>56</width>
+          <height>56</height>
           <!-- Only for films and series from the library. -->
           <visible>!String.IsEmpty(Addon.Info(mdblist.ready)) + Player.IsLibraryItem</visible>
           <control type="button" id="606">
