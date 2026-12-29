@@ -1,4 +1,4 @@
-// Skimpy Pyjamas Extras 3.9
+// Skimpy Pyjamas Extras 4.2
 // 1. The cast in the player: who's in what's playing. Loaded once for each title.
 let now = null, people = [];
 
@@ -86,6 +86,9 @@ function looks() {
   const is = (id) => app.settings.get(id);
   app.set("rows", ["lean", "wall", "strip"].includes(is("rows")) ? is("rows") : "flat");
   app.set("shape", ["portrait", "landscape"].includes(is("shape")) ? is("shape") : "");
+  app.set("case", is("case") || "blue");
+  app.set("level", is("heights") === false || is("heights") === "false" ? "yes" : "");
+  app.set("nologo", is("pjdisc") === false || is("pjdisc") === "false" ? "yes" : "");
   app.set("shelves", is("library") === "shelf" ? "on" : "");
   here(true); if (is("library") === "shelf") { learnSoon(); stock(); }
   app.set("small", is("size") === "small" ? "yes" : "");

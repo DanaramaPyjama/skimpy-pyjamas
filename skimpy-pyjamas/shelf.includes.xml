@@ -4,25 +4,95 @@
     <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
     <value>$INFO[ListItem.Art(fanart)]</value>
   </variable>
+  <!-- The colour of a case, from Skimpy Pyjamas Extras. For "random" it goes by the title's ID, so a title always has the same one. AIOMetadata's IDs are the
+       title's number and then ffffffff01 (Realfin can put a dash in that), so there it's the last digit of the number. Any other server's IDs are random, so there it's which pairs are in them. -->
+  <variable name="CaseSpine">
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),black)">case-spine-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),clear)">case-spine-clear.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + [String.Contains(ListItem.Id,1ff-ffffff01) | String.Contains(ListItem.Id,3ff-ffffff01) | String.Contains(ListItem.Id,8ff-ffffff01) | String.Contains(ListItem.Id,aff-ffffff01) | String.Contains(ListItem.Id,dff-ffffff01) | String.Contains(ListItem.Id,1ffffffff01) | String.Contains(ListItem.Id,3ffffffff01) | String.Contains(ListItem.Id,8ffffffff01) | String.Contains(ListItem.Id,affffffff01) | String.Contains(ListItem.Id,dffffffff01)]">case-spine-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + [String.Contains(ListItem.Id,0ff-ffffff01) | String.Contains(ListItem.Id,5ff-ffffff01) | String.Contains(ListItem.Id,9ff-ffffff01) | String.Contains(ListItem.Id,cff-ffffff01) | String.Contains(ListItem.Id,eff-ffffff01) | String.Contains(ListItem.Id,0ffffffff01) | String.Contains(ListItem.Id,5ffffffff01) | String.Contains(ListItem.Id,9ffffffff01) | String.Contains(ListItem.Id,cffffffff01) | String.Contains(ListItem.Id,effffffff01)]">case-spine-clear.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + !String.Contains(ListItem.Id,ffffffff01) + !String.Contains(ListItem.Id,ff-ffffff01) + [String.Contains(ListItem.Id,3f) | String.Contains(ListItem.Id,a7) | String.Contains(ListItem.Id,5c)]">case-spine-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + !String.Contains(ListItem.Id,ffffffff01) + !String.Contains(ListItem.Id,ff-ffffff01) + [String.Contains(ListItem.Id,1e) | String.Contains(ListItem.Id,b4) | String.Contains(ListItem.Id,69) | String.Contains(ListItem.Id,d2) | String.Contains(ListItem.Id,8b)]">case-spine-clear.png</value>
+    <value>case-spine-blue.png</value>
+  </variable>
+  <variable name="CaseSpineFile">
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),black)">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-spine-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),clear)">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-spine-clear.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + [String.Contains(ListItem.Id,1ff-ffffff01) | String.Contains(ListItem.Id,3ff-ffffff01) | String.Contains(ListItem.Id,8ff-ffffff01) | String.Contains(ListItem.Id,aff-ffffff01) | String.Contains(ListItem.Id,dff-ffffff01) | String.Contains(ListItem.Id,1ffffffff01) | String.Contains(ListItem.Id,3ffffffff01) | String.Contains(ListItem.Id,8ffffffff01) | String.Contains(ListItem.Id,affffffff01) | String.Contains(ListItem.Id,dffffffff01)]">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-spine-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + [String.Contains(ListItem.Id,0ff-ffffff01) | String.Contains(ListItem.Id,5ff-ffffff01) | String.Contains(ListItem.Id,9ff-ffffff01) | String.Contains(ListItem.Id,cff-ffffff01) | String.Contains(ListItem.Id,eff-ffffff01) | String.Contains(ListItem.Id,0ffffffff01) | String.Contains(ListItem.Id,5ffffffff01) | String.Contains(ListItem.Id,9ffffffff01) | String.Contains(ListItem.Id,cffffffff01) | String.Contains(ListItem.Id,effffffff01)]">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-spine-clear.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + !String.Contains(ListItem.Id,ffffffff01) + !String.Contains(ListItem.Id,ff-ffffff01) + [String.Contains(ListItem.Id,3f) | String.Contains(ListItem.Id,a7) | String.Contains(ListItem.Id,5c)]">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-spine-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + !String.Contains(ListItem.Id,ffffffff01) + !String.Contains(ListItem.Id,ff-ffffff01) + [String.Contains(ListItem.Id,1e) | String.Contains(ListItem.Id,b4) | String.Contains(ListItem.Id,69) | String.Contains(ListItem.Id,d2) | String.Contains(ListItem.Id,8b)]">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-spine-clear.png</value>
+    <value>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-spine-blue.png</value>
+  </variable>
+  <variable name="CaseFrontPicture">
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),black)">case-front-350-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),clear)">case-front-350-clear.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + [String.Contains(ListItem.Id,1ff-ffffff01) | String.Contains(ListItem.Id,3ff-ffffff01) | String.Contains(ListItem.Id,8ff-ffffff01) | String.Contains(ListItem.Id,aff-ffffff01) | String.Contains(ListItem.Id,dff-ffffff01) | String.Contains(ListItem.Id,1ffffffff01) | String.Contains(ListItem.Id,3ffffffff01) | String.Contains(ListItem.Id,8ffffffff01) | String.Contains(ListItem.Id,affffffff01) | String.Contains(ListItem.Id,dffffffff01)]">case-front-350-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + [String.Contains(ListItem.Id,0ff-ffffff01) | String.Contains(ListItem.Id,5ff-ffffff01) | String.Contains(ListItem.Id,9ff-ffffff01) | String.Contains(ListItem.Id,cff-ffffff01) | String.Contains(ListItem.Id,eff-ffffff01) | String.Contains(ListItem.Id,0ffffffff01) | String.Contains(ListItem.Id,5ffffffff01) | String.Contains(ListItem.Id,9ffffffff01) | String.Contains(ListItem.Id,cffffffff01) | String.Contains(ListItem.Id,effffffff01)]">case-front-350-clear.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + !String.Contains(ListItem.Id,ffffffff01) + !String.Contains(ListItem.Id,ff-ffffff01) + [String.Contains(ListItem.Id,3f) | String.Contains(ListItem.Id,a7) | String.Contains(ListItem.Id,5c)]">case-front-350-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + !String.Contains(ListItem.Id,ffffffff01) + !String.Contains(ListItem.Id,ff-ffffff01) + [String.Contains(ListItem.Id,1e) | String.Contains(ListItem.Id,b4) | String.Contains(ListItem.Id,69) | String.Contains(ListItem.Id,d2) | String.Contains(ListItem.Id,8b)]">case-front-350-clear.png</value>
+    <value>case-front-350-blue.png</value>
+  </variable>
+  <variable name="CaseFrontFile">
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),black)">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-front-350-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),clear)">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-front-350-clear.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + [String.Contains(ListItem.Id,1ff-ffffff01) | String.Contains(ListItem.Id,3ff-ffffff01) | String.Contains(ListItem.Id,8ff-ffffff01) | String.Contains(ListItem.Id,aff-ffffff01) | String.Contains(ListItem.Id,dff-ffffff01) | String.Contains(ListItem.Id,1ffffffff01) | String.Contains(ListItem.Id,3ffffffff01) | String.Contains(ListItem.Id,8ffffffff01) | String.Contains(ListItem.Id,affffffff01) | String.Contains(ListItem.Id,dffffffff01)]">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-front-350-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + [String.Contains(ListItem.Id,0ff-ffffff01) | String.Contains(ListItem.Id,5ff-ffffff01) | String.Contains(ListItem.Id,9ff-ffffff01) | String.Contains(ListItem.Id,cff-ffffff01) | String.Contains(ListItem.Id,eff-ffffff01) | String.Contains(ListItem.Id,0ffffffff01) | String.Contains(ListItem.Id,5ffffffff01) | String.Contains(ListItem.Id,9ffffffff01) | String.Contains(ListItem.Id,cffffffff01) | String.Contains(ListItem.Id,effffffff01)]">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-front-350-clear.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + !String.Contains(ListItem.Id,ffffffff01) + !String.Contains(ListItem.Id,ff-ffffff01) + [String.Contains(ListItem.Id,3f) | String.Contains(ListItem.Id,a7) | String.Contains(ListItem.Id,5c)]">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-front-350-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random) + !String.Contains(ListItem.Id,ffffffff01) + !String.Contains(ListItem.Id,ff-ffffff01) + [String.Contains(ListItem.Id,1e) | String.Contains(ListItem.Id,b4) | String.Contains(ListItem.Id,69) | String.Contains(ListItem.Id,d2) | String.Contains(ListItem.Id,8b)]">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-front-350-clear.png</value>
+    <value>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-front-350-blue.png</value>
+  </variable>
+  <variable name="PlainShelf">
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),black)">case-shelf-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),clear)">case-shelf-clear.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random)">case-shelf-random.png</value>
+    <value>case-shelf-blue.png</value>
+  </variable>
+  <variable name="PlainShelfFile">
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),black)">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-shelf-black.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),clear)">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-shelf-clear.png</value>
+    <value condition="String.IsEqual(Addon.Info(skimpyextras.case),random)">file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-shelf-random.png</value>
+    <value>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-shelf-blue.png</value>
+  </variable>
+  <!-- Frosted glass for the ends of a clear case that isn't in front of the sheets in Library.xml: one that sticks out, or any on a shelf that isn't full. A blue or black case covers it. -->
+  <include name="CaseGlass">
+    <param name="when" default="true"/>
+    <definition>
+      <control type="glass">
+        <top>22</top>
+        <width>42</width>
+        <height>512</height>
+        <radius>11</radius>
+        <color>none</color>
+        <visible>[String.IsEqual(Addon.Info(skimpyextras.case),clear) | String.IsEqual(Addon.Info(skimpyextras.case),random)] + $PARAM[when]</visible>
+      </control>
+    </definition>
+  </include>
   <!-- A Blu-ray case seen from its spine, for the Blu-ray shelf inside a collection: the left edge of the poster as the sleeve, the logo on its side,
-       and case-spine.png over them for the shading and the blue at each end. 40 x 494, the same height as the cover. -->
+       and the plastic over them for the shading and the colour at each end. 42 x 516, the same height as the cover. -->
   <include name="Spine">
     <definition>
       <control type="group">
-        <top>40</top>
-        <width>40</width>
-        <height>494</height>
+        <top>18</top>
+        <width>42</width>
+        <height>516</height>
+        <!-- Real cases are never all quite the same height, unless that's turned off in Skimpy Pyjamas Extras. Most are full height, about 1 in 8 is 2 shorter and 1 in 8 is 4 shorter,
+             going by the ID as the colours do, so a title keeps its own. It shrinks round its middle, so it's moved down by half of that to stand level with the rest. -->
+        <animation type="Conditional" condition="String.IsEmpty(Addon.Info(skimpyextras.level)) + [String.Contains(ListItem.Id,8ff-ffffff01) | String.Contains(ListItem.Id,2ff-ffffff01) | String.Contains(ListItem.Id,8ffffffff01) | String.Contains(ListItem.Id,2ffffffff01) | String.Contains(ListItem.Id,91)]" effect="zoom" start="100" end="99.6" time="1"/>
+        <animation type="Conditional" condition="String.IsEmpty(Addon.Info(skimpyextras.level)) + [String.Contains(ListItem.Id,8ff-ffffff01) | String.Contains(ListItem.Id,2ff-ffffff01) | String.Contains(ListItem.Id,8ffffffff01) | String.Contains(ListItem.Id,2ffffffff01) | String.Contains(ListItem.Id,91)]" effect="slide" start="0,0" end="0,1" time="1"/>
+        <animation type="Conditional" condition="String.IsEmpty(Addon.Info(skimpyextras.level)) + [String.Contains(ListItem.Id,9ff-ffffff01) | String.Contains(ListItem.Id,4ff-ffffff01) | String.Contains(ListItem.Id,9ffffffff01) | String.Contains(ListItem.Id,4ffffffff01) | String.Contains(ListItem.Id,c3)]" effect="zoom" start="100" end="99.2" time="1"/>
+        <animation type="Conditional" condition="String.IsEmpty(Addon.Info(skimpyextras.level)) + [String.Contains(ListItem.Id,9ff-ffffff01) | String.Contains(ListItem.Id,4ff-ffffff01) | String.Contains(ListItem.Id,9ffffffff01) | String.Contains(ListItem.Id,4ffffffff01) | String.Contains(ListItem.Id,c3)]" effect="slide" start="0,0" end="0,2" time="1"/>
         <control type="image">
-          <width>40</width>
-          <height>494</height>
-          <radius>4</radius>
+          <top>34</top>
+          <width>42</width>
+          <height>472</height>
           <color>seeall</color>
         </control>
         <!-- The left edge of the front cover, as it would wrap round a real case. It's asked for by Id, as "poster" is a wide picture in some collections. Realfin always crops a picture from its middle, so this is the whole poster in
              a narrow strip that cuts the rest off. With a logo it's under a tint; without one it's all there is, as Realfin can't turn text on its side. -->
         <control type="grouplist">
-          <top>15</top>
-          <width>40</width>
+          <top>34</top>
+          <width>42</width>
           <height>472</height>
           <orientation>horizontal</orientation>
           <clip>true</clip>
@@ -36,16 +106,16 @@
           </control>
         </control>
         <control type="image">
-          <width>40</width>
-          <height>494</height>
-          <radius>4</radius>
+          <top>34</top>
+          <width>42</width>
+          <height>472</height>
           <color>spinetint</color>
           <visible>!String.IsEmpty(ListItem.Art(clearlogo))</visible>
         </control>
         <!-- A wide box, centred on the spine, then turned a quarter so the logo reads from top to bottom. -->
         <control type="image">
-          <left>-189</left>
-          <top>222</top>
+          <left>-188</left>
+          <top>241</top>
           <width>418</width>
           <height>33</height>
           <texture>$INFO[ListItem.Art(clearlogo)]</texture>
@@ -54,37 +124,46 @@
           <animation type="Conditional" condition="ListItem.HasFocus | !ListItem.HasFocus" effect="rotate" start="90" end="90" time="0"/>
         </control>
         <control type="icon">
-          <left>4</left>
-          <top>231</top>
+          <left>5</left>
+          <top>250</top>
           <width>32</width>
           <height>32</height>
           <icon size="32">grid</icon>
           <color>text</color>
           <visible>ListItem.IsSeeAll</visible>
         </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>40</width>
-          <height>494</height>
-          <texture>case-spine.png</texture>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>40</width>
-          <height>494</height>
-          <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-spine.png</texture>
+        <!-- The year, printed on the sleeve: under the plastic, so its light and shade go over it. The sleeve gets darker towards it, so it can be read. -->
+        <control type="gradient">
+          <top>416</top>
+          <width>42</width>
+          <height>90</height>
+          <direction>down</direction>
+          <from>none</from>
+          <to>spinefoot</to>
         </control>
         <control type="label">
-          <top>461</top>
-          <width>40</width>
+          <top>480</top>
+          <width>42</width>
           <height>26</height>
           <align>center</align>
           <aligny>center</aligny>
           <font>spine</font>
-          <textcolor>text</textcolor>
+          <textcolor>spineyear</textcolor>
           <label>$INFO[ListItem.Year]</label>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>42</width>
+          <height>516</height>
+          <texture>$VAR[CaseSpine]</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>42</width>
+          <height>516</height>
+          <texture>$VAR[CaseSpineFile]</texture>
         </control>
       </control>
     </definition>
@@ -143,9 +222,9 @@
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,44)" effect="slide" start="0,0" end="1892,0" time="0"/>
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,45)" effect="slide" start="0,0" end="1935,0" time="0"/>
           <control type="image">
-            <top>40</top>
+            <top>58</top>
             <width>43</width>
-            <height>494</height>
+            <height>466</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
@@ -193,9 +272,9 @@
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,44)" effect="slide" start="0,0" end="-1892,0" time="0"/>
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,45)" effect="slide" start="0,0" end="-1935,0" time="0"/>
           <control type="image">
-            <top>40</top>
+            <top>58</top>
             <width>43</width>
-            <height>494</height>
+            <height>466</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
@@ -228,9 +307,9 @@
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,28)" effect="slide" start="0,0" end="2408,0" time="0"/>
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,29)" effect="slide" start="0,0" end="2494,0" time="0"/>
           <control type="image">
-            <top>40</top>
+            <top>58</top>
             <width>43</width>
-            <height>494</height>
+            <height>466</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
@@ -263,9 +342,9 @@
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,28)" effect="slide" start="0,0" end="-2408,0" time="0"/>
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,29)" effect="slide" start="0,0" end="-2494,0" time="0"/>
           <control type="image">
-            <top>40</top>
+            <top>58</top>
             <width>43</width>
-            <height>494</height>
+            <height>466</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
@@ -283,9 +362,9 @@
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="1677,0" time="0"/>
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="1806,0" time="0"/>
           <control type="image">
-            <top>40</top>
+            <top>58</top>
             <width>43</width>
-            <height>494</height>
+            <height>466</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
@@ -303,9 +382,9 @@
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,13)" effect="slide" start="0,0" end="-1677,0" time="0"/>
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,14)" effect="slide" start="0,0" end="-1806,0" time="0"/>
           <control type="image">
-            <top>40</top>
+            <top>58</top>
             <width>43</width>
-            <height>494</height>
+            <height>466</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
@@ -318,9 +397,9 @@
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="1376,0" time="0"/>
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="1548,0" time="0"/>
           <control type="image">
-            <top>40</top>
+            <top>58</top>
             <width>43</width>
-            <height>494</height>
+            <height>466</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
@@ -333,9 +412,9 @@
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,8)" effect="slide" start="0,0" end="-1376,0" time="0"/>
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,9)" effect="slide" start="0,0" end="-1548,0" time="0"/>
           <control type="image">
-            <top>40</top>
+            <top>58</top>
             <width>43</width>
-            <height>494</height>
+            <height>466</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
@@ -346,9 +425,9 @@
           <visible>Integer.IsLess(Container(51).NumItems,8)</visible>
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="1505,0" time="0"/>
           <control type="image">
-            <top>40</top>
+            <top>58</top>
             <width>43</width>
-            <height>494</height>
+            <height>466</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
@@ -359,9 +438,9 @@
           <visible>Integer.IsLess(Container(51).NumItems,8)</visible>
           <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,7)" effect="slide" start="0,0" end="-1505,0" time="0"/>
           <control type="image">
-            <top>40</top>
+            <top>58</top>
             <width>43</width>
-            <height>494</height>
+            <height>466</height>
             <color>shelfback</color>
           </control>
           <include content="Spine"/>
@@ -373,20 +452,20 @@
   <include name="ShelfItem">
     <definition>
       <include content="ShelfCopies"/>
-      <!-- The dark behind each case, up to the next one, so together they're one dark shelf. The selected one only has the thin strip beside the next case, so the artwork shows where it was taken out.
+      <!-- The dark behind each case, up to the next one, so together they're one dark shelf. It's only as tall as the sleeves, so the artwork shows round the corners of the plastic, and through it if it's clear. The selected one only has the thin strip beside the next case, so the artwork shows where it was taken out.
            The plain shelf in Library.xml stays behind it all. Where the row loops, Realfin leaves a case out for a frame or two, and that shows instead. It has a hole at 1251, where the selected case goes, or it would fill the gap. -->
       <control type="image">
-        <top>40</top>
+        <top>58</top>
         <width>43</width>
-        <height>494</height>
+        <height>466</height>
         <color>shelfback</color>
         <visible>!ListItem.HasFocus + !ListItem.IsSelected</visible>
       </control>
       <control type="image">
-        <left>40</left>
-        <top>40</top>
-        <width>3</width>
-        <height>494</height>
+        <left>42</left>
+        <top>58</top>
+        <width>1</width>
+        <height>466</height>
         <color>shelfback</color>
         <visible>ListItem.HasFocus | ListItem.IsSelected</visible>
       </control>
@@ -396,6 +475,7 @@
         <visible>!ListItem.HasFocus + !ListItem.IsSelected</visible>
         <!-- The one you leave settles back down, which makes a small wave when you hold left or right. -->
         <animation type="Unfocus" effect="slide" start="0,-34" end="0,0" time="220" tween="cubic" easing="out"/>
+        <include content="CaseGlass"><param name="when" value="Integer.IsLess(Container(51).NumItems,7)"/></include>
         <include content="Spine"/>
       </control>
       <!-- While you're up on the buttons, the one that will be selected sticks out a little. -->
@@ -405,6 +485,7 @@
         <height>535</height>
         <visible>ListItem.IsSelected + !ListItem.HasFocus</visible>
         <animation type="Visible" effect="slide" start="0,34" end="0,0" time="260" tween="cubic" easing="out"/>
+        <include content="CaseGlass"/>
         <include content="Spine"/>
       </control>
       <!-- Selected. The case always sticks out a little, with no animation, so there's one up all the time however fast you go. If you stop, it's pulled
@@ -418,6 +499,7 @@
         <visible>ListItem.HasFocus</visible>
         <animation type="Visible" effect="slide" start="0,0" end="0,-504" time="460" tween="cubic" easing="inout"/>
         <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+        <include content="CaseGlass"/>
         <include content="Spine"/>
       </control>
       <control type="group">
@@ -434,7 +516,7 @@
           <!-- The disc, which slides half out from behind the case, turning, as the case comes to rest. -->
           <control type="group">
             <left>17</left>
-            <top>-409</top>
+            <top>-420</top>
             <width>316</width>
             <height>316</height>
             <animation type="Focus" effect="slide" start="0,0" end="155,10" time="1300" tween="cubic" easing="inout"/>
@@ -460,13 +542,23 @@
           </control>
           <include content="TiltedCard">
             <param name="width" value="350"/>
-            <param name="height" value="494"/>
-            <param name="radius" value="5"/>
-            <param name="y" value="-498"/>
+            <param name="height" value="516"/>
+            <param name="radius" value="8"/>
+            <param name="y" value="-520"/>
             <param name="art" value="$VAR[LibraryTall]"/>
+            <!-- Behind the plastic of a clear case: whatever is behind it on the screen, blurred by Realfin. -->
+            <control type="glass">
+              <width>350</width>
+              <height>516</height>
+              <radius>8</radius>
+              <color>none</color>
+              <visible>ListItem.HasFocus + [String.IsEqual(Addon.Info(skimpyextras.case),clear) | String.IsEqual(Addon.Info(skimpyextras.case),random)]</visible>
+              <animation type="Visible" effect="rotate" start="0" end="5" time="800" tween="cubic" easing="inout"/>
+              <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+            </control>
             <!-- The same poster, blurred, underneath. Only the first 6 show, left of the crease, where the cover turns onto the spine. -->
             <control type="image">
-              <top>15</top>
+              <top>34</top>
               <width>332</width>
               <height>472</height>
               <texture>$INFO[ListItem.Id]|Primary|poster</texture>
@@ -479,7 +571,7 @@
             <!-- The whole poster, between the blue at the top, the bottom and the side that opens. Asked for by Id, as some collections give a wide picture as the poster. -->
             <control type="image">
               <left>6</left>
-              <top>15</top>
+              <top>34</top>
               <width>332</width>
               <height>472</height>
               <texture>$INFO[ListItem.Id]|Primary|poster</texture>
@@ -584,17 +676,34 @@
     <definition>
       <control type="image">
         <width>$PARAM[width]</width>
-        <height>494</height>
-        <texture>case-front-$PARAM[width].png</texture>
+        <height>516</height>
+        <texture>$VAR[CaseFrontPicture]</texture>
         <visible>ListItem.HasFocus</visible>
         <animation type="Visible" effect="rotate" start="0" end="5" time="800" tween="cubic" easing="inout"/>
         <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
       </control>
       <control type="image">
         <width>$PARAM[width]</width>
-        <height>494</height>
-        <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-front-$PARAM[width].png</texture>
+        <height>516</height>
+        <texture>$VAR[CaseFrontFile]</texture>
         <visible>ListItem.HasFocus</visible>
+        <animation type="Visible" effect="rotate" start="0" end="5" time="800" tween="cubic" easing="inout"/>
+        <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+      </control>
+      <!-- The logo on the plastic at the top, which can be turned off in Skimpy Pyjamas Extras. As big as the case, so it turns with it. -->
+      <control type="image">
+        <width>$PARAM[width]</width>
+        <height>516</height>
+        <texture>case-logo.png</texture>
+        <visible>ListItem.HasFocus + String.IsEmpty(Addon.Info(skimpyextras.nologo))</visible>
+        <animation type="Visible" effect="rotate" start="0" end="5" time="800" tween="cubic" easing="inout"/>
+        <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+      </control>
+      <control type="image">
+        <width>$PARAM[width]</width>
+        <height>516</height>
+        <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-logo.png</texture>
+        <visible>ListItem.HasFocus + String.IsEmpty(Addon.Info(skimpyextras.nologo))</visible>
         <animation type="Visible" effect="rotate" start="0" end="5" time="800" tween="cubic" easing="inout"/>
         <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
       </control>

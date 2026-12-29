@@ -1,4 +1,4 @@
-<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="3.9" author="DanaramaPyjama" api="1">
+<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="4.2" author="DanaramaPyjama" api="1">
   <summary>For the Skimpy Pyjamas skin: the cast row in the player, the pulsing glow, a screensaver of artwork from Home, and settings for how the skin looks.</summary>
   <page title="Skimpy Pyjamas Extras">
     <row list="people" title="Cast of what you're watching" style="poster"/>
@@ -22,6 +22,14 @@
     <option value="cards" label="Wide cards"/>
     <option value="shelf" label="Blu-ray shelf"/>
   </setting>
+  <setting id="case" type="choice" label="Blu-ray case colour" description="Random gives you some of each. A title always keeps the same one." default="blue">
+    <option value="blue" label="Blue"/>
+    <option value="black" label="Black"/>
+    <option value="clear" label="Clear"/>
+    <option value="random" label="Random"/>
+  </setting>
+  <setting id="pjdisc" type="bool" label="PJ Disc logo on Blu-ray cases" description="Along the top of the case that's pulled out." default="true"/>
+  <setting id="heights" type="bool" label="Slightly different Blu-ray case heights" description="A few cases stand a little shorter than the rest, as on a real shelf." default="true"/>
   <setting id="shelffor" type="choice" label="Blu-ray shelf for" description="A collection with both counts as whichever it has more of. The button on a collection's page overrules this." default="both">
     <option value="both" label="Films and TV"/>
     <option value="film" label="Films only"/>

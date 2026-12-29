@@ -71,6 +71,9 @@
   <color name="datepill">99101115</color>
   <!-- The Blu-ray shelf -->
   <color name="spinetint">73000000</color>
+  <color name="spinefoot">8C000000</color>
+  <color name="spineyear">E0F0EEE8</color>
+  <color name="shelfglass">44000000</color>
   <color name="shelfback">FF08090C</color>
   <!-- The shadow behind the Blu-ray shelf, from "none" to these. -->
   <color name="shelfshade">80000000</color>

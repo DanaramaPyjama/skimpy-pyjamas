@@ -282,7 +282,7 @@
         <visible>Integer.IsGreater(Container(51).NumItems,0)</visible>
         <animation type="Visible" effect="fade" start="0" end="100" time="480"/>
         <control type="gradient">
-          <top>512</top>
+          <top>490</top>
           <width>1920</width>
           <height>140</height>
           <direction>down</direction>
@@ -290,9 +290,9 @@
           <to>shelfshade</to>
         </control>
         <control type="gradient">
-          <top>652</top>
+          <top>630</top>
           <width>1920</width>
-          <height>428</height>
+          <height>450</height>
           <direction>down</direction>
           <from>shelfshade</from>
           <to>shelfdark</to>
@@ -302,21 +302,21 @@
            "skimpyextras" add-on ends the wait. Pressing down shows the real one straight away.
            Until then the real one is at 2%, not 0: Realfin only loads a picture once it's drawn. Under 7 titles there's no plain shelf, as it would be too full. It stays behind the real one: see ShelfItem. -->
       <control type="group">
-        <top>582</top>
+        <top>560</top>
         <width>1920</width>
-        <height>494</height>
+        <height>516</height>
         <visible>Integer.IsGreater(Container(51).NumItems,6)</visible>
         <animation type="Visible" effect="slide" start="0,514" end="0,0" time="480" tween="cubic" easing="out"/>
         <control type="image">
           <width>1920</width>
-          <height>494</height>
-          <texture>case-shelf.png</texture>
+          <height>516</height>
+          <texture>$VAR[PlainShelf]</texture>
           <fadetime>0</fadetime>
         </control>
         <control type="image">
           <width>1920</width>
-          <height>494</height>
-          <texture>file:///sdcard/Android/data/dev.realjf.tv/files/skins/skimpy-pyjamas/case-shelf.png</texture>
+          <height>516</height>
+          <texture>$VAR[PlainShelfFile]</texture>
           <fadetime>0</fadetime>
         </control>
       </control>
@@ -324,6 +324,48 @@
         <width>1920</width>
         <height>1080</height>
         <animation type="Conditional" condition="String.IsEqual(Addon.Info(skimpyextras.logos),wait) + !Control.HasFocus(51) + [Integer.IsEqual(Container(51).NumItems,0) | Integer.IsGreater(Container(51).NumItems,6)]" effect="fade" start="100" end="2" time="500"/>
+        <!-- Behind the plastic of the clear cases: Realfin's frosted glass, which blurs the artwork right behind it. Two sheets do the whole shelf, with a break where the
+             selected case came out. It's tinted to match the shadow behind the shelf, so it doesn't show round the corners. It starts level with the shortest cases, so its edge is hidden, and goes on behind the
+             sleeves, as the plastic comes down further on a short one. Along the bottom the background is one plain colour, so it needs no glass. -->
+        <control type="group">
+          <top>560</top>
+          <width>1920</width>
+          <height>516</height>
+          <visible>Integer.IsGreater(Container(51).NumItems,6)</visible>
+          <animation type="Visible" effect="fade" start="0" end="100" time="500" tween="cubic" easing="in"/>
+          <control type="glass">
+            <left>0</left>
+            <top>4</top>
+            <width>1251</width>
+            <height>36</height>
+            <color>shelfglass</color>
+            <visible>[String.IsEqual(Addon.Info(skimpyextras.case),clear) | String.IsEqual(Addon.Info(skimpyextras.case),random)]</visible>
+          </control>
+          <control type="glass">
+            <left>1294</left>
+            <top>4</top>
+            <width>626</width>
+            <height>36</height>
+            <color>shelfglass</color>
+            <visible>[String.IsEqual(Addon.Info(skimpyextras.case),clear) | String.IsEqual(Addon.Info(skimpyextras.case),random)]</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>506</top>
+            <width>1251</width>
+            <height>10</height>
+            <color>shelfback</color>
+            <visible>[String.IsEqual(Addon.Info(skimpyextras.case),clear) | String.IsEqual(Addon.Info(skimpyextras.case),random)]</visible>
+          </control>
+          <control type="image">
+            <left>1294</left>
+            <top>506</top>
+            <width>626</width>
+            <height>10</height>
+            <color>shelfback</color>
+            <visible>[String.IsEqual(Addon.Info(skimpyextras.case),clear) | String.IsEqual(Addon.Info(skimpyextras.case),random)]</visible>
+          </control>
+        </control>
         <control type="group">
           <width>1920</width>
           <height>1080</height>

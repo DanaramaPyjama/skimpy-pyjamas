@@ -48,6 +48,9 @@ In Settings > Add-ons > Skimpy Pyjamas Extras:
 | Card shape | Each row's own, Portrait, Landscape | Every row on Home. A row called YouTube stays landscape |
 | Card size | Large, Small | Flat rows only |
 | Inside a collection | Wide cards, Blu-ray shelf | How the titles are laid out when you open a collection. See below |
+| Blu-ray case colour | Blue, Black, Clear, Random | Random gives you some of each. A title always keeps the same one |
+| PJ Disc logo on Blu-ray cases | On, Off | Along the top of the case that's pulled out |
+| Slightly different Blu-ray case heights | On, Off | A few cases stand a little shorter than the rest, as on a real shelf |
 | Blu-ray shelf in alphabetical order | On, Off | Ignores The, A and An. When off, the shelf keeps the collection's own order, as cards always do |
 | Blu-ray shelf for | Films and TV, Films only, TV only | A collection with both counts as whichever it has more of |
 | Shelf for collections inside collections | On, Off | When off, those open as wide cards |
