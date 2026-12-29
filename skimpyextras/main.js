@@ -1,4 +1,4 @@
-// Skimpy Pyjamas Extras 3.8
+// Skimpy Pyjamas Extras 3.9
 // 1. The cast in the player: who's in what's playing. Loaded once for each title.
 let now = null, people = [];
 
@@ -166,10 +166,12 @@ async function titles(id) {                                  // everything in a 
   const page = async (from) => { const got = await app.jellyfin("/Items", { parentId: id, startIndex: from, limit: 200, fields: "Overview,Genres" }); return { list: (Array.isArray(got) ? got : (got && got.Items) || []), total: Number(got && got.TotalRecordCount) || 0 }; };
   const first = await page(0), all = first.list.slice(), parts = {}, step = first.list.length; if (!step) return [];
   const starts = []; for (let i = step; i < Math.min(first.total, MOST); i += step) starts.push(i);
-  let last = step; const work = async () => { for (let i; (i = starts.shift()) !== undefined;) { const p = await page(i); parts[i] = p.list; } };
-  await Promise.all([work(), work(), work()]);
-  Object.keys(parts).map(Number).sort((a, b) => a - b).forEach((i) => { all.push(...parts[i]); last = parts[i].length; });      // they can arrive in any order
-  while (last >= 200 && all.length < MOST) { const p = await page(all.length); last = p.list.length; all.push(...p.list); }      // the server's own count can be too low
+  const work = async () => { for (let i; (i = starts.shift()) !== undefined;) { const p = await page(i); parts[i] = p.list; } };
+  let next = step * (starts.length + 1); await Promise.all([work(), work(), work()]);
+  Object.keys(parts).map(Number).sort((a, b) => a - b).forEach((i) => all.push(...parts[i]));      // they can arrive in any order
+  // The server's own count can be too low, and it can send fewer at a time than it's asked for. So only stop once there's nothing new
+  const seen = new Set(all.map((x) => x && x.Id));
+  while (all.length < MOST) { const more = (await page(next).catch(() => ({ list: [] }))).list.filter((x) => x && x.Id && !seen.has(x.Id)); if (!more.length) break; more.forEach((x) => { seen.add(x.Id); all.push(x); }); next += step; }
   return all;
 }
 async function stock() {
