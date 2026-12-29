@@ -380,15 +380,16 @@
         <control type="group">
           <width>1920</width>
           <height>1080</height>
-          <!-- With 5 titles or fewer, Realfin puts the selected case one or more whole rows (titles x 43 pixels) too far left, so the shelf is moved back. It goes by how many cases fit left of the slot, so if the padding below changes, so must these. -->
+          <!-- With 6 titles or fewer, Realfin puts the selected case one or more whole rows (titles x 43 pixels) too far left, so the shelf is moved back. It goes by how many cases show left of the slot, even by a pixel, so if the padding below changes, so must these. -->
           <control type="group">
             <width>1920</width>
             <height>1080</height>
-            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,1)" effect="slide" start="0,0" end="215,0" time="0"/>
-            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,2)" effect="slide" start="0,0" end="172,0" time="0"/>
-            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,3)" effect="slide" start="0,0" end="129,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,1)" effect="slide" start="0,0" end="258,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,2)" effect="slide" start="0,0" end="258,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,3)" effect="slide" start="0,0" end="258,0" time="0"/>
             <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,4)" effect="slide" start="0,0" end="172,0" time="0"/>
             <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,5)" effect="slide" start="0,0" end="215,0" time="0"/>
+            <animation type="Conditional" condition="Integer.IsEqual(Container(51).NumItems,6)" effect="slide" start="0,0" end="258,0" time="0"/>
             <control type="wraplist" id="51">
               <visible>Integer.IsGreater(Container(51).NumItems,0)</visible>
               <animation type="Visible" effect="fade" start="0" end="100" time="500" tween="cubic" easing="in"/>
