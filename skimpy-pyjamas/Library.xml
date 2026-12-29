@@ -267,7 +267,7 @@
 
     <!-- THE BLU-RAY SHELF: used when "Inside a collection" is set to it in Skimpy Pyjamas Extras. Not on the page that lists the collections themselves,
          which is the one with "Collections" in its name. The cases are in shelf.includes.xml.
-         One row that goes round and round, with the selected case always two thirds of the way along: that's the padding, as "focusposition"
+         One row that goes round and round, with the selected case always four fifths of the way along, as faces tend to be nearer the middle of a backdrop: that's the padding, as "focusposition"
          doesn't keep it in place. ShelfCopies in shelf.includes.xml fills the gaps if there are few titles.
          Sub-collections come first, so it waits below them. -->
     <control type="group">
@@ -336,15 +336,15 @@
           <control type="glass">
             <left>0</left>
             <top>4</top>
-            <width>1251</width>
+            <width>1552</width>
             <height>36</height>
             <color>shelfglass</color>
             <visible>[String.IsEqual(Addon.Info(skimpyextras.case),clear) | String.IsEqual(Addon.Info(skimpyextras.case),random)]</visible>
           </control>
           <control type="glass">
-            <left>1294</left>
+            <left>1595</left>
             <top>4</top>
-            <width>626</width>
+            <width>325</width>
             <height>36</height>
             <color>shelfglass</color>
             <visible>[String.IsEqual(Addon.Info(skimpyextras.case),clear) | String.IsEqual(Addon.Info(skimpyextras.case),random)]</visible>
@@ -352,15 +352,15 @@
           <control type="image">
             <left>0</left>
             <top>506</top>
-            <width>1251</width>
+            <width>1552</width>
             <height>10</height>
             <color>shelfback</color>
             <visible>[String.IsEqual(Addon.Info(skimpyextras.case),clear) | String.IsEqual(Addon.Info(skimpyextras.case),random)]</visible>
           </control>
           <control type="image">
-            <left>1294</left>
+            <left>1595</left>
             <top>506</top>
-            <width>626</width>
+            <width>325</width>
             <height>10</height>
             <color>shelfback</color>
             <visible>[String.IsEqual(Addon.Info(skimpyextras.case),clear) | String.IsEqual(Addon.Info(skimpyextras.case),random)]</visible>
@@ -413,7 +413,7 @@
               <content>Addon(skimpyextras.cases)</content>
               <focusposition>0</focusposition>
               <itemgap>0</itemgap>
-              <padding start="1251" end="0"/>
+              <padding start="1552" end="0"/>
               <scrolltime>260</scrolltime>
               <clip>false</clip>
               <onup condition="Integer.IsGreater(Container(60).NumItems,0)">SetFocus(60)</onup>
