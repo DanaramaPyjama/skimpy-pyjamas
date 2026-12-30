@@ -31,6 +31,7 @@
   <color name="shadow">A6000000</color>
   <color name="bar">FFFFFFFF</color>
   <color name="track">59FFFFFF</color>
+  <color name="unwatched">E6821E1E</color>
   <color name="danger">FFFF6961</color>
   <color name="dangerfocus">FFD70015</color>
   <color name="softart">FF6E6E76</color>

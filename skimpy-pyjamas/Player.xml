@@ -256,7 +256,8 @@
         <radius>5</radius>
         <color>dim</color>
         <focuscolor>bar</focuscolor>
-        <trackcolor>track</trackcolor>
+        <trackcolor>unwatched</trackcolor>
+        <chaptergap>4</chaptergap>
         <onup condition="Page.HasSkip">SetFocus(608)</onup>
         <onup condition="!Page.HasSkip">SetFocus(690)</onup>
         <!-- Down: the cast row, from the "skimpyextras" add-on. For PyjamaTube, more from the same channel. Other add-ons' videos have neither. -->
@@ -266,7 +267,7 @@
         <ondown condition="Player.IsLibraryItem + !String.IsEmpty(Addon.Info(skimpyextras.count))">SetFocus(665)</ondown>
         <ondown condition="Player.IsLibraryItem + String.IsEmpty(Addon.Info(skimpyextras.count))">SetFocus(666)</ondown>
       </control>
-      <!-- When the bar is selected: a glowing dot where you are, which moves along with it. -->
+      <!-- When the bar is selected: a glowing dot where you are, which moves along with it. Its right edge is where you are, so it's half its width left of the bar. -->
       <control type="image">
         <top>957</top>
         <width>28</width>
@@ -274,7 +275,7 @@
         <radius>14</radius>
         <color>bar</color>
         <shadow blur="22" y="0">tileglow</shadow>
-        <follow left="80" width="1760">Player.Progress</follow>
+        <follow left="66" width="1760">Player.Progress</follow>
         <visible>Control.HasFocus(1)</visible>
         <animation type="Visible" effect="fade" start="0" end="100" time="160"/>
         <animation type="Hidden" effect="fade" start="100" end="0" time="160"/>
