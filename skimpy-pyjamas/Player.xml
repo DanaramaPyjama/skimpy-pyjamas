@@ -254,7 +254,7 @@
         <width>1760</width>
         <height>10</height>
         <radius>5</radius>
-        <color>dim</color>
+        <color>watchedpart</color>
         <focuscolor>bar</focuscolor>
         <trackcolor>unwatched</trackcolor>
         <chaptergap>4</chaptergap>

@@ -32,6 +32,8 @@
   <color name="bar">FFFFFFFF</color>
   <color name="track">59FFFFFF</color>
   <color name="unwatched">E6821E1E</color>
+  <!-- Solid, as the red is underneath it. -->
+  <color name="watchedpart">FFC4C4C4</color>
   <color name="danger">FFFF6961</color>
   <color name="dangerfocus">FFD70015</color>
   <color name="softart">FF6E6E76</color>
