@@ -1,4 +1,4 @@
-<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="4.2" author="DanaramaPyjama" api="1">
+<addon id="skimpyextras" name="Skimpy Pyjamas Extras" version="4.3" author="DanaramaPyjama" api="1">
   <summary>For the Skimpy Pyjamas skin: the cast row in the player, the pulsing glow, a screensaver of artwork from Home, and settings for how the skin looks.</summary>
   <page title="Skimpy Pyjamas Extras">
     <row list="people" title="Cast of what you're watching" style="poster"/>
