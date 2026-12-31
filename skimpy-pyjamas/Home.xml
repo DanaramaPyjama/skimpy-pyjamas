@@ -1216,112 +1216,14 @@
       </rowlayout>
     </control>
 
-    <!-- Top bar: Realfin's own glass, icons only. -->
-    <control type="group">
-      <left>801</left>
-      <top>42</top>
-      <width>318</width>
-      <height>78</height>
-      <!-- Three icons, or four when the PyjamaTube add-on is on. -->
-      <control type="glass">
-        <left>39</left>
-        <width>240</width>
-        <height>78</height>
-        <radius>24</radius>
-        <color>navglass</color>
-        <visible>String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
-      </control>
-      <control type="image">
-        <left>39</left>
-        <width>240</width>
-        <height>78</height>
-        <radius>24</radius>
-        <border size="1.5">navedge</border>
-        <visible>String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
-      </control>
-      <control type="glass">
-        <width>318</width>
-        <height>78</height>
-        <radius>24</radius>
-        <color>navglass</color>
-        <visible>!String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
-      </control>
-      <control type="image">
-        <width>318</width>
-        <height>78</height>
-        <radius>24</radius>
-        <border size="1.5">navedge</border>
-        <visible>!String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
-      </control>
-      <control type="grouplist" id="900">
-        <visible>String.IsEmpty(Addon.Info(skimpyextras.scene))</visible>
-        <left>6</left>
-        <top>6</top>
-        <width>306</width>
-        <height>66</height>
-        <orientation>horizontal</orientation>
-        <itemgap>6</itemgap>
-        <onup>noop</onup>
-        <ondown>SetFocus(100)</ondown>
-        <onleft>noop</onleft>
-        <onright>noop</onright>
-        <onback>Exit</onback>
-        <control type="group">
-          <width>33</width>
-          <height>66</height>
-          <visible>String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
-        </control>
-        <control type="button" id="901">
-          <onfocus>RunScript(skimpyextras.here)</onfocus>
-          <width>72</width>
-          <height>66</height>
-          <radius>18</radius>
-          <icon size="32">search</icon>
-          <color>none</color>
-          <focuscolor>focus</focuscolor>
-          <textcolor>text</textcolor>
-          <focusedcolor>onfocus</focusedcolor>
-          <onclick>ActivateWindow(search)</onclick>
-        </control>
-        <control type="button" id="902">
-          <onfocus>RunScript(skimpyextras.here)</onfocus>
-          <width>72</width>
-          <height>66</height>
-          <radius>18</radius>
-          <icon size="32">home</icon>
-          <color>fill</color>
-          <focuscolor>focus</focuscolor>
-          <textcolor>text</textcolor>
-          <focusedcolor>onfocus</focusedcolor>
-          <onclick>SetFocus(100)</onclick>
-        </control>
-        <control type="button" id="904">
-          <onfocus>RunScript(skimpyextras.here)</onfocus>
-          <width>72</width>
-          <visible>!String.IsEmpty(Addon.Info(pyjamatube.ready))</visible>
-          <height>66</height>
-          <radius>18</radius>
-          <icon size="32">play</icon>
-          <color>none</color>
-          <focuscolor>focus</focuscolor>
-          <textcolor>text</textcolor>
-          <focusedcolor>onfocus</focusedcolor>
-          <onclick>ActivateWindow(addon.pyjamatube)</onclick>
-        </control>
-        <control type="button" id="903">
-          <onfocus>RunScript(skimpyextras.here)</onfocus>
-          <width>72</width>
-          <height>66</height>
-          <radius>18</radius>
-          <icon size="32">settings</icon>
-          <color>none</color>
-          <focuscolor>focus</focuscolor>
-          <textcolor>text</textcolor>
-          <focusedcolor>onfocus</focusedcolor>
-          <onclick>ActivateWindow(settings)</onclick>
-        </control>
-      </control>
-    </control>
+    <!-- The bar at the top. It's in includes.xml. -->
+    <include content="NavBar">
+      <param name="when" value="String.IsEmpty(Addon.Info(skimpyextras.scene))"/>
+      <param name="home" value="SetFocus(100)"/>
+      <param name="homecolor" value="fill"/>
+      <param name="down" value="SetFocus(100)"/>
+      <param name="back" value="Exit"/>
+    </include>
 
     <!-- The screensaver, over everything. It's in scenes.includes.xml. -->
     <include content="Screensaver"/>

@@ -120,9 +120,9 @@
     <!-- "Checking for new videos", and any problems. -->
     <control type="label">
       <right>48</right>
-      <top>62</top>
-      <width>720</width>
-      <height>38</height>
+      <top>124</top>
+      <width>640</width>
+      <height>34</height>
       <align>right</align>
       <aligny>center</aligny>
       <font>small</font>
@@ -164,9 +164,9 @@
       <padding start="0" end="60"/>
       <scrolltime>250</scrolltime>
       <visible>!String.IsEmpty(Addon.Info(pyjamatube.any))</visible>
-      <onup>SetFocus(911)</onup>
+      <onup>SetFocus(904)</onup>
       <ondown>noop</ondown>
-      <onback>SetFocus(911)</onback>
+      <onback>SetFocus(904)</onback>
       <onleft>noop</onleft>
       <onright>noop</onright>
       <itemlayout width="616" height="430">
@@ -267,48 +267,84 @@
       </itemlayout>
     </control>
 
-    <!-- The same glass bar as Home: search, channels, filter, settings. Each one runs the add-on's own script. -->
+    <!-- The same bar as Home, from includes.xml. Search here is YouTube's. -->
+    <include content="NavBar">
+      <param name="search" value="RunScript(pyjamatube.search)"/>
+      <param name="tube" value="SetFocus(41)"/>
+      <param name="tubecolor" value="fill"/>
+      <param name="down" value="SetFocus(41)"/>
+      <param name="downwhen" value="!String.IsEmpty(Addon.Info(pyjamatube.any))"/>
+      <param name="right" value="SetFocus(910)"/>
+    </include>
+
+    <!-- PyjamaTube's own buttons, top right: channels, filter, video settings. The glass is as wide as the buttons there are: all three, two before any channel is followed,
+         or only settings to begin with. -->
     <control type="group">
-      <left>801</left>
+      <left>1632</left>
       <top>42</top>
-      <width>318</width>
+      <width>240</width>
       <height>78</height>
       <control type="glass">
-        <width>318</width>
+        <left>0</left>
+        <width>240</width>
         <height>78</height>
         <radius>24</radius>
         <color>navglass</color>
+        <visible>!String.IsEmpty(Addon.Info(pyjamatube.hasfollowed)) + !String.IsEmpty(Addon.Info(pyjamatube.canfilter))</visible>
       </control>
       <control type="image">
-        <width>318</width>
+        <left>0</left>
+        <width>240</width>
         <height>78</height>
         <radius>24</radius>
         <border size="1.5">navedge</border>
+        <visible>!String.IsEmpty(Addon.Info(pyjamatube.hasfollowed)) + !String.IsEmpty(Addon.Info(pyjamatube.canfilter))</visible>
+      </control>
+      <control type="glass">
+        <left>78</left>
+        <width>162</width>
+        <height>78</height>
+        <radius>24</radius>
+        <color>navglass</color>
+        <visible>String.IsEmpty(Addon.Info(pyjamatube.hasfollowed)) + !String.IsEmpty(Addon.Info(pyjamatube.canfilter))</visible>
+      </control>
+      <control type="image">
+        <left>78</left>
+        <width>162</width>
+        <height>78</height>
+        <radius>24</radius>
+        <border size="1.5">navedge</border>
+        <visible>String.IsEmpty(Addon.Info(pyjamatube.hasfollowed)) + !String.IsEmpty(Addon.Info(pyjamatube.canfilter))</visible>
+      </control>
+      <control type="glass">
+        <left>156</left>
+        <width>84</width>
+        <height>78</height>
+        <radius>24</radius>
+        <color>navglass</color>
+        <visible>String.IsEmpty(Addon.Info(pyjamatube.canfilter))</visible>
+      </control>
+      <control type="image">
+        <left>156</left>
+        <width>84</width>
+        <height>78</height>
+        <radius>24</radius>
+        <border size="1.5">navedge</border>
+        <visible>String.IsEmpty(Addon.Info(pyjamatube.canfilter))</visible>
       </control>
       <control type="grouplist" id="910">
         <left>6</left>
         <top>6</top>
-        <width>306</width>
+        <width>228</width>
         <height>66</height>
         <orientation>horizontal</orientation>
-        <align>center</align>
+        <align>right</align>
         <itemgap>6</itemgap>
         <onup>noop</onup>
         <ondown condition="!String.IsEmpty(Addon.Info(pyjamatube.any))">SetFocus(41)</ondown>
         <ondown condition="String.IsEmpty(Addon.Info(pyjamatube.any))">noop</ondown>
-        <onleft>noop</onleft>
+        <onleft>SetFocus(903)</onleft>
         <onright>noop</onright>
-        <control type="button" id="911">
-          <width>72</width>
-          <height>66</height>
-          <radius>18</radius>
-          <icon size="32">search</icon>
-          <color>none</color>
-          <focuscolor>focus</focuscolor>
-          <textcolor>text</textcolor>
-          <focusedcolor>onfocus</focusedcolor>
-          <onclick>RunScript(pyjamatube.search)</onclick>
-        </control>
         <control type="button" id="912">
           <width>72</width>
           <height>66</height>
@@ -337,7 +373,7 @@
           <width>72</width>
           <height>66</height>
           <radius>18</radius>
-          <icon size="32">settings</icon>
+          <icon size="32">sliders</icon>
           <color>none</color>
           <focuscolor>focus</focuscolor>
           <textcolor>text</textcolor>
