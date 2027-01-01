@@ -346,7 +346,7 @@
           <top>-38</top>
           <width>780</width>
           <height>472</height>
-          <radius>48</radius>
+          <radius>44</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -357,7 +357,7 @@
           <top>-34</top>
           <width>772</width>
           <height>464</height>
-          <radius>44</radius>
+          <radius>40</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -368,7 +368,7 @@
           <top>-30</top>
           <width>764</width>
           <height>456</height>
-          <radius>40</radius>
+          <radius>36</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -379,7 +379,7 @@
           <top>-27</top>
           <width>758</width>
           <height>450</height>
-          <radius>37</radius>
+          <radius>33</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -390,7 +390,7 @@
           <top>-24</top>
           <width>752</width>
           <height>444</height>
-          <radius>34</radius>
+          <radius>30</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -401,7 +401,7 @@
           <top>-22</top>
           <width>748</width>
           <height>440</height>
-          <radius>32</radius>
+          <radius>28</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -412,7 +412,7 @@
           <top>-20</top>
           <width>744</width>
           <height>436</height>
-          <radius>30</radius>
+          <radius>26</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -423,7 +423,7 @@
           <top>-18</top>
           <width>740</width>
           <height>432</height>
-          <radius>28</radius>
+          <radius>24</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -434,7 +434,7 @@
           <top>-16</top>
           <width>736</width>
           <height>428</height>
-          <radius>26</radius>
+          <radius>22</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -445,7 +445,7 @@
           <top>-14</top>
           <width>732</width>
           <height>424</height>
-          <radius>24</radius>
+          <radius>20</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -456,7 +456,7 @@
           <top>-12</top>
           <width>728</width>
           <height>420</height>
-          <radius>22</radius>
+          <radius>18</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -467,7 +467,7 @@
           <top>-10</top>
           <width>724</width>
           <height>416</height>
-          <radius>20</radius>
+          <radius>16</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -478,7 +478,7 @@
           <top>-9</top>
           <width>722</width>
           <height>414</height>
-          <radius>19</radius>
+          <radius>15</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -489,7 +489,7 @@
           <top>-8</top>
           <width>720</width>
           <height>412</height>
-          <radius>18</radius>
+          <radius>14</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -500,7 +500,7 @@
           <top>-7</top>
           <width>718</width>
           <height>410</height>
-          <radius>17</radius>
+          <radius>13</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -511,7 +511,7 @@
           <top>-6</top>
           <width>716</width>
           <height>408</height>
-          <radius>16</radius>
+          <radius>12</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -522,7 +522,7 @@
           <top>-5</top>
           <width>714</width>
           <height>406</height>
-          <radius>15</radius>
+          <radius>11</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -533,7 +533,7 @@
           <top>-4</top>
           <width>712</width>
           <height>404</height>
-          <radius>14</radius>
+          <radius>10</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -544,7 +544,7 @@
           <top>-3</top>
           <width>710</width>
           <height>402</height>
-          <radius>13</radius>
+          <radius>9</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -555,7 +555,7 @@
           <top>-2</top>
           <width>708</width>
           <height>400</height>
-          <radius>12</radius>
+          <radius>8</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -566,7 +566,7 @@
           <top>-1</top>
           <width>706</width>
           <height>398</height>
-          <radius>11</radius>
+          <radius>7</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -595,7 +595,7 @@
           <top>-38</top>
           <width>340</width>
           <height>472</height>
-          <radius>48</radius>
+          <radius>44</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -606,7 +606,7 @@
           <top>-34</top>
           <width>332</width>
           <height>464</height>
-          <radius>44</radius>
+          <radius>40</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -617,7 +617,7 @@
           <top>-30</top>
           <width>324</width>
           <height>456</height>
-          <radius>40</radius>
+          <radius>36</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -628,7 +628,7 @@
           <top>-27</top>
           <width>318</width>
           <height>450</height>
-          <radius>37</radius>
+          <radius>33</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -639,7 +639,7 @@
           <top>-24</top>
           <width>312</width>
           <height>444</height>
-          <radius>34</radius>
+          <radius>30</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -650,7 +650,7 @@
           <top>-22</top>
           <width>308</width>
           <height>440</height>
-          <radius>32</radius>
+          <radius>28</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -661,7 +661,7 @@
           <top>-20</top>
           <width>304</width>
           <height>436</height>
-          <radius>30</radius>
+          <radius>26</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -672,7 +672,7 @@
           <top>-18</top>
           <width>300</width>
           <height>432</height>
-          <radius>28</radius>
+          <radius>24</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -683,7 +683,7 @@
           <top>-16</top>
           <width>296</width>
           <height>428</height>
-          <radius>26</radius>
+          <radius>22</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -694,7 +694,7 @@
           <top>-14</top>
           <width>292</width>
           <height>424</height>
-          <radius>24</radius>
+          <radius>20</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -705,7 +705,7 @@
           <top>-12</top>
           <width>288</width>
           <height>420</height>
-          <radius>22</radius>
+          <radius>18</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -716,7 +716,7 @@
           <top>-10</top>
           <width>284</width>
           <height>416</height>
-          <radius>20</radius>
+          <radius>16</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -727,7 +727,7 @@
           <top>-9</top>
           <width>282</width>
           <height>414</height>
-          <radius>19</radius>
+          <radius>15</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -738,7 +738,7 @@
           <top>-8</top>
           <width>280</width>
           <height>412</height>
-          <radius>18</radius>
+          <radius>14</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -749,7 +749,7 @@
           <top>-7</top>
           <width>278</width>
           <height>410</height>
-          <radius>17</radius>
+          <radius>13</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -760,7 +760,7 @@
           <top>-6</top>
           <width>276</width>
           <height>408</height>
-          <radius>16</radius>
+          <radius>12</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -771,7 +771,7 @@
           <top>-5</top>
           <width>274</width>
           <height>406</height>
-          <radius>15</radius>
+          <radius>11</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -782,7 +782,7 @@
           <top>-4</top>
           <width>272</width>
           <height>404</height>
-          <radius>14</radius>
+          <radius>10</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -793,7 +793,7 @@
           <top>-3</top>
           <width>270</width>
           <height>402</height>
-          <radius>13</radius>
+          <radius>9</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -804,7 +804,7 @@
           <top>-2</top>
           <width>268</width>
           <height>400</height>
-          <radius>12</radius>
+          <radius>8</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -815,7 +815,7 @@
           <top>-1</top>
           <width>266</width>
           <height>398</height>
-          <radius>11</radius>
+          <radius>7</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -844,7 +844,7 @@
           <top>-38</top>
           <width>676</width>
           <height>414</height>
-          <radius>48</radius>
+          <radius>44</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -855,7 +855,7 @@
           <top>-34</top>
           <width>668</width>
           <height>406</height>
-          <radius>44</radius>
+          <radius>40</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -866,7 +866,7 @@
           <top>-30</top>
           <width>660</width>
           <height>398</height>
-          <radius>40</radius>
+          <radius>36</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -877,7 +877,7 @@
           <top>-27</top>
           <width>654</width>
           <height>392</height>
-          <radius>37</radius>
+          <radius>33</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -888,7 +888,7 @@
           <top>-24</top>
           <width>648</width>
           <height>386</height>
-          <radius>34</radius>
+          <radius>30</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -899,7 +899,7 @@
           <top>-22</top>
           <width>644</width>
           <height>382</height>
-          <radius>32</radius>
+          <radius>28</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -910,7 +910,7 @@
           <top>-20</top>
           <width>640</width>
           <height>378</height>
-          <radius>30</radius>
+          <radius>26</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -921,7 +921,7 @@
           <top>-18</top>
           <width>636</width>
           <height>374</height>
-          <radius>28</radius>
+          <radius>24</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -932,7 +932,7 @@
           <top>-16</top>
           <width>632</width>
           <height>370</height>
-          <radius>26</radius>
+          <radius>22</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -943,7 +943,7 @@
           <top>-14</top>
           <width>628</width>
           <height>366</height>
-          <radius>24</radius>
+          <radius>20</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -954,7 +954,7 @@
           <top>-12</top>
           <width>624</width>
           <height>362</height>
-          <radius>22</radius>
+          <radius>18</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -965,7 +965,7 @@
           <top>-10</top>
           <width>620</width>
           <height>358</height>
-          <radius>20</radius>
+          <radius>16</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -976,7 +976,7 @@
           <top>-9</top>
           <width>618</width>
           <height>356</height>
-          <radius>19</radius>
+          <radius>15</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -987,7 +987,7 @@
           <top>-8</top>
           <width>616</width>
           <height>354</height>
-          <radius>18</radius>
+          <radius>14</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -998,7 +998,7 @@
           <top>-7</top>
           <width>614</width>
           <height>352</height>
-          <radius>17</radius>
+          <radius>13</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1009,7 +1009,7 @@
           <top>-6</top>
           <width>612</width>
           <height>350</height>
-          <radius>16</radius>
+          <radius>12</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1020,7 +1020,7 @@
           <top>-5</top>
           <width>610</width>
           <height>348</height>
-          <radius>15</radius>
+          <radius>11</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1031,7 +1031,7 @@
           <top>-4</top>
           <width>608</width>
           <height>346</height>
-          <radius>14</radius>
+          <radius>10</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1042,7 +1042,7 @@
           <top>-3</top>
           <width>606</width>
           <height>344</height>
-          <radius>13</radius>
+          <radius>9</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1053,7 +1053,7 @@
           <top>-2</top>
           <width>604</width>
           <height>342</height>
-          <radius>12</radius>
+          <radius>8</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1064,7 +1064,7 @@
           <top>-1</top>
           <width>602</width>
           <height>340</height>
-          <radius>11</radius>
+          <radius>7</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1093,7 +1093,7 @@
           <top>-38</top>
           <width>316</width>
           <height>436</height>
-          <radius>48</radius>
+          <radius>44</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1104,7 +1104,7 @@
           <top>-34</top>
           <width>308</width>
           <height>428</height>
-          <radius>44</radius>
+          <radius>40</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1115,7 +1115,7 @@
           <top>-30</top>
           <width>300</width>
           <height>420</height>
-          <radius>40</radius>
+          <radius>36</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1126,7 +1126,7 @@
           <top>-27</top>
           <width>294</width>
           <height>414</height>
-          <radius>37</radius>
+          <radius>33</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1137,7 +1137,7 @@
           <top>-24</top>
           <width>288</width>
           <height>408</height>
-          <radius>34</radius>
+          <radius>30</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1148,7 +1148,7 @@
           <top>-22</top>
           <width>284</width>
           <height>404</height>
-          <radius>32</radius>
+          <radius>28</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1159,7 +1159,7 @@
           <top>-20</top>
           <width>280</width>
           <height>400</height>
-          <radius>30</radius>
+          <radius>26</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1170,7 +1170,7 @@
           <top>-18</top>
           <width>276</width>
           <height>396</height>
-          <radius>28</radius>
+          <radius>24</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1181,7 +1181,7 @@
           <top>-16</top>
           <width>272</width>
           <height>392</height>
-          <radius>26</radius>
+          <radius>22</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1192,7 +1192,7 @@
           <top>-14</top>
           <width>268</width>
           <height>388</height>
-          <radius>24</radius>
+          <radius>20</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1203,7 +1203,7 @@
           <top>-12</top>
           <width>264</width>
           <height>384</height>
-          <radius>22</radius>
+          <radius>18</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1214,7 +1214,7 @@
           <top>-10</top>
           <width>260</width>
           <height>380</height>
-          <radius>20</radius>
+          <radius>16</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1225,7 +1225,7 @@
           <top>-9</top>
           <width>258</width>
           <height>378</height>
-          <radius>19</radius>
+          <radius>15</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1236,7 +1236,7 @@
           <top>-8</top>
           <width>256</width>
           <height>376</height>
-          <radius>18</radius>
+          <radius>14</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1247,7 +1247,7 @@
           <top>-7</top>
           <width>254</width>
           <height>374</height>
-          <radius>17</radius>
+          <radius>13</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1258,7 +1258,7 @@
           <top>-6</top>
           <width>252</width>
           <height>372</height>
-          <radius>16</radius>
+          <radius>12</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1269,7 +1269,7 @@
           <top>-5</top>
           <width>250</width>
           <height>370</height>
-          <radius>15</radius>
+          <radius>11</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1280,7 +1280,7 @@
           <top>-4</top>
           <width>248</width>
           <height>368</height>
-          <radius>14</radius>
+          <radius>10</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1291,7 +1291,7 @@
           <top>-3</top>
           <width>246</width>
           <height>366</height>
-          <radius>13</radius>
+          <radius>9</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1302,7 +1302,7 @@
           <top>-2</top>
           <width>244</width>
           <height>364</height>
-          <radius>12</radius>
+          <radius>8</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1313,7 +1313,7 @@
           <top>-1</top>
           <width>242</width>
           <height>362</height>
-          <radius>11</radius>
+          <radius>7</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1342,7 +1342,7 @@
           <top>-38</top>
           <width>646</width>
           <height>397</height>
-          <radius>48</radius>
+          <radius>44</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1353,7 +1353,7 @@
           <top>-34</top>
           <width>638</width>
           <height>389</height>
-          <radius>44</radius>
+          <radius>40</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1364,7 +1364,7 @@
           <top>-30</top>
           <width>630</width>
           <height>381</height>
-          <radius>40</radius>
+          <radius>36</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1375,7 +1375,7 @@
           <top>-27</top>
           <width>624</width>
           <height>375</height>
-          <radius>37</radius>
+          <radius>33</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1386,7 +1386,7 @@
           <top>-24</top>
           <width>618</width>
           <height>369</height>
-          <radius>34</radius>
+          <radius>30</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1397,7 +1397,7 @@
           <top>-22</top>
           <width>614</width>
           <height>365</height>
-          <radius>32</radius>
+          <radius>28</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1408,7 +1408,7 @@
           <top>-20</top>
           <width>610</width>
           <height>361</height>
-          <radius>30</radius>
+          <radius>26</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1419,7 +1419,7 @@
           <top>-18</top>
           <width>606</width>
           <height>357</height>
-          <radius>28</radius>
+          <radius>24</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1430,7 +1430,7 @@
           <top>-16</top>
           <width>602</width>
           <height>353</height>
-          <radius>26</radius>
+          <radius>22</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1441,7 +1441,7 @@
           <top>-14</top>
           <width>598</width>
           <height>349</height>
-          <radius>24</radius>
+          <radius>20</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1452,7 +1452,7 @@
           <top>-12</top>
           <width>594</width>
           <height>345</height>
-          <radius>22</radius>
+          <radius>18</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1463,7 +1463,7 @@
           <top>-10</top>
           <width>590</width>
           <height>341</height>
-          <radius>20</radius>
+          <radius>16</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1474,7 +1474,7 @@
           <top>-9</top>
           <width>588</width>
           <height>339</height>
-          <radius>19</radius>
+          <radius>15</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1485,7 +1485,7 @@
           <top>-8</top>
           <width>586</width>
           <height>337</height>
-          <radius>18</radius>
+          <radius>14</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1496,7 +1496,7 @@
           <top>-7</top>
           <width>584</width>
           <height>335</height>
-          <radius>17</radius>
+          <radius>13</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1507,7 +1507,7 @@
           <top>-6</top>
           <width>582</width>
           <height>333</height>
-          <radius>16</radius>
+          <radius>12</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1518,7 +1518,7 @@
           <top>-5</top>
           <width>580</width>
           <height>331</height>
-          <radius>15</radius>
+          <radius>11</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1529,7 +1529,7 @@
           <top>-4</top>
           <width>578</width>
           <height>329</height>
-          <radius>14</radius>
+          <radius>10</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1540,7 +1540,7 @@
           <top>-3</top>
           <width>576</width>
           <height>327</height>
-          <radius>13</radius>
+          <radius>9</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1551,7 +1551,7 @@
           <top>-2</top>
           <width>574</width>
           <height>325</height>
-          <radius>12</radius>
+          <radius>8</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1562,7 +1562,7 @@
           <top>-1</top>
           <width>572</width>
           <height>323</height>
-          <radius>11</radius>
+          <radius>7</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1591,7 +1591,7 @@
           <top>-38</top>
           <width>290</width>
           <height>397</height>
-          <radius>48</radius>
+          <radius>44</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1602,7 +1602,7 @@
           <top>-34</top>
           <width>282</width>
           <height>389</height>
-          <radius>44</radius>
+          <radius>40</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1613,7 +1613,7 @@
           <top>-30</top>
           <width>274</width>
           <height>381</height>
-          <radius>40</radius>
+          <radius>36</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1624,7 +1624,7 @@
           <top>-27</top>
           <width>268</width>
           <height>375</height>
-          <radius>37</radius>
+          <radius>33</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1635,7 +1635,7 @@
           <top>-24</top>
           <width>262</width>
           <height>369</height>
-          <radius>34</radius>
+          <radius>30</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1646,7 +1646,7 @@
           <top>-22</top>
           <width>258</width>
           <height>365</height>
-          <radius>32</radius>
+          <radius>28</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1657,7 +1657,7 @@
           <top>-20</top>
           <width>254</width>
           <height>361</height>
-          <radius>30</radius>
+          <radius>26</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1668,7 +1668,7 @@
           <top>-18</top>
           <width>250</width>
           <height>357</height>
-          <radius>28</radius>
+          <radius>24</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1679,7 +1679,7 @@
           <top>-16</top>
           <width>246</width>
           <height>353</height>
-          <radius>26</radius>
+          <radius>22</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1690,7 +1690,7 @@
           <top>-14</top>
           <width>242</width>
           <height>349</height>
-          <radius>24</radius>
+          <radius>20</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1701,7 +1701,7 @@
           <top>-12</top>
           <width>238</width>
           <height>345</height>
-          <radius>22</radius>
+          <radius>18</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1712,7 +1712,7 @@
           <top>-10</top>
           <width>234</width>
           <height>341</height>
-          <radius>20</radius>
+          <radius>16</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1723,7 +1723,7 @@
           <top>-9</top>
           <width>232</width>
           <height>339</height>
-          <radius>19</radius>
+          <radius>15</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1734,7 +1734,7 @@
           <top>-8</top>
           <width>230</width>
           <height>337</height>
-          <radius>18</radius>
+          <radius>14</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1745,7 +1745,7 @@
           <top>-7</top>
           <width>228</width>
           <height>335</height>
-          <radius>17</radius>
+          <radius>13</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1756,7 +1756,7 @@
           <top>-6</top>
           <width>226</width>
           <height>333</height>
-          <radius>16</radius>
+          <radius>12</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1767,7 +1767,7 @@
           <top>-5</top>
           <width>224</width>
           <height>331</height>
-          <radius>15</radius>
+          <radius>11</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1778,7 +1778,7 @@
           <top>-4</top>
           <width>222</width>
           <height>329</height>
-          <radius>14</radius>
+          <radius>10</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1789,7 +1789,7 @@
           <top>-3</top>
           <width>220</width>
           <height>327</height>
-          <radius>13</radius>
+          <radius>9</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1800,7 +1800,7 @@
           <top>-2</top>
           <width>218</width>
           <height>325</height>
-          <radius>12</radius>
+          <radius>8</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1811,7 +1811,7 @@
           <top>-1</top>
           <width>216</width>
           <height>323</height>
-          <radius>11</radius>
+          <radius>7</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1840,7 +1840,7 @@
           <top>-38</top>
           <width>806</width>
           <height>487</height>
-          <radius>48</radius>
+          <radius>44</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1851,7 +1851,7 @@
           <top>-34</top>
           <width>798</width>
           <height>479</height>
-          <radius>44</radius>
+          <radius>40</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1862,7 +1862,7 @@
           <top>-30</top>
           <width>790</width>
           <height>471</height>
-          <radius>40</radius>
+          <radius>36</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1873,7 +1873,7 @@
           <top>-27</top>
           <width>784</width>
           <height>465</height>
-          <radius>37</radius>
+          <radius>33</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1884,7 +1884,7 @@
           <top>-24</top>
           <width>778</width>
           <height>459</height>
-          <radius>34</radius>
+          <radius>30</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1895,7 +1895,7 @@
           <top>-22</top>
           <width>774</width>
           <height>455</height>
-          <radius>32</radius>
+          <radius>28</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1906,7 +1906,7 @@
           <top>-20</top>
           <width>770</width>
           <height>451</height>
-          <radius>30</radius>
+          <radius>26</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1917,7 +1917,7 @@
           <top>-18</top>
           <width>766</width>
           <height>447</height>
-          <radius>28</radius>
+          <radius>24</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1928,7 +1928,7 @@
           <top>-16</top>
           <width>762</width>
           <height>443</height>
-          <radius>26</radius>
+          <radius>22</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1939,7 +1939,7 @@
           <top>-14</top>
           <width>758</width>
           <height>439</height>
-          <radius>24</radius>
+          <radius>20</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1950,7 +1950,7 @@
           <top>-12</top>
           <width>754</width>
           <height>435</height>
-          <radius>22</radius>
+          <radius>18</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1961,7 +1961,7 @@
           <top>-10</top>
           <width>750</width>
           <height>431</height>
-          <radius>20</radius>
+          <radius>16</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1972,7 +1972,7 @@
           <top>-9</top>
           <width>748</width>
           <height>429</height>
-          <radius>19</radius>
+          <radius>15</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1983,7 +1983,7 @@
           <top>-8</top>
           <width>746</width>
           <height>427</height>
-          <radius>18</radius>
+          <radius>14</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -1994,7 +1994,7 @@
           <top>-7</top>
           <width>744</width>
           <height>425</height>
-          <radius>17</radius>
+          <radius>13</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2005,7 +2005,7 @@
           <top>-6</top>
           <width>742</width>
           <height>423</height>
-          <radius>16</radius>
+          <radius>12</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2016,7 +2016,7 @@
           <top>-5</top>
           <width>740</width>
           <height>421</height>
-          <radius>15</radius>
+          <radius>11</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2027,7 +2027,7 @@
           <top>-4</top>
           <width>738</width>
           <height>419</height>
-          <radius>14</radius>
+          <radius>10</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2038,7 +2038,7 @@
           <top>-3</top>
           <width>736</width>
           <height>417</height>
-          <radius>13</radius>
+          <radius>9</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2049,7 +2049,7 @@
           <top>-2</top>
           <width>734</width>
           <height>415</height>
-          <radius>12</radius>
+          <radius>8</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2060,7 +2060,7 @@
           <top>-1</top>
           <width>732</width>
           <height>413</height>
-          <radius>11</radius>
+          <radius>7</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2089,7 +2089,7 @@
           <top>-38</top>
           <width>350</width>
           <height>487</height>
-          <radius>48</radius>
+          <radius>44</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2100,7 +2100,7 @@
           <top>-34</top>
           <width>342</width>
           <height>479</height>
-          <radius>44</radius>
+          <radius>40</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2111,7 +2111,7 @@
           <top>-30</top>
           <width>334</width>
           <height>471</height>
-          <radius>40</radius>
+          <radius>36</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2122,7 +2122,7 @@
           <top>-27</top>
           <width>328</width>
           <height>465</height>
-          <radius>37</radius>
+          <radius>33</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2133,7 +2133,7 @@
           <top>-24</top>
           <width>322</width>
           <height>459</height>
-          <radius>34</radius>
+          <radius>30</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2144,7 +2144,7 @@
           <top>-22</top>
           <width>318</width>
           <height>455</height>
-          <radius>32</radius>
+          <radius>28</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2155,7 +2155,7 @@
           <top>-20</top>
           <width>314</width>
           <height>451</height>
-          <radius>30</radius>
+          <radius>26</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2166,7 +2166,7 @@
           <top>-18</top>
           <width>310</width>
           <height>447</height>
-          <radius>28</radius>
+          <radius>24</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2177,7 +2177,7 @@
           <top>-16</top>
           <width>306</width>
           <height>443</height>
-          <radius>26</radius>
+          <radius>22</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2188,7 +2188,7 @@
           <top>-14</top>
           <width>302</width>
           <height>439</height>
-          <radius>24</radius>
+          <radius>20</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2199,7 +2199,7 @@
           <top>-12</top>
           <width>298</width>
           <height>435</height>
-          <radius>22</radius>
+          <radius>18</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2210,7 +2210,7 @@
           <top>-10</top>
           <width>294</width>
           <height>431</height>
-          <radius>20</radius>
+          <radius>16</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2221,7 +2221,7 @@
           <top>-9</top>
           <width>292</width>
           <height>429</height>
-          <radius>19</radius>
+          <radius>15</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2232,7 +2232,7 @@
           <top>-8</top>
           <width>290</width>
           <height>427</height>
-          <radius>18</radius>
+          <radius>14</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2243,7 +2243,7 @@
           <top>-7</top>
           <width>288</width>
           <height>425</height>
-          <radius>17</radius>
+          <radius>13</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2254,7 +2254,7 @@
           <top>-6</top>
           <width>286</width>
           <height>423</height>
-          <radius>16</radius>
+          <radius>12</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2265,7 +2265,7 @@
           <top>-5</top>
           <width>284</width>
           <height>421</height>
-          <radius>15</radius>
+          <radius>11</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2276,7 +2276,7 @@
           <top>-4</top>
           <width>282</width>
           <height>419</height>
-          <radius>14</radius>
+          <radius>10</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2287,7 +2287,7 @@
           <top>-3</top>
           <width>280</width>
           <height>417</height>
-          <radius>13</radius>
+          <radius>9</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2298,7 +2298,7 @@
           <top>-2</top>
           <width>278</width>
           <height>415</height>
-          <radius>12</radius>
+          <radius>8</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2309,7 +2309,7 @@
           <top>-1</top>
           <width>276</width>
           <height>413</height>
-          <radius>11</radius>
+          <radius>7</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2338,7 +2338,7 @@
           <top>-38</top>
           <width>668</width>
           <height>409</height>
-          <radius>48</radius>
+          <radius>44</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2349,7 +2349,7 @@
           <top>-34</top>
           <width>660</width>
           <height>401</height>
-          <radius>44</radius>
+          <radius>40</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2360,7 +2360,7 @@
           <top>-30</top>
           <width>652</width>
           <height>393</height>
-          <radius>40</radius>
+          <radius>36</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2371,7 +2371,7 @@
           <top>-27</top>
           <width>646</width>
           <height>387</height>
-          <radius>37</radius>
+          <radius>33</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2382,7 +2382,7 @@
           <top>-24</top>
           <width>640</width>
           <height>381</height>
-          <radius>34</radius>
+          <radius>30</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2393,7 +2393,7 @@
           <top>-22</top>
           <width>636</width>
           <height>377</height>
-          <radius>32</radius>
+          <radius>28</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2404,7 +2404,7 @@
           <top>-20</top>
           <width>632</width>
           <height>373</height>
-          <radius>30</radius>
+          <radius>26</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2415,7 +2415,7 @@
           <top>-18</top>
           <width>628</width>
           <height>369</height>
-          <radius>28</radius>
+          <radius>24</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2426,7 +2426,7 @@
           <top>-16</top>
           <width>624</width>
           <height>365</height>
-          <radius>26</radius>
+          <radius>22</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2437,7 +2437,7 @@
           <top>-14</top>
           <width>620</width>
           <height>361</height>
-          <radius>24</radius>
+          <radius>20</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2448,7 +2448,7 @@
           <top>-12</top>
           <width>616</width>
           <height>357</height>
-          <radius>22</radius>
+          <radius>18</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2459,7 +2459,7 @@
           <top>-10</top>
           <width>612</width>
           <height>353</height>
-          <radius>20</radius>
+          <radius>16</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2470,7 +2470,7 @@
           <top>-9</top>
           <width>610</width>
           <height>351</height>
-          <radius>19</radius>
+          <radius>15</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2481,7 +2481,7 @@
           <top>-8</top>
           <width>608</width>
           <height>349</height>
-          <radius>18</radius>
+          <radius>14</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2492,7 +2492,7 @@
           <top>-7</top>
           <width>606</width>
           <height>347</height>
-          <radius>17</radius>
+          <radius>13</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2503,7 +2503,7 @@
           <top>-6</top>
           <width>604</width>
           <height>345</height>
-          <radius>16</radius>
+          <radius>12</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2514,7 +2514,7 @@
           <top>-5</top>
           <width>602</width>
           <height>343</height>
-          <radius>15</radius>
+          <radius>11</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2525,7 +2525,7 @@
           <top>-4</top>
           <width>600</width>
           <height>341</height>
-          <radius>14</radius>
+          <radius>10</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2536,7 +2536,7 @@
           <top>-3</top>
           <width>598</width>
           <height>339</height>
-          <radius>13</radius>
+          <radius>9</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2547,7 +2547,7 @@
           <top>-2</top>
           <width>596</width>
           <height>337</height>
-          <radius>12</radius>
+          <radius>8</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2558,7 +2558,7 @@
           <top>-1</top>
           <width>594</width>
           <height>335</height>
-          <radius>11</radius>
+          <radius>7</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2834,7 +2834,7 @@
           <top>-38</top>
           <width>396</width>
           <height>256</height>
-          <radius>48</radius>
+          <radius>44</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2845,7 +2845,7 @@
           <top>-34</top>
           <width>388</width>
           <height>248</height>
-          <radius>44</radius>
+          <radius>40</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2856,7 +2856,7 @@
           <top>-30</top>
           <width>380</width>
           <height>240</height>
-          <radius>40</radius>
+          <radius>36</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2867,7 +2867,7 @@
           <top>-27</top>
           <width>374</width>
           <height>234</height>
-          <radius>37</radius>
+          <radius>33</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2878,7 +2878,7 @@
           <top>-24</top>
           <width>368</width>
           <height>228</height>
-          <radius>34</radius>
+          <radius>30</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2889,7 +2889,7 @@
           <top>-22</top>
           <width>364</width>
           <height>224</height>
-          <radius>32</radius>
+          <radius>28</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2900,7 +2900,7 @@
           <top>-20</top>
           <width>360</width>
           <height>220</height>
-          <radius>30</radius>
+          <radius>26</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2911,7 +2911,7 @@
           <top>-18</top>
           <width>356</width>
           <height>216</height>
-          <radius>28</radius>
+          <radius>24</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2922,7 +2922,7 @@
           <top>-16</top>
           <width>352</width>
           <height>212</height>
-          <radius>26</radius>
+          <radius>22</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2933,7 +2933,7 @@
           <top>-14</top>
           <width>348</width>
           <height>208</height>
-          <radius>24</radius>
+          <radius>20</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2944,7 +2944,7 @@
           <top>-12</top>
           <width>344</width>
           <height>204</height>
-          <radius>22</radius>
+          <radius>18</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2955,7 +2955,7 @@
           <top>-10</top>
           <width>340</width>
           <height>200</height>
-          <radius>20</radius>
+          <radius>16</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2966,7 +2966,7 @@
           <top>-9</top>
           <width>338</width>
           <height>198</height>
-          <radius>19</radius>
+          <radius>15</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2977,7 +2977,7 @@
           <top>-8</top>
           <width>336</width>
           <height>196</height>
-          <radius>18</radius>
+          <radius>14</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2988,7 +2988,7 @@
           <top>-7</top>
           <width>334</width>
           <height>194</height>
-          <radius>17</radius>
+          <radius>13</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -2999,7 +2999,7 @@
           <top>-6</top>
           <width>332</width>
           <height>192</height>
-          <radius>16</radius>
+          <radius>12</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -3010,7 +3010,7 @@
           <top>-5</top>
           <width>330</width>
           <height>190</height>
-          <radius>15</radius>
+          <radius>11</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -3021,7 +3021,7 @@
           <top>-4</top>
           <width>328</width>
           <height>188</height>
-          <radius>14</radius>
+          <radius>10</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -3032,7 +3032,7 @@
           <top>-3</top>
           <width>326</width>
           <height>186</height>
-          <radius>13</radius>
+          <radius>9</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -3043,7 +3043,7 @@
           <top>-2</top>
           <width>324</width>
           <height>184</height>
-          <radius>12</radius>
+          <radius>8</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -3054,7 +3054,7 @@
           <top>-1</top>
           <width>322</width>
           <height>182</height>
-          <radius>11</radius>
+          <radius>7</radius>
           <texture>$PARAM[art]</texture>
           <aspectratio>scale</aspectratio>
           <blur>24</blur>
@@ -3069,7 +3069,7 @@
   <include name="HomeCard">
     <param name="width"/>
     <param name="height"/>
-    <param name="radius" default="10"/>
+    <param name="radius" default="6"/>
     <param name="x" default="0"/>
     <param name="y" default="40"/>
     <param name="art"/>

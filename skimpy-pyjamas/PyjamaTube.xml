@@ -1,6 +1,7 @@
 <!--
   PyjamaTube's main page, drawn by this skin instead of the add-on, so it follows the glow and text settings in Skimpy Pyjamas Extras.
-  Delete this file to get the add-on's own page back. Search results and channel pages are still the add-on's own.
+  The search results are in PyjamaTubeResults.xml and a channel's page in PyjamaTubeChannel.xml. What they share is in pyjamatube.includes.xml.
+  Delete any of the three pages to get the add-on's own back.
 -->
 <window name="addon.pyjamatube.main">
   <defaultcontrol>41</defaultcontrol>
@@ -18,56 +19,7 @@
 
   <controls>
     <!-- The selected video's title, then channel, age and length. -->
-    <control type="textbox">
-      <left>48</left>
-      <top>34</top>
-      <width>730</width>
-      <height>84</height>
-      <aligny>bottom</aligny>
-      <maxlines>2</maxlines>
-      <font>heading</font>
-      <linespacing>0</linespacing>
-      <textcolor>text</textcolor>
-      <label>$INFO[Container(41).ListItem.Title]</label>
-      <outline>true</outline>
-      <visible>Container(41).HasFocus + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
-    </control>
-    <control type="textbox">
-      <left>48</left>
-      <top>34</top>
-      <width>730</width>
-      <height>84</height>
-      <aligny>bottom</aligny>
-      <maxlines>2</maxlines>
-      <font>heading</font>
-      <linespacing>0</linespacing>
-      <textcolor>text</textcolor>
-      <label>$INFO[Container(41).ListItem.Title]</label>
-      <visible>Container(41).HasFocus + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
-    </control>
-    <control type="label">
-      <left>48</left>
-      <top>124</top>
-      <width>1100</width>
-      <height>34</height>
-      <aligny>center</aligny>
-      <font>small</font>
-      <textcolor>grey</textcolor>
-      <label>$INFO[Container(41).ListItem.Plot]</label>
-      <outline>true</outline>
-      <visible>Container(41).HasFocus + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
-    </control>
-    <control type="label">
-      <left>48</left>
-      <top>124</top>
-      <width>1100</width>
-      <height>34</height>
-      <aligny>center</aligny>
-      <font>small</font>
-      <textcolor>grey</textcolor>
-      <label>$INFO[Container(41).ListItem.Plot]</label>
-      <visible>Container(41).HasFocus + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
-    </control>
+    <include content="TubeTitle"/>
     <control type="label">
       <left>48</left>
       <top>51</top>
@@ -170,100 +122,7 @@
       <onleft>noop</onleft>
       <onright>noop</onright>
       <itemlayout width="616" height="430">
-        <include content="PosterGlow592"><param name="art" value="$INFO[ListItem.Art(thumb)]"/><param name="x" value="48"/><param name="y" value="48"/></include>
-        <include content="HomeCard">
-          <param name="whiteinstead" value="ListItem.IsSeeAll"/>
-          <param name="width" value="592"/>
-          <param name="height" value="333"/>
-          <param name="x" value="48"/>
-          <param name="y" value="48"/>
-          <param name="art" value="$INFO[ListItem.Art(thumb)]"/>
-          <!-- The sharper picture goes on top. Not every video has one. -->
-          <control type="image">
-            <width>592</width>
-            <height>333</height>
-            <radius>10</radius>
-            <texture>$INFO[ListItem.Art(fanart)]</texture>
-            <aspectratio>scale</aspectratio>
-            <fadetime>200</fadetime>
-          </control>
-          <!-- Length, and a tick once it's watched. -->
-          <control type="grouplist">
-            <right>12</right>
-            <top>12</top>
-            <width>auto</width>
-            <height>34</height>
-            <radius>17</radius>
-            <color>pill</color>
-            <orientation>horizontal</orientation>
-            <padding start="12" end="12"/>
-            <visible>!String.IsEmpty(ListItem.Meta)</visible>
-            <control type="label">
-              <width>auto</width>
-              <height>34</height>
-              <aligny>center</aligny>
-              <font>small</font>
-              <textcolor>text</textcolor>
-              <label>$INFO[ListItem.Meta]</label>
-            </control>
-          </control>
-          <control type="group">
-            <left>12</left>
-            <top>12</top>
-            <width>34</width>
-            <height>34</height>
-            <visible>String.IsEqual(ListItem.Badge,watched)</visible>
-            <control type="image">
-              <width>34</width>
-              <height>34</height>
-              <radius>17</radius>
-              <color>text</color>
-            </control>
-            <control type="icon">
-              <left>8</left>
-              <top>8</top>
-              <width>18</width>
-              <height>18</height>
-              <icon size="18">check</icon>
-              <color>onfocus</color>
-            </control>
-          </control>
-          <control type="progress">
-            <left>20</left>
-            <right>20</right>
-            <top>321</top>
-            <height>4</height>
-            <radius>2</radius>
-            <color>bar</color>
-            <trackcolor>track</trackcolor>
-            <visible>ListItem.IsResumable</visible>
-          </control>
-        </include>
-        <control type="label">
-          <left>52</left>
-          <top>391</top>
-          <width>584</width>
-          <height>32</height>
-          <aligny>center</aligny>
-          <font>small</font>
-          <textcolor>grey</textcolor>
-          <focusedcolor>text</focusedcolor>
-          <label>$INFO[ListItem.Label2]</label>
-          <outline>true</outline>
-          <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
-        </control>
-        <control type="label">
-          <left>52</left>
-          <top>391</top>
-          <width>584</width>
-          <height>32</height>
-          <aligny>center</aligny>
-          <font>small</font>
-          <textcolor>grey</textcolor>
-          <focusedcolor>text</focusedcolor>
-          <label>$INFO[ListItem.Label2]</label>
-          <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
-        </control>
+        <include content="TubeCard"/>
       </itemlayout>
     </control>
 

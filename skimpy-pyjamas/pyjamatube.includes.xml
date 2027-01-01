@@ -1,0 +1,231 @@
+<!-- What Skimpy's three PyjamaTube pages share: the newest videos, search results and a channel. -->
+<includes>
+  <variable name="TubeFollowIcon">
+    <value condition="!String.IsEmpty(Addon.Info(pyjamatube.following))">check</value>
+    <value>plus</value>
+  </variable>
+
+  <!-- The title of the video selected in a list, then channel, age and length. -->
+  <include name="TubeTitle">
+    <param name="list" default="41"/>
+    <definition>
+      <control type="textbox">
+        <left>48</left>
+        <top>34</top>
+        <width>730</width>
+        <height>84</height>
+        <aligny>bottom</aligny>
+        <maxlines>2</maxlines>
+        <font>heading</font>
+        <linespacing>0</linespacing>
+        <textcolor>text</textcolor>
+        <label>$INFO[Container($PARAM[list]).ListItem.Title]</label>
+        <outline>true</outline>
+        <visible>Container($PARAM[list]).HasFocus + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+      </control>
+      <control type="textbox">
+        <left>48</left>
+        <top>34</top>
+        <width>730</width>
+        <height>84</height>
+        <aligny>bottom</aligny>
+        <maxlines>2</maxlines>
+        <font>heading</font>
+        <linespacing>0</linespacing>
+        <textcolor>text</textcolor>
+        <label>$INFO[Container($PARAM[list]).ListItem.Title]</label>
+        <visible>Container($PARAM[list]).HasFocus + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+      </control>
+      <control type="label">
+        <left>48</left>
+        <top>124</top>
+        <width>1100</width>
+        <height>34</height>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[Container($PARAM[list]).ListItem.Plot]</label>
+        <outline>true</outline>
+        <visible>Container($PARAM[list]).HasFocus + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+      </control>
+      <control type="label">
+        <left>48</left>
+        <top>124</top>
+        <width>1100</width>
+        <height>34</height>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[Container($PARAM[list]).ListItem.Plot]</label>
+        <visible>Container($PARAM[list]).HasFocus + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+      </control>
+    </definition>
+  </include>
+
+  <!-- One video: 592 x 333, 48 in from the left, which leaves room for the glow. "y" is how far down it starts, "name" where the line below it goes. -->
+  <include name="TubeCard">
+    <param name="y" default="48"/>
+    <param name="name" default="391"/>
+    <definition>
+      <include content="PosterGlow592"><param name="art" value="$INFO[ListItem.Art(thumb)]"/><param name="x" value="48"/><param name="y" value="$PARAM[y]"/></include>
+      <include content="HomeCard">
+        <param name="whiteinstead" value="ListItem.IsSeeAll"/>
+        <param name="width" value="592"/>
+        <param name="height" value="333"/>
+        <param name="x" value="48"/>
+        <param name="y" value="$PARAM[y]"/>
+        <param name="art" value="$INFO[ListItem.Art(thumb)]"/>
+        <!-- The sharper picture goes on top. Not every video has one. -->
+        <control type="image">
+          <width>592</width>
+          <height>333</height>
+          <radius>6</radius>
+          <texture>$INFO[ListItem.Art(fanart)]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>200</fadetime>
+        </control>
+        <!-- Length, and a tick once it's watched. -->
+        <control type="grouplist">
+          <right>12</right>
+          <top>12</top>
+          <width>auto</width>
+          <height>34</height>
+          <radius>17</radius>
+          <color>pill</color>
+          <orientation>horizontal</orientation>
+          <padding start="12" end="12"/>
+          <visible>!String.IsEmpty(ListItem.Meta)</visible>
+          <control type="label">
+            <width>auto</width>
+            <height>34</height>
+            <aligny>center</aligny>
+            <font>small</font>
+            <textcolor>text</textcolor>
+            <label>$INFO[ListItem.Meta]</label>
+          </control>
+        </control>
+        <control type="group">
+          <left>12</left>
+          <top>12</top>
+          <width>34</width>
+          <height>34</height>
+          <visible>String.IsEqual(ListItem.Badge,watched)</visible>
+          <control type="image">
+            <width>34</width>
+            <height>34</height>
+            <radius>17</radius>
+            <color>text</color>
+          </control>
+          <control type="icon">
+            <left>8</left>
+            <top>8</top>
+            <width>18</width>
+            <height>18</height>
+            <icon size="18">check</icon>
+            <color>onfocus</color>
+          </control>
+        </control>
+        <control type="progress">
+          <left>20</left>
+          <right>20</right>
+          <top>321</top>
+          <height>4</height>
+          <radius>2</radius>
+          <color>bar</color>
+          <trackcolor>track</trackcolor>
+          <visible>ListItem.IsResumable</visible>
+        </control>
+      </include>
+      <control type="label">
+        <left>52</left>
+        <top>$PARAM[name]</top>
+        <width>584</width>
+        <height>32</height>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <focusedcolor>text</focusedcolor>
+        <label>$INFO[ListItem.Label2]</label>
+        <outline>true</outline>
+        <visible>String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+      </control>
+      <control type="label">
+        <left>52</left>
+        <top>$PARAM[name]</top>
+        <width>584</width>
+        <height>32</height>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <focusedcolor>text</focusedcolor>
+        <label>$INFO[ListItem.Label2]</label>
+        <visible>!String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+      </control>
+    </definition>
+  </include>
+
+  <!-- A page's own buttons go in one of these, top right, level with the navigation bar. -->
+  <include name="TubeGlass">
+    <param name="left"/>
+    <param name="width"/>
+    <param name="when" default="true"/>
+    <definition>
+      <control type="glass">
+        <left>$PARAM[left]</left>
+        <top>42</top>
+        <width>$PARAM[width]</width>
+        <height>78</height>
+        <radius>24</radius>
+        <color>navglass</color>
+        <visible>$PARAM[when]</visible>
+      </control>
+      <control type="image">
+        <left>$PARAM[left]</left>
+        <top>42</top>
+        <width>$PARAM[width]</width>
+        <height>78</height>
+        <radius>24</radius>
+        <border size="1.5">navedge</border>
+        <visible>$PARAM[when]</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="TubeButton">
+    <param name="id"/>
+    <param name="icon"/>
+    <param name="when" default="true"/>
+    <definition>
+      <control type="button" id="$PARAM[id]">
+        <width>72</width>
+        <height>66</height>
+        <radius>18</radius>
+        <icon size="32">$PARAM[icon]</icon>
+        <color>none</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>text</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <visible>$PARAM[when]</visible>
+        <nested/>
+      </control>
+    </definition>
+  </include>
+  <!-- What the selected button does, in words below the bar. -->
+  <include name="TubeHint">
+    <param name="id"/>
+    <param name="text"/>
+    <definition>
+      <control type="label">
+        <right>48</right>
+        <top>124</top>
+        <width>640</width>
+        <height>34</height>
+        <align>right</align>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <label>$PARAM[text]</label>
+        <visible>Control.HasFocus($PARAM[id])</visible>
+      </control>
+    </definition>
+  </include>
+</includes>

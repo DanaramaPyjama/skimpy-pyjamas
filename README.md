@@ -2,7 +2,7 @@
 
 A skin for Realfin, the Jellyfin client for Android TV. Big artwork, a glass bar at the top, and Home rows you can change the shape of.
 
-By DanaramaPyjama. Version 1.0.1, for the skin and Skimpy Pyjamas Extras together.
+By DanaramaPyjama. Version 1.0.3, for the skin and Skimpy Pyjamas Extras together.
 
 ![Home with rows set to Leaning in: the cards on each side tilt towards the selected one, which has a soft white glow](images/leaning-in.jpg)
 *Home rows set to Leaning in*
@@ -101,7 +101,7 @@ All of these are optional. The skin shows what they add when they're on, and lea
 | --- | --- |
 | [MDBList Integration](https://github.com/DanaramaPyjama/mdblist-integration) | Scores, comments, ratings and lists, from Details, the player and the hold-OK menu. OK on someone in the player's cast row opens their page |
 | [Film Nerd](https://github.com/DanaramaPyjama/film-nerd) | How a film was made, who made it and when it came out on disc, from a button on Details |
-| [PyjamaTube](https://github.com/DanaramaPyjama/pyjamatube) | YouTube channels: a button in the glass bar, a row on Home, and a page in the skin's own style |
+| [PyjamaTube](https://github.com/DanaramaPyjama/pyjamatube) | YouTube channels: a button in the glass bar, a row on Home, and pages in the skin's own style |
 | [Stream Badges](https://github.com/DanaramaPyjama/stream-badges) | Picture badges for each version, such as 4K, HDR and Atmos, in place of plain text ones |
 
 ## Credits

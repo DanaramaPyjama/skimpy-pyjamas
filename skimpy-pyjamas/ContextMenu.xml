@@ -295,7 +295,7 @@
         <scrolltime>180</scrolltime>
         <itemlayout height="60">
           <control type="image">
-            <radius>10</radius>
+            <radius>6</radius>
             <color>focus</color>
             <visible>ListItem.HasFocus</visible>
           </control>

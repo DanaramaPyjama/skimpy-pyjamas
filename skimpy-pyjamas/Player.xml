@@ -522,20 +522,20 @@
               <width>1232</width>
               <height>156</height>
               <visible>ListItem.HasFocus</visible>
-              <control type="image"><left>-2</left><top>-2</top><width>1236</width><height>160</height><radius>12</radius><border size="2">ring1</border></control>
-              <control type="image"><left>-4</left><top>-4</top><width>1240</width><height>164</height><radius>14</radius><border size="2">ring2</border></control>
-              <control type="image"><left>-6</left><top>-6</top><width>1244</width><height>168</height><radius>16</radius><border size="2">ring3</border></control>
-              <control type="image"><left>-8</left><top>-8</top><width>1248</width><height>172</height><radius>18</radius><border size="2">ring4</border></control>
-              <control type="image"><left>-10</left><top>-10</top><width>1252</width><height>176</height><radius>20</radius><border size="2">ring5</border></control>
-              <control type="image"><left>-12</left><top>-12</top><width>1256</width><height>180</height><radius>22</radius><border size="2">ring6</border></control>
-              <control type="image"><left>-14</left><top>-14</top><width>1260</width><height>184</height><radius>24</radius><border size="2">ring7</border></control>
-              <control type="image"><left>-16</left><top>-16</top><width>1264</width><height>188</height><radius>26</radius><border size="2">ring8</border></control>
-              <control type="image"><left>-18</left><top>-18</top><width>1268</width><height>192</height><radius>28</radius><border size="2">ring9</border></control>
+              <control type="image"><left>-2</left><top>-2</top><width>1236</width><height>160</height><radius>8</radius><border size="2">ring1</border></control>
+              <control type="image"><left>-4</left><top>-4</top><width>1240</width><height>164</height><radius>10</radius><border size="2">ring2</border></control>
+              <control type="image"><left>-6</left><top>-6</top><width>1244</width><height>168</height><radius>12</radius><border size="2">ring3</border></control>
+              <control type="image"><left>-8</left><top>-8</top><width>1248</width><height>172</height><radius>14</radius><border size="2">ring4</border></control>
+              <control type="image"><left>-10</left><top>-10</top><width>1252</width><height>176</height><radius>16</radius><border size="2">ring5</border></control>
+              <control type="image"><left>-12</left><top>-12</top><width>1256</width><height>180</height><radius>18</radius><border size="2">ring6</border></control>
+              <control type="image"><left>-14</left><top>-14</top><width>1260</width><height>184</height><radius>20</radius><border size="2">ring7</border></control>
+              <control type="image"><left>-16</left><top>-16</top><width>1264</width><height>188</height><radius>22</radius><border size="2">ring8</border></control>
+              <control type="image"><left>-18</left><top>-18</top><width>1268</width><height>192</height><radius>24</radius><border size="2">ring9</border></control>
             </control>
             <control type="image">
               <width>1232</width>
               <height>156</height>
-              <radius>10</radius>
+              <radius>6</radius>
               <color>streamcard</color>
             </control>
             <control type="grouplist">
@@ -639,18 +639,18 @@
           <control type="image">
             <width>944</width>
             <height>76</height>
-            <radius>10</radius>
+            <radius>6</radius>
             <color>streamcard</color>
           </control>
           <control type="group">
             <width>944</width>
             <height>76</height>
             <visible>ListItem.HasFocus</visible>
-            <control type="image"><left>-2</left><top>-2</top><width>948</width><height>80</height><radius>12</radius><border size="2">ring1</border></control>
-            <control type="image"><left>-4</left><top>-4</top><width>952</width><height>84</height><radius>14</radius><border size="2">ring3</border></control>
-            <control type="image"><left>-6</left><top>-6</top><width>956</width><height>88</height><radius>16</radius><border size="2">ring5</border></control>
-            <control type="image"><left>-8</left><top>-8</top><width>960</width><height>92</height><radius>18</radius><border size="2">ring7</border></control>
-            <control type="image"><left>-10</left><top>-10</top><width>964</width><height>96</height><radius>20</radius><border size="2">ring9</border></control>
+            <control type="image"><left>-2</left><top>-2</top><width>948</width><height>80</height><radius>8</radius><border size="2">ring1</border></control>
+            <control type="image"><left>-4</left><top>-4</top><width>952</width><height>84</height><radius>10</radius><border size="2">ring3</border></control>
+            <control type="image"><left>-6</left><top>-6</top><width>956</width><height>88</height><radius>12</radius><border size="2">ring5</border></control>
+            <control type="image"><left>-8</left><top>-8</top><width>960</width><height>92</height><radius>14</radius><border size="2">ring7</border></control>
+            <control type="image"><left>-10</left><top>-10</top><width>964</width><height>96</height><radius>16</radius><border size="2">ring9</border></control>
           </control>
           <control type="label">
             <left>20</left>

@@ -1,0 +1,167 @@
+<!--
+  One YouTube channel, drawn by this skin instead of the PyjamaTube add-on. Delete this file to get the add-on's own page back.
+-->
+<window name="addon.pyjamatube.channel">
+  <defaultcontrol>921</defaultcontrol>
+  <background>
+    <control type="image"><color>black</color></control>
+    <!-- The same red as the add-on's other pages. -->
+    <control type="gradient">
+      <width>1920</width>
+      <height>760</height>
+      <direction>down</direction>
+      <from>tubered</from>
+      <to>black</to>
+    </control>
+  </background>
+
+  <controls>
+    <include content="TubeTitle"/>
+    <!-- Otherwise the channel, and what was searched for on it or whether you follow it. -->
+    <control type="label">
+      <left>48</left>
+      <top>51</top>
+      <width>730</width>
+      <height>60</height>
+      <aligny>center</aligny>
+      <font>headline</font>
+      <textcolor>text</textcolor>
+      <label>$INFO[Addon.Info(pyjamatube.channel)]</label>
+      <outline>true</outline>
+      <visible>!Container(41).HasFocus + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+    </control>
+    <control type="label">
+      <left>48</left>
+      <top>51</top>
+      <width>730</width>
+      <height>60</height>
+      <aligny>center</aligny>
+      <font>headline</font>
+      <textcolor>text</textcolor>
+      <label>$INFO[Addon.Info(pyjamatube.channel)]</label>
+      <visible>!Container(41).HasFocus + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+    </control>
+    <control type="label">
+      <left>48</left>
+      <top>108</top>
+      <width>730</width>
+      <height>34</height>
+      <aligny>center</aligny>
+      <font>small</font>
+      <textcolor>grey</textcolor>
+      <label>$INFO[Addon.Info(pyjamatube.channelquery)]</label>
+      <outline>true</outline>
+      <visible>!Container(41).HasFocus + !String.IsEmpty(Addon.Info(pyjamatube.channelquery)) + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+    </control>
+    <control type="label">
+      <left>48</left>
+      <top>108</top>
+      <width>730</width>
+      <height>34</height>
+      <aligny>center</aligny>
+      <font>small</font>
+      <textcolor>grey</textcolor>
+      <label>$INFO[Addon.Info(pyjamatube.channelquery)]</label>
+      <visible>!Container(41).HasFocus + !String.IsEmpty(Addon.Info(pyjamatube.channelquery)) + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+    </control>
+    <control type="label">
+      <left>48</left>
+      <top>108</top>
+      <width>730</width>
+      <height>34</height>
+      <aligny>center</aligny>
+      <font>small</font>
+      <textcolor>grey</textcolor>
+      <label>Following</label>
+      <outline>true</outline>
+      <visible>!Container(41).HasFocus + String.IsEmpty(Addon.Info(pyjamatube.channelquery)) + !String.IsEmpty(Addon.Info(pyjamatube.following)) + String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+    </control>
+    <control type="label">
+      <left>48</left>
+      <top>108</top>
+      <width>730</width>
+      <height>34</height>
+      <aligny>center</aligny>
+      <font>small</font>
+      <textcolor>grey</textcolor>
+      <label>Following</label>
+      <visible>!Container(41).HasFocus + String.IsEmpty(Addon.Info(pyjamatube.channelquery)) + !String.IsEmpty(Addon.Info(pyjamatube.following)) + !String.IsEmpty(Addon.Info(skimpyextras.plaintext))</visible>
+    </control>
+    <control type="label">
+      <left>80</left>
+      <top>480</top>
+      <width>1760</width>
+      <height>50</height>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>grey</textcolor>
+      <label>$INFO[Addon.Info(pyjamatube.channelnote)]</label>
+    </control>
+
+    <control type="panel" id="41">
+      <left>0</left>
+      <top>156</top>
+      <width>1920</width>
+      <height>924</height>
+      <content>Addon(pyjamatube.channelvideos)</content>
+      <itemgap>0</itemgap>
+      <padding start="0" end="60"/>
+      <scrolltime>250</scrolltime>
+      <visible>!String.IsEmpty(Addon.Info(pyjamatube.haschannelvideos))</visible>
+      <onup>SetFocus(904)</onup>
+      <ondown>noop</ondown>
+      <onleft>noop</onleft>
+      <onright>noop</onright>
+      <itemlayout width="616" height="430">
+        <include content="TubeCard"/>
+      </itemlayout>
+    </control>
+
+    <!-- The same bar as Home, from includes.xml. Search here is YouTube's. -->
+    <include content="NavBar">
+      <param name="search" value="RunScript(pyjamatube.search)"/>
+      <param name="tubecolor" value="fill"/>
+      <param name="down" value="SetFocus(41)"/>
+      <param name="downwhen" value="!String.IsEmpty(Addon.Info(pyjamatube.haschannelvideos))"/>
+      <param name="right" value="SetFocus(910)"/>
+    </include>
+
+    <!-- This page's own buttons, top right: follow, search this channel, and back to its newest videos after a search. -->
+    <include content="TubeGlass"><param name="left" value="1710"/><param name="width" value="162"/><param name="when" value="String.IsEmpty(Addon.Info(pyjamatube.channelquery))"/></include>
+    <include content="TubeGlass"><param name="left" value="1632"/><param name="width" value="240"/><param name="when" value="!String.IsEmpty(Addon.Info(pyjamatube.channelquery))"/></include>
+    <control type="grouplist" id="910">
+      <left>1638</left>
+      <top>48</top>
+      <width>228</width>
+      <height>66</height>
+      <orientation>horizontal</orientation>
+      <align>right</align>
+      <itemgap>6</itemgap>
+      <onup>noop</onup>
+      <ondown condition="!String.IsEmpty(Addon.Info(pyjamatube.haschannelvideos))">SetFocus(41)</ondown>
+      <ondown condition="String.IsEmpty(Addon.Info(pyjamatube.haschannelvideos))">noop</ondown>
+      <onleft>SetFocus(903)</onleft>
+      <onright>noop</onright>
+      <include content="TubeButton">
+        <param name="id" value="921"/>
+        <param name="icon" value="$VAR[TubeFollowIcon]"/>
+        <onclick>RunScript(pyjamatube.follow)</onclick>
+      </include>
+      <include content="TubeButton">
+        <param name="id" value="922"/>
+        <param name="icon" value="search"/>
+        <onclick>RunScript(pyjamatube.searchchannel)</onclick>
+      </include>
+      <include content="TubeButton">
+        <param name="id" value="923"/>
+        <param name="icon" value="replay"/>
+        <param name="when" value="!String.IsEmpty(Addon.Info(pyjamatube.channelquery))"/>
+        <onclick>SetFocus(922)</onclick>
+        <onclick>RunScript(pyjamatube.newest)</onclick>
+      </include>
+    </control>
+    <include content="TubeHint"><param name="id" value="921"/><param name="text" value="$INFO[Addon.Info(pyjamatube.followtext)]"/></include>
+    <include content="TubeHint"><param name="id" value="922"/><param name="text" value="Search this channel"/></include>
+    <include content="TubeHint"><param name="id" value="923"/><param name="text" value="Newest videos"/></include>
+  </controls>
+</window>
