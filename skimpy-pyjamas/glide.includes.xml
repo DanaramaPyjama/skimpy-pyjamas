@@ -1,7 +1,8 @@
 <includes>
   <!-- The background picture on Home and on Details. It drifts in a slow circle, and slowly comes closer and goes away again, like the screensaver but at half the speed.
        Skimpy Pyjamas Extras switches "homeacross", "homedown" and "homenear" back and forth, and has the same times. "Moving background" there turns it off.
-       The picture is a little bigger than the screen, so its edges never show. -->
+       The picture is a little bigger than the screen, so its edges never show. The zoom grows from the middle, which would push the top off, so a slide with the same
+       times brings it back down: the top is never more than 41 pixels off the screen, and what's cut comes off the bottom, behind the rows. -->
   <include name="HomeBackground">
     <definition>
       <control type="image">
@@ -18,19 +19,24 @@
         <control type="group">
           <width>1920</width>
           <height>1080</height>
-          <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homedown))" effect="slide" start="0,0" end="0,80" time="32000" tween="quadratic" easing="inout"/>
+          <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homedown))" effect="slide" start="0,0" end="0,40" time="32000" tween="quadratic" easing="inout"/>
           <control type="group">
             <width>1920</width>
             <height>1080</height>
-            <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homenear))" effect="zoom" start="100" end="114" time="48000" tween="quadratic" easing="inout"/>
-            <control type="image">
-              <left>-120</left>
-              <top>-85</top>
-              <width>2080</width>
-              <height>1170</height>
-              <texture>$INFO[Container.ListItem.Art(fanart)]</texture>
-              <aspectratio>scale</aspectratio>
-              <fadetime wait="250">600</fadetime>
+            <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homenear))" effect="slide" start="0,0" end="0,81" time="48000" tween="quadratic" easing="inout"/>
+            <control type="group">
+              <width>1920</width>
+              <height>1080</height>
+              <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homenear))" effect="zoom" start="100" end="114" time="48000" tween="quadratic" easing="inout"/>
+              <control type="image">
+                <left>-82</left>
+                <top>-41</top>
+                <width>2004</width>
+                <height>1128</height>
+                <texture>$INFO[Container.ListItem.Art(fanart)]</texture>
+                <aspectratio>scale</aspectratio>
+                <fadetime wait="250">600</fadetime>
+              </control>
             </control>
           </control>
         </control>
@@ -53,19 +59,24 @@
         <control type="group">
           <width>1920</width>
           <height>1080</height>
-          <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homedown))" effect="slide" start="0,0" end="0,80" time="32000" tween="quadratic" easing="inout"/>
+          <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homedown))" effect="slide" start="0,0" end="0,40" time="32000" tween="quadratic" easing="inout"/>
           <control type="group">
             <width>1920</width>
             <height>1080</height>
-            <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homenear))" effect="zoom" start="100" end="114" time="48000" tween="quadratic" easing="inout"/>
-            <control type="image">
-              <left>-120</left>
-              <top>-85</top>
-              <width>2080</width>
-              <height>1170</height>
-              <texture>$INFO[Page.Art(fanart)]</texture>
-              <aspectratio>scale</aspectratio>
-              <fadetime>400</fadetime>
+            <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homenear))" effect="slide" start="0,0" end="0,81" time="48000" tween="quadratic" easing="inout"/>
+            <control type="group">
+              <width>1920</width>
+              <height>1080</height>
+              <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.homenear))" effect="zoom" start="100" end="114" time="48000" tween="quadratic" easing="inout"/>
+              <control type="image">
+                <left>-82</left>
+                <top>-41</top>
+                <width>2004</width>
+                <height>1128</height>
+                <texture>$INFO[Page.Art(fanart)]</texture>
+                <aspectratio>scale</aspectratio>
+                <fadetime>400</fadetime>
+              </control>
             </control>
           </control>
         </control>

@@ -2,7 +2,7 @@
 
 A skin for Realfin, the Jellyfin client for Android TV. Big artwork, a glass bar at the top, and Home rows you can change the shape of.
 
-By DanaramaPyjama. Version 1.0.3, for the skin and Skimpy Pyjamas Extras together.
+By DanaramaPyjama. Version 1.0.4, for the skin and Skimpy Pyjamas Extras together.
 
 ![Home with rows set to Leaning in: the cards on each side tilt towards the selected one, which has a soft white glow](images/leaning-in.jpg)
 *Home rows set to Leaning in*
