@@ -76,12 +76,11 @@
         <top>18</top>
         <width>42</width>
         <height>516</height>
-        <!-- Real cases are never all quite the same height, unless that's turned off in Skimpy Pyjamas Extras. Most are full height, about 1 in 8 is 2 shorter and 1 in 8 is 4 shorter,
-             going by the ID as the colours do, so a title keeps its own. It shrinks round its middle, so it's moved down by half of that to stand level with the rest. -->
-        <animation type="Conditional" condition="String.IsEmpty(Addon.Info(skimpyextras.level)) + [String.Contains(ListItem.Id,8ff-ffffff01) | String.Contains(ListItem.Id,2ff-ffffff01) | String.Contains(ListItem.Id,8ffffffff01) | String.Contains(ListItem.Id,2ffffffff01) | String.Contains(ListItem.Id,91)]" effect="zoom" start="100" end="99.6" time="1"/>
-        <animation type="Conditional" condition="String.IsEmpty(Addon.Info(skimpyextras.level)) + [String.Contains(ListItem.Id,8ff-ffffff01) | String.Contains(ListItem.Id,2ff-ffffff01) | String.Contains(ListItem.Id,8ffffffff01) | String.Contains(ListItem.Id,2ffffffff01) | String.Contains(ListItem.Id,91)]" effect="slide" start="0,0" end="0,1" time="1"/>
-        <animation type="Conditional" condition="String.IsEmpty(Addon.Info(skimpyextras.level)) + [String.Contains(ListItem.Id,9ff-ffffff01) | String.Contains(ListItem.Id,4ff-ffffff01) | String.Contains(ListItem.Id,9ffffffff01) | String.Contains(ListItem.Id,4ffffffff01) | String.Contains(ListItem.Id,c3)]" effect="zoom" start="100" end="99.2" time="1"/>
-        <animation type="Conditional" condition="String.IsEmpty(Addon.Info(skimpyextras.level)) + [String.Contains(ListItem.Id,9ff-ffffff01) | String.Contains(ListItem.Id,4ff-ffffff01) | String.Contains(ListItem.Id,9ffffffff01) | String.Contains(ListItem.Id,4ffffffff01) | String.Contains(ListItem.Id,c3)]" effect="slide" start="0,0" end="0,2" time="1"/>
+        <!-- Real cases are never all quite the same height, unless that's turned off in Skimpy Pyjamas Extras. Most are full height, about 1 in 8 is 1 pixel shorter and 1 in 8 is 2 shorter,
+             going by the ID as the colours do, so a title keeps its own. It shrinks round its middle, so the shorter ones are moved down by 1 to stand level with the rest. -->
+        <animation type="Conditional" condition="String.IsEmpty(Addon.Info(skimpyextras.level)) + [String.Contains(ListItem.Id,8ff-ffffff01) | String.Contains(ListItem.Id,2ff-ffffff01) | String.Contains(ListItem.Id,8ffffffff01) | String.Contains(ListItem.Id,2ffffffff01) | String.Contains(ListItem.Id,91)]" effect="zoom" start="100" end="99.8" time="1"/>
+        <animation type="Conditional" condition="String.IsEmpty(Addon.Info(skimpyextras.level)) + [String.Contains(ListItem.Id,9ff-ffffff01) | String.Contains(ListItem.Id,4ff-ffffff01) | String.Contains(ListItem.Id,9ffffffff01) | String.Contains(ListItem.Id,4ffffffff01) | String.Contains(ListItem.Id,c3)]" effect="zoom" start="100" end="99.6" time="1"/>
+        <animation type="Conditional" condition="String.IsEmpty(Addon.Info(skimpyextras.level)) + [String.Contains(ListItem.Id,9ff-ffffff01) | String.Contains(ListItem.Id,4ff-ffffff01) | String.Contains(ListItem.Id,9ffffffff01) | String.Contains(ListItem.Id,4ffffffff01) | String.Contains(ListItem.Id,c3)]" effect="slide" start="0,0" end="0,1" time="1"/>
         <control type="image">
           <top>34</top>
           <width>42</width>
