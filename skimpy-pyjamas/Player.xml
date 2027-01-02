@@ -512,61 +512,8 @@
         <ondown>noop</ondown>
         <onleft>noop</onleft>
         <onright>noop</onright>
-        <itemlayout height="156">
-          <control type="group">
-            <left>32</left>
-            <width>1232</width>
-            <height>156</height>
-            <!-- Hollow glow: rings that fade outwards, so nothing shows through the see-through card. -->
-            <control type="group">
-              <width>1232</width>
-              <height>156</height>
-              <visible>ListItem.HasFocus</visible>
-              <control type="image"><left>-2</left><top>-2</top><width>1236</width><height>160</height><radius>8</radius><border size="2">ring1</border></control>
-              <control type="image"><left>-4</left><top>-4</top><width>1240</width><height>164</height><radius>10</radius><border size="2">ring2</border></control>
-              <control type="image"><left>-6</left><top>-6</top><width>1244</width><height>168</height><radius>12</radius><border size="2">ring3</border></control>
-              <control type="image"><left>-8</left><top>-8</top><width>1248</width><height>172</height><radius>14</radius><border size="2">ring4</border></control>
-              <control type="image"><left>-10</left><top>-10</top><width>1252</width><height>176</height><radius>16</radius><border size="2">ring5</border></control>
-              <control type="image"><left>-12</left><top>-12</top><width>1256</width><height>180</height><radius>18</radius><border size="2">ring6</border></control>
-              <control type="image"><left>-14</left><top>-14</top><width>1260</width><height>184</height><radius>20</radius><border size="2">ring7</border></control>
-              <control type="image"><left>-16</left><top>-16</top><width>1264</width><height>188</height><radius>22</radius><border size="2">ring8</border></control>
-              <control type="image"><left>-18</left><top>-18</top><width>1268</width><height>192</height><radius>24</radius><border size="2">ring9</border></control>
-            </control>
-            <control type="image">
-              <width>1232</width>
-              <height>156</height>
-              <radius>6</radius>
-              <color>streamcard</color>
-            </control>
-            <control type="grouplist">
-              <left>24</left>
-              <top>18</top>
-              <width>1184</width>
-              <height>36</height>
-              <orientation>horizontal</orientation>
-              <itemgap>8</itemgap>
-              <include content="StreamBadges"/>
-            </control>
-            <control type="label">
-              <left>24</left>
-              <top>64</top>
-              <width>1184</width>
-              <height>38</height>
-              <aligny>center</aligny>
-              <font>bodybold</font>
-              <scroll>true</scroll>
-              <label>$INFO[ListItem.Label]</label>
-            </control>
-            <control type="textbox">
-              <left>24</left>
-              <top>104</top>
-              <width>1184</width>
-              <font>small</font>
-              <textcolor>grey</textcolor>
-              <maxlines>1</maxlines>
-              <label>$INFO[ListItem.Plot]</label>
-            </control>
-          </control>
+        <itemlayout height="188">
+          <include content="VersionCard"><param name="left" value="32"/></include>
         </itemlayout>
       </control>
       <control type="button" id="650">

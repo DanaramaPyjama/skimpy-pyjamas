@@ -1,4 +1,4 @@
-// Skimpy Pyjamas Extras 1.0.5
+// Skimpy Pyjamas Extras 1.0.8
 // 1. The cast in the player: who's in what's playing. Loaded once for each title.
 let now = null, people = [];
 
