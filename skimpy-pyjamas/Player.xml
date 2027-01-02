@@ -165,14 +165,14 @@
           <width>56</width>
           <height>56</height>
           <!-- Only for films and series from the library. -->
-          <visible>!String.IsEmpty(Addon.Info(mdblist.ready)) + Player.IsLibraryItem</visible>
+          <visible>!String.IsEmpty(Addon.Info(mdblist-pyjama.ready)) + Player.IsLibraryItem</visible>
           <control type="button" id="606">
             <width>56</width>
             <height>56</height>
             <radius>28</radius>
             <color>none</color>
             <focuscolor>focus</focuscolor>
-            <onclick>RunScript(mdblist.title,$INFO[Page.Id])</onclick>
+            <onclick>RunScript(mdblist-pyjama.title,$INFO[Page.Id])</onclick>
           </control>
           <include content="PlayerPicture">
             <param name="id" value="606"/>
@@ -394,7 +394,7 @@
         <onleft>noop</onleft>
         <onright>noop</onright>
         <!-- Their details, from the MDBList add-on. -->
-        <onclick>RunScript(mdblist.person,$INFO[ListItem.Title])</onclick>
+        <onclick>RunScript(mdblist-pyjama.person,$INFO[ListItem.Title])</onclick>
         <itemlayout width="250" height="300">
           <include content="PosterGlowCast"><param name="art" value="$VAR[RowArt]"/><param name="x" value="45"/><param name="y" value="40"/></include>
           <include content="HomeCard">
